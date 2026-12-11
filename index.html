@@ -336,7 +336,21 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </section>
 
 <section id="view-dailyCash" class="tab-panel hidden space-y-6">
-<div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl flex flex-wrap items-center justify-between gap-4"><div><h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-cash-register text-emerald-400"></i> Daily Cashier</h2><p class="text-xs text-slate-400">Gross cash, UPI, net balance</p></div><div class="flex items-center gap-3"><div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5"><label class="text-xs text-slate-400 font-semibold">Date:</label><input type="date" id="dailyReportDatePicker" onchange="renderDailyCashReport()" class="bg-transparent text-xs text-white focus:outline-none"></div><button onclick="setDailyDateToday()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700">Today</button><button onclick="printDirectDailyReport()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print</button></div></div>
+<div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl flex flex-wrap items-center justify-between gap-4">
+  <div>
+    <h2 class="text-xl font-bold text-white flex items-center gap-2"><i class="fa-solid fa-cash-register text-emerald-400"></i> Daily Cashier</h2>
+    <p class="text-xs text-slate-400">Gross cash, UPI, net balance</p>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <div class="flex items-center gap-2 bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5">
+      <label class="text-xs text-slate-400 font-semibold">Date:</label>
+      <input type="date" id="dailyReportDatePicker" onchange="renderDailyCashReport()" class="bg-transparent text-xs text-white focus:outline-none">
+    </div>
+    <button onclick="setDailyDateToday()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-700">Today</button>
+    <button onclick="printDirectDailyThermal()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 shadow transition"><i class="fa-solid fa-receipt"></i> 58mm Slip</button>
+    <button onclick="printDirectDailyReport()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow transition"><i class="fa-solid fa-print"></i> Print A4</button>
+  </div>
+</div>
 <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
 <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><span class="text-[10px] uppercase font-bold text-slate-400">Adv Cash</span><h4 id="dailyAdvReceived" class="text-xl font-bold text-blue-400">₹0</h4></div>
 <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><span class="text-[10px] uppercase font-bold text-slate-400">Delivery & Due Cash</span><h4 id="dailyDeliveryCash" class="text-xl font-bold text-emerald-400">₹0</h4></div>
@@ -2338,6 +2352,136 @@ ${job.remarks?`<p style="margin: 2px 0;"><strong style="font-weight:900;">NOTE:<
 printHTML+=`</div>`;
 document.body.classList.remove('mode-a4');document.body.classList.add('mode-thermal');
 executeDirectPrint(printHTML);
+}
+
+// =========================================================================
+// 58MM THERMAL DAILY CASHIER REPORT PRINT FUNCTION (NEW)
+// =========================================================================
+function printDirectDailyThermal() {
+  renderDailyCashReport();
+  const selectedDate = document.getElementById('dailyReportDatePicker').value || getTodayStr();
+  const sName = esc(currentStore ? currentStore.shopName : "TULSI MOBILE STORE");
+  const sAddr = esc(currentStore ? currentStore.shopAddress : "Main Road, Workshop Station");
+  const sPhone = esc(currentStore ? currentStore.shopPhone : "9876543210");
+
+  const advRecv = document.getElementById('dailyAdvReceived').innerText.replace('₹', 'Rs. ');
+  const delCash = document.getElementById('dailyDeliveryCash').innerText.replace('₹', 'Rs. ');
+  const onlineUPI = document.getElementById('dailyOnlineTotal').innerText.replace('₹', 'Rs. ');
+  const advRef = document.getElementById('dailyAdvRefunded').innerText.replace('₹', 'Rs. ');
+  const netCash = document.getElementById('dailyNetCash').innerText.replace('₹', 'Rs. ');
+
+  const cntRecv = document.getElementById('dailyCountReceived').innerText;
+  const cntDel = document.getElementById('dailyCountDelivered').innerText;
+  const cntUnrep = document.getElementById('dailyCountUnrepaired').innerText;
+  const cntPend = document.getElementById('dailyCountPending').innerText;
+
+  let txRowsHTML = '';
+  const auditRows = document.querySelectorAll('#dailyAuditTableBody tr');
+  if (auditRows.length === 0) {
+    txRowsHTML = `<tr><td colspan="3" style="text-align:center;padding:4px 0;font-size:9.5px;">No transactions on this date</td></tr>`;
+  } else {
+    auditRows.forEach(tr => {
+      const cells = tr.querySelectorAll('td');
+      if (cells.length >= 6) {
+        const bill = esc(cells[0].innerText.trim());
+        const custInfo = esc(cells[1].innerText.trim().split('\n')[0]);
+        const statusRaw = cells[3].innerText.trim().replace(/\n+/g, ' ');
+        const cashIn = cells[4].innerText.trim().replace('₹', 'Rs.');
+        const cashOut = cells[5].innerText.trim().replace('₹', 'Rs.');
+        const amtText = cashIn !== '-' ? cashIn : cashOut;
+        txRowsHTML += `
+          <tr style="border-bottom:1px dashed #000;">
+            <td style="padding:2px 0;vertical-align:top;"><strong>${bill}</strong><br><span style="font-size:8.5px;">${custInfo}</span></td>
+            <td style="padding:2px 2px;vertical-align:top;font-size:8.5px;">${esc(statusRaw)}</td>
+            <td style="padding:2px 0;vertical-align:top;text-align:right;font-weight:900;white-space:nowrap;">${esc(amtText)}</td>
+          </tr>
+        `;
+      }
+    });
+  }
+
+  const thermalHTML = `
+    <div style="padding: 2px 0; color: #000;">
+      <div style="height: 6px;"></div>
+      <div style="text-align: center; margin-bottom: 5px;">
+        <h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; color: #000;">${sName}</h2>
+        <p style="font-size: 9.5px; font-weight: 600; margin: 2px 0; color: #000;">${sAddr}</p>
+        <p style="font-size: 9.5px; font-weight: 900; margin: 1px 0; color: #000;">Helpdesk: +91 ${sPhone}</p>
+      </div>
+
+      <div style="border-top: 1.5px solid #000; margin: 4px 0;"></div>
+      <div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.5px; padding: 2px 0; color: #000;">
+        DAILY CASHIER CLOSING SLIP
+      </div>
+      <div style="text-align: center; font-size: 10px; font-weight: 900; margin-bottom: 3px; color: #000;">
+        Report Date: ${esc(selectedDate)}
+      </div>
+      <div style="border-top: 1px solid #000; margin: 4px 0;"></div>
+
+      <table style="width: 100%; font-size: 10.5px; line-height: 1.45; font-weight: 600; color: #000;">
+        <tr><td>Adv Received (Cash):</td><td style="text-align: right; font-weight: 900;">${esc(advRecv)}</td></tr>
+        <tr><td>Delivery &amp; Due Cash:</td><td style="text-align: right; font-weight: 900;">${esc(delCash)}</td></tr>
+        <tr><td>Online / UPI Total:</td><td style="text-align: right; font-weight: 900;">${esc(onlineUPI)}</td></tr>
+        <tr><td>Advance Refunded:</td><td style="text-align: right; font-weight: 900;">${esc(advRef)}</td></tr>
+      </table>
+
+      <div style="margin: 6px 0; border: 1.5px solid #000; padding: 5px 4px; text-align: center; font-size: 11.5px; font-weight: 900; color: #000;">
+        NET CASH IN DRAWER: ${esc(netCash)}
+      </div>
+
+      <table style="width: 100%; font-size: 9.5px; line-height: 1.4; font-weight: 600; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0; margin: 4px 0; color: #000;">
+        <tr>
+          <td>Received: <strong>${esc(cntRecv)}</strong></td>
+          <td style="text-align: right;">Delivered: <strong>${esc(cntDel)}</strong></td>
+        </tr>
+        <tr>
+          <td>Unrepaired: <strong>${esc(cntUnrep)}</strong></td>
+          <td style="text-align: right;">Total Pending: <strong>${esc(cntPend)}</strong></td>
+        </tr>
+      </table>
+
+      <div style="font-size: 10px; font-weight: 900; text-transform: uppercase; margin: 5px 0 3px 0; text-decoration: underline; color: #000;">
+        Transaction Audit List:
+      </div>
+      <table style="width: 100%; border-collapse: collapse; font-size: 9.5px; line-height: 1.3; color: #000;">
+        <thead>
+          <tr style="border-bottom: 1.5px solid #000;">
+            <th style="text-align: left; padding-bottom: 2px;">Bill / Cust</th>
+            <th style="text-align: left; padding-bottom: 2px;">Type</th>
+            <th style="text-align: right; padding-bottom: 2px;">Amount</th>
+          </tr>
+        </thead>
+        <tbody>
+          ${txRowsHTML}
+        </tbody>
+      </table>
+
+      <div style="border-top: 1px solid #000; margin: 10px 0 4px 0;"></div>
+      <table style="width: 100%; font-size: 9px; margin-top: 6px; font-weight: 600; color: #000;">
+        <tr>
+          <td style="text-align: left; width: 55%;">Printed:<br>${esc(new Date().toLocaleString())}</td>
+          <td style="text-align: right; width: 45%; vertical-align: bottom;">____________________<br><strong style="font-weight: 900;">Cashier Sign</strong></td>
+        </tr>
+      </table>
+
+      <div style="border-top: 1px solid #000; margin: 7px 0 5px 0;"></div>
+      <div style="border: 1.5px dashed #000; padding: 5px 4px; margin: 8px 0; color: #000; background: #fff; border-radius: 4px;">
+        <table style="width: 100%; border-collapse: collapse; text-align: left;">
+          <tr>
+            <td style="width: 38px; vertical-align: middle;"><svg viewBox="0 0 100 100" style="width: 32px; height: 32px; display: block;"><polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="#000"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="84" r="5" fill="#fff"/><text x="50" y="64" fill="#fff" font-family="'Courier New', monospace" font-weight="900" font-size="30" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text></svg></td>
+            <td style="vertical-align: middle; padding-left: 5px;"><div style="font-size: 16px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;">SmartFix</div><div style="border-bottom: 1.5px solid #000; margin: 3px 0 5px 0; position: relative; width: 95%;"><div style="position: absolute; right: 0; bottom: -3px; width: 4px; height: 4px; background: #000; border-radius: 50%;"></div></div><div style="font-size: 6.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">"Your Concern, We Customize"</div><div style="font-size: 5.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">[ CODE • HARDWARE • DEV ]</div><div style="font-size: 7px; font-weight: 900; margin-top: 3px; white-space: nowrap;">CALL / WHATSAPP: +91 9046356631</div></td>
+          </tr>
+        </table>
+      </div>
+      <div style="border-top: 1px solid #000; margin: 5px 0 2px 0;"></div>
+      <div style="text-align: center; font-size: 10.5px; font-weight: 900; line-height: 1.5; color: #000;">Developed by Debapriya Sarkar<br><span style="font-size: 9px; font-weight: 600;">SmartFix Pro &copy; 2026</span></div>
+      <div style="height: 5mm;"></div>
+    </div>
+  `;
+
+  document.body.classList.remove('mode-a4');
+  document.body.classList.add('mode-thermal');
+  executeDirectPrint(thermalHTML);
 }
 
 function printDirectDailyReport(){const selectedDate=document.getElementById('dailyReportDatePicker').value||getTodayStr();const sName=esc(currentStore?currentStore.shopName:"SMARTFIX MOBILE CARE");const advRecv=document.getElementById('dailyAdvReceived').innerText;const delCash=document.getElementById('dailyDeliveryCash').innerText;const onlineUPI=document.getElementById('dailyOnlineTotal').innerText;const advRef=document.getElementById('dailyAdvRefunded').innerText;const netCash=document.getElementById('dailyNetCash').innerText;const auditTableHTML=document.getElementById('dailyAuditTable').outerHTML;const summary=`
