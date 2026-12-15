@@ -135,7 +135,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <svg class="smartfix-logo-svg" viewBox="0 0 100 100"><defs><linearGradient id="sfLogoGrad"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#c7d2fe"/></linearGradient></defs><g transform="rotate(-45 50 50)"><path d="M 36 8 L 44 8 L 44 26 L 56 26 L 56 8 L 64 8 L 64 34 L 36 34 Z" fill="url(#sfLogoGrad)"/><rect x="45" y="34" width="10" height="54" rx="4" fill="url(#sfLogoGrad)"/></g><g transform="rotate(45 50 50)"><rect x="42" y="58" width="16" height="30" rx="4" fill="url(#sfLogoGrad)"/><rect x="47.5" y="24" width="5" height="34" fill="url(#sfLogoGrad)"/><rect x="45" y="12" width="10" height="14" rx="1" fill="url(#sfLogoGrad)"/></g></svg>
 </div>
 <div id="authTitleArea">
-<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.8</span></h1>
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.9</span></h1>
 <p class="text-[11px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-0.5">Complete Mobile Workshop & Retail OS</p>
 </div>
 </div>
@@ -235,7 +235,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 
 <div class="pt-4 border-t border-slate-800/80 mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 relative z-10">
-<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.8 Auto-Sync Vault</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.9 Auto-Sync Vault</span>
 <span>Lead Dev: <strong class="text-indigo-300">Debapriya Sarkar</strong></span>
 </div>
 </div>
@@ -1888,11 +1888,15 @@ async function submitDueCollection() {
   }
 }
 
+// =========================================================================
+// JOB CARDS RENDERER (SEARCHES ALL DATES AUTOMATICALLY WHEN TYPING)
+// =========================================================================
 function renderJobCards(){
 const isComplaintsTab=!document.getElementById('view-complaints').classList.contains('hidden');
 const q=(document.getElementById(isComplaintsTab?'complaintSearchInput':'searchInput')?.value||'').trim().toLowerCase();
-const fromDate=document.getElementById(isComplaintsTab?'complaintFromDate':'trackFromDate')?.value||'';
-const toDate=document.getElementById(isComplaintsTab?'complaintToDate':'trackToDate')?.value||'';
+const hasSearchQuery=q.length>0;
+const fromDate=hasSearchQuery?'':(document.getElementById(isComplaintsTab?'complaintFromDate':'trackFromDate')?.value||'');
+const toDate=hasSearchQuery?'':(document.getElementById(isComplaintsTab?'complaintToDate':'trackToDate')?.value||'');
 const container=document.getElementById(isComplaintsTab?'complaintCardGrid':'jobCardGrid');
 container.innerHTML='';
 
@@ -1910,7 +1914,7 @@ if(toDate&&dateA>toDate&&dateB>toDate)return false;
 return true;
 });
 if(!isComplaintsTab){document.getElementById('cntAll').innerText=filteredByDateAndQuery.length;document.getElementById('cntPending').innerText=filteredByDateAndQuery.filter(j=>j.status==='Pending').length;document.getElementById('cntPartsOrder').innerText=filteredByDateAndQuery.filter(j=>j.status==='Parts-Ordered').length;document.getElementById('cntReady').innerText=filteredByDateAndQuery.filter(j=>j.status==='Ready').length;document.getElementById('cntUnrepair').innerText=filteredByDateAndQuery.filter(j=>j.status==='Unrepairable').length;document.getElementById('cntDelivered').innerText=filteredByDateAndQuery.filter(j=>j.status==='Delivered').length;}
-const filtered=currentStatusFilter==='ALL'?filteredByDateAndQuery:filteredByDateAndQuery.filter(j=>j.status===currentStatusFilter);
+const filtered=(currentStatusFilter==='ALL'||hasSearchQuery)?filteredByDateAndQuery:filteredByDateAndQuery.filter(j=>j.status===currentStatusFilter);
 if(filtered.length===0){container.innerHTML=`<div class="col-span-full py-10 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-3xl"><i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-600"></i><p class="text-sm font-medium">No records found</p></div>`;return;}
 filtered.forEach(job=>{
 const isDelivered=job.status==="Delivered";const isUnrepairable=job.status==="Unrepairable";const isReady=job.status==="Ready";const isPartsOnly=job.status==="Parts-Ordered";const hasDue=(job.dueBalance||0)>0;const discPct=getEffectiveDiscount(job);
@@ -2334,9 +2338,6 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
     }
 }
 
-// =========================================================================
-// COMPACT 58MM THERMAL VOUCHER WITH INDIVIDUAL QR CODE PER BILL
-// =========================================================================
 async function printDirectThermalVoucher(job,isDualIntake=false){
 const isUnrepairable=job.status==="Unrepairable";const isDelivered=job.status==="Delivered";const isPartsOnly=job.status==="Parts-Ordered";
 let voucherTitle="REPAIR INTAKE MEMO";if(isPartsOnly)voucherTitle="PARTS ORDER BOOKING RECEIPT";else if(isUnrepairable)voucherTitle="NON-REPAIR RETURN VOUCHER";else if(isDelivered)voucherTitle="REPAIR DELIVERY CASH MEMO";else if(job.isComplaint)voucherTitle="WARRANTY COMPLAINT RECEIPT";
@@ -2445,9 +2446,6 @@ document.body.classList.remove('mode-a4');document.body.classList.add('mode-ther
 executeDirectPrint(printHTML);
 }
 
-// =========================================================================
-// 58MM THERMAL DAILY CASHIER REPORT PRINT FUNCTION
-// =========================================================================
 function printDirectDailyThermal() {
   renderDailyCashReport();
   const selectedDate = document.getElementById('dailyReportDatePicker').value || getTodayStr();
