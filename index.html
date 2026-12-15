@@ -17,7 +17,7 @@
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
 <style>
 @page thermalpage{size:58mm auto;margin:0}@page a4page{size:A4 landscape;margin:12mm}body.mode-thermal{page:thermalpage}body.mode-a4{page:a4page}
-@media print{html,body{width:58mm!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}body>*:not(#masterDirectPrintArea){display:none!important}#masterDirectPrintArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:58mm!important;max-width:58mm!important;padding:4mm 3mm 12mm 3mm!important;margin:0!important;background:#fff!important;color:#000!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:600!important;font-size:11px!important;line-height:1.4!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#masterDirectPrintArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color:#000!important}.receipt-cut-line{page-break-after:always!important;border-bottom:2px solid #000!important;margin:12px 0!important;padding-bottom:10px!important}body.mode-a4{width:297mm!important;max-width:297mm!important}body.mode-a4 #masterDirectPrintArea{width:297mm!important;max-width:297mm!important;padding:12mm!important;font-family:Arial,sans-serif!important;font-size:11px!important}}
+@media print{html,body{width:58mm!important;height:auto!important;margin:0!important;padding:0!important;background:#fff!important;color:#000!important}body>*:not(#masterDirectPrintArea){display:none!important}#masterDirectPrintArea{display:block!important;position:absolute!important;left:0!important;top:0!important;width:58mm!important;max-width:58mm!important;padding:2mm 2.5mm 6mm 2.5mm!important;margin:0!important;background:#fff!important;color:#000!important;font-family:Arial,Helvetica,sans-serif!important;font-weight:600!important;font-size:11px!important;line-height:1.28!important;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}#masterDirectPrintArea *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important;color:#000!important}.receipt-cut-line{page-break-after:always!important;border-bottom:2px solid #000!important;margin:6px 0!important;padding-bottom:6px!important}body.mode-a4{width:297mm!important;max-width:297mm!important}body.mode-a4 #masterDirectPrintArea{width:297mm!important;max-width:297mm!important;padding:12mm!important;font-family:Arial,sans-serif!important;font-size:11px!important}}
 @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}.animate-fade{animation:fadeIn .35s ease-out forwards}
 @keyframes pulseGlow{0%,100%{opacity:.35;transform:scale(1)}50%{opacity:.65;transform:scale(1.05)}}.animate-glow{animation:pulseGlow 6s infinite ease-in-out}
 .badge-shimmer{background:linear-gradient(90deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.18) 50%,rgba(255,255,255,0) 100%);background-size:200% 100%;animation:shimmer 2.5s infinite}
@@ -134,7 +134,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <svg class="smartfix-logo-svg" viewBox="0 0 100 100"><defs><linearGradient id="sfLogoGrad"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#c7d2fe"/></linearGradient></defs><g transform="rotate(-45 50 50)"><path d="M 36 8 L 44 8 L 44 26 L 56 26 L 56 8 L 64 8 L 64 34 L 36 34 Z" fill="url(#sfLogoGrad)"/><rect x="45" y="34" width="10" height="54" rx="4" fill="url(#sfLogoGrad)"/></g><g transform="rotate(45 50 50)"><rect x="42" y="58" width="16" height="30" rx="4" fill="url(#sfLogoGrad)"/><rect x="47.5" y="24" width="5" height="34" fill="url(#sfLogoGrad)"/><rect x="45" y="12" width="10" height="14" rx="1" fill="url(#sfLogoGrad)"/></g></svg>
 </div>
 <div id="authTitleArea">
-<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.6</span></h1>
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.7</span></h1>
 <p class="text-[11px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-0.5">Complete Mobile Workshop & Retail OS</p>
 </div>
 </div>
@@ -234,7 +234,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 
 <div class="pt-4 border-t border-slate-800/80 mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 relative z-10">
-<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.6 Auto-Sync Vault</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.7 Auto-Sync Vault</span>
 <span>Lead Dev: <strong class="text-indigo-300">Debapriya Sarkar</strong></span>
 </div>
 </div>
@@ -867,6 +867,19 @@ function storeMirrorKey(){return getStoreScopedKey(STORE_MIRROR_KEY);}
 const debouncedRenderJobCards=debounce(()=>renderJobCards(),200);
 const debouncedRenderCustomers=debounce(()=>renderCustomers(),200);
 
+// HELPER: Build Live Customer Tracking URL (track.html)
+function buildCustomerTrackLink(billNo) {
+    const storeId = auth.currentUser?.uid || '';
+    try {
+        const trackUrl = new URL('track.html', window.location.href);
+        if (storeId) trackUrl.searchParams.set('store', storeId);
+        if (billNo) trackUrl.searchParams.set('bill', billNo);
+        return trackUrl.toString();
+    } catch (_) {
+        return `https://billingsoftware2026-rgb.github.io/billing-software/track.html?store=${encodeURIComponent(storeId)}&bill=${encodeURIComponent(billNo)}`;
+    }
+}
+
 function getJobSortTime(job) {
     if (typeof job.createdAtMs === 'number' && !isNaN(job.createdAtMs)) return job.createdAtMs;
     if (job.createdAt) {
@@ -1098,7 +1111,8 @@ function checkAutoReminders() {
             const diffDays = Math.floor((today - readyDate) / (1000 * 60 * 60 * 24));
             
             if(diffDays >= 3 && !job.reminderSent) {
-                const msg = `Dear ${job.customerName},\n\nYour device *${job.model}* is ready for pickup since ${diffDays} days. Please collect it at your earliest convenience.\n\nThank you,\n${currentStore.shopName}`;
+                const trackLink = buildCustomerTrackLink(job.billNo);
+                const msg = `Dear ${job.customerName},\n\nYour device *${job.model}* is ready for pickup since ${diffDays} days. Please collect it at your earliest convenience.\n\nTrack Status: ${trackLink}\n\nThank you,\n${currentStore.shopName}`;
                 sendWhatsAppAPI(job.phone, msg).then(() => {
                     db.collection('stores').doc(auth.currentUser.uid).collection('jobs').doc(job.billNo).update({ reminderSent: true });
                 });
@@ -1619,7 +1633,7 @@ const appliedDiscountReason=isLoyaltyEnabled() ? (document.getElementById('appli
 const discountAmount=appliedDiscountPercent>0?Math.round(est*appliedDiscountPercent/100):0;
 const partName=document.getElementById('intakePartName').value.trim();
 const partId=partName ? document.getElementById('intakePartId').value : '';
-const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`Intake created${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
+const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'}${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
 syncJobToFirestore(newJob);
 if(partId)adjustStockForJob('',partId);
 printDirectThermalVoucher(newJob,true);
@@ -1629,8 +1643,12 @@ activateTab('trackJobs');
 renderDailyCashReport();
 renderJobCards();
 
+// Send Intake / Parts Order WhatsApp with Live Tracking Link if API configured
 if(currentStore && currentStore.waApiUrl) {
-    let msg = `Dear ${newJob.customerName},\n\nThank you for choosing ${currentStore.shopName}.\n\nYour device *${newJob.model}* has been received for repair.\nBill No: *${newJob.billNo}*\nEstimated Cost: ₹${est}\n\nWe will notify you once it's ready.`;
+    const trackLink = buildCustomerTrackLink(newJob.billNo);
+    let msg = isPartsOnly
+        ? `Dear ${newJob.customerName},\n\nThank you for choosing *${currentStore.shopName}*.\n\nYour spare parts booking (*${newJob.fault}*) for *${newJob.model}* is registered.\nBill No: *${newJob.billNo}*\nEstimated Cost: ₹${est}\n\n🔍 Track Live Status: ${trackLink}\n\nWe will notify you once the part arrives.`
+        : `Dear ${newJob.customerName},\n\nThank you for choosing *${currentStore.shopName}*.\n\nYour device *${newJob.model}* has been received for repair.\nBill No: *${newJob.billNo}*\nEstimated Cost: ₹${est}\n\n🔍 Track Live Status: ${trackLink}\n\nWe will notify you once it's ready.`;
     sendWhatsAppAPI(newJob.phone, msg);
 }
 
@@ -1695,18 +1713,52 @@ async function logFollowUp(billNo,type,note){const idx=repairJobs.findIndex(j=>j
 
 function handleCallFollowUp(billNo,phone){logFollowUp(billNo,"Call",`Direct call to ${phone}`);}
 
+// =========================================================================
+// UPDATE PARTS ORDER SUB-STATUS (Order Pending / Ordered / Part Arrived)
+// =========================================================================
+async function updatePartsOrderSubStatus(billNo, newSubStatus) {
+  const idx = repairJobs.findIndex(j => j.billNo === billNo);
+  if (idx === -1) return;
+
+  repairJobs[idx].partsOrderStatus = newSubStatus;
+  if (!repairJobs[idx].followUps) repairJobs[idx].followUps = [];
+  repairJobs[idx].followUps.unshift({
+    type: "Parts Order",
+    time: new Date().toLocaleString(),
+    note: `Parts status updated to: ${newSubStatus}`
+  });
+
+  renderJobCards();
+  await syncJobToFirestore(repairJobs[idx]);
+
+  // If part arrived & WhatsApp API is configured, auto-send alert with live link
+  if (newSubStatus === 'Part Arrived' && currentStore && currentStore.waApiUrl) {
+    const trackLink = buildCustomerTrackLink(billNo);
+    const msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your ordered spare part (*${repairJobs[idx].fault}*) for *${repairJobs[idx].model}* has *ARRIVED* at *${currentStore.shopName}*! 🎉\nBill No: *${billNo}*\n\nPlease bring your phone to our workshop for fitting.\n🔍 Live Tracking: ${trackLink}`;
+    sendWhatsAppAPI(repairJobs[idx].phone, msg);
+  }
+}
+
 function handleStatusWhatsApp(billNo){
 const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;
 const waPhone=normalizePhoneForWhatsApp(job.phone);
 if(!waPhone||waPhone.length<10){alert('Invalid phone');return;}
 const sName=currentStore?(currentStore.shopName||"Service Center"):"Service Center";
 const sPhone=currentStore?(currentStore.shopPhone||""):"";
+const trackLink=buildCustomerTrackLink(job.billNo);
+const partsSub=job.partsOrderStatus||'Order Pending';
+
 let statusMsg="";
 if(job.status==="Ready")statusMsg=`Good news! Your device *${job.model}* is repaired and *READY FOR PICKUP*! 🎉\nKindly bring your memo (*${job.billNo}*).`;
 else if(job.status==="Delivered")statusMsg=`Thank you! Your device *${job.model}* delivered with *${job.warranty||'standard'}* warranty.`;
-else if(job.status==="Parts-Ordered")statusMsg=`Parts (*${job.fault}*) ordered for *${job.model}*. We'll notify you.`;
+else if(job.status==="Parts-Ordered"){
+  if(partsSub==="Part Arrived") statusMsg=`Good news! Your ordered spare part (*${job.fault}*) for *${job.model}* has *ARRIVED* at our workshop! 🎉\nPlease bring your phone for fitting.`;
+  else if(partsSub==="Ordered from Market") statusMsg=`Your spare part (*${job.fault}*) for *${job.model}* has been *ORDERED* from our supplier. We will notify you as soon as it arrives.`;
+  else statusMsg=`Your parts booking (*${job.fault}*) for *${job.model}* is registered and being processed. We will notify you soon.`;
+}
 else if(job.status==="Unrepairable")statusMsg=`Your device *${job.model}* could not be repaired. Please collect it.`;
-else statusMsg=`Your device *${job.model}* is under repair.`;
+else statusMsg=`Your device *${job.model}* is currently under technician check & repair.`;
+
 const diagAmt=parseFloat(job.diagnosedEstimate)||0;
 const diagNote=job.diagnosedNote?`\n🔍 *Diagnosis:* ${job.diagnosedNote}`:'';
 const estimateLine=diagAmt>0?`\n💰 *Estimated Cost:* ₹${diagAmt}`:'';
@@ -1716,12 +1768,15 @@ const promoText = getEffectivePromo();
 let message=`Dear *${job.customerName}*,\n\nGreetings from *${sName}*! 👋\n\n📄 *Bill:* ${job.billNo}\n📱 *Device:* ${job.model}\n`;
 if(job.imei&&job.imei!=='N/A')message+=`🔢 *IMEI:* ${job.imei}\n`;
 message+=`\n${statusMsg}${diagNote}${estimateLine}\n${discLine}\n`;
-if(promoText) message+=`\n🎁 *${promoText}*\n\n`;
+if(promoText) message+=`\n🎁 *${promoText}*\n`;
 const due=parseFloat(job.dueBalance)||0;
-if(due>0&&job.status!=='Unrepairable')message+=`💰 *Due:* ₹${due}\n\n`;
+if(due>0&&job.status!=='Unrepairable')message+=`💰 *Due:* ₹${due}\n`;
+message+=`\n🔗 *Track Live Status:*\n${trackLink}\n\n`;
 if(sPhone)message+=`Helpline: +91 ${sPhone}\n`;
 message+=`Have a great day!`;
-logFollowUp(billNo,"WhatsApp",`Sent WhatsApp update (${job.status})`);
+
+const logLabel = job.status === 'Parts-Ordered' ? `${job.status} - ${partsSub}` : job.status;
+logFollowUp(billNo,"WhatsApp",`Sent WhatsApp update (${logLabel}) with live link`);
 
 if(currentStore && currentStore.waApiUrl) {
     sendWhatsAppAPI(job.phone, message);
@@ -1847,15 +1902,35 @@ const filtered=currentStatusFilter==='ALL'?filteredByDateAndQuery:filteredByDate
 if(filtered.length===0){container.innerHTML=`<div class="col-span-full py-10 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-3xl"><i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-600"></i><p class="text-sm font-medium">No records found</p></div>`;return;}
 filtered.forEach(job=>{
 const isDelivered=job.status==="Delivered";const isUnrepairable=job.status==="Unrepairable";const isReady=job.status==="Ready";const isPartsOnly=job.status==="Parts-Ordered";const hasDue=(job.dueBalance||0)>0;const discPct=getEffectiveDiscount(job);
+const partsSub = job.partsOrderStatus || 'Order Pending';
+
 let statusBadge="";
 if(isDelivered)statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Delivered</span>';
 else if(isUnrepairable)statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-400 border border-rose-500/20">Unrepairable</span>';
 else if(isReady)statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Ready</span>';
-else if(isPartsOnly)statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Parts Ordered</span>';
+else if(isPartsOnly){
+  if(partsSub==='Part Arrived') statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Part Arrived</span>';
+  else if(partsSub==='Ordered from Market') statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Ordered</span>';
+  else statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">Order Pending</span>';
+}
 else statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 border border-amber-500/20">Pending</span>';
+
 const displayEst=parseFloat(job.diagnosedEstimate)||0;const originalEst=parseFloat(job.estCost)||0;const finalAmt=parseFloat(job.finalAmount)||0;
 const totalBilled=isUnrepairable?0:(isDelivered?finalAmt:(displayEst>0?displayEst:originalEst));
 const hasDiagnosis=displayEst>0&&!isDelivered;
+
+// Parts Order Sub-Status Interactive Selector
+const partsSubControls = isPartsOnly ? `
+  <div onclick="event.stopPropagation()" class="mt-2 p-2 rounded-xl bg-slate-950 border border-indigo-500/30 flex items-center justify-between gap-1.5">
+    <span class="text-[10px] font-bold text-indigo-300 uppercase flex items-center gap-1"><i class="fa-solid fa-box"></i> Part Status:</span>
+    <select onchange="updatePartsOrderSubStatus('${escapeHtml(job.billNo)}', this.value)" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-[11px] font-bold text-white focus:outline-none focus:border-indigo-500">
+      <option value="Order Pending" ${partsSub==='Order Pending'?'selected':''}>⏳ Order Pending</option>
+      <option value="Ordered from Market" ${partsSub==='Ordered from Market'?'selected':''}>🚚 Ordered from Market</option>
+      <option value="Part Arrived" ${partsSub==='Part Arrived'?'selected':''}>✅ Part Arrived</option>
+    </select>
+  </div>
+` : '';
+
 const card=document.createElement('div');card.className="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 p-3.5 rounded-2xl flex flex-col justify-between shadow-sm transition";
 card.innerHTML=`
 <div onclick="openJobDetailModal('${escapeHtml(job.billNo)}')" class="cursor-pointer space-y-2">
@@ -1868,12 +1943,13 @@ card.innerHTML=`
 <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span class="truncate max-w-[180px]"><strong class="text-slate-300 font-semibold">${escapeHtml(job.customerName)}</strong></span>${hasDue&&!isUnrepairable?`<span class="text-[10px] text-rose-400 font-bold">Due: ₹${job.dueBalance}</span>`:''}</div>
 <p class="text-[11px] text-slate-400 mt-1 line-clamp-1"><span class="text-slate-500">Issue:</span> ${escapeHtml(job.fault)}</p>
 ${hasDiagnosis&&job.diagnosedNote?`<p class="text-[10px] text-amber-400 mt-0.5 line-clamp-1"><i class="fa-solid fa-stethoscope mr-1"></i>${escapeHtml(job.diagnosedNote)}</p>`:''}
+${partsSubControls}
 </div>
 </div>
 <div class="pt-2.5 mt-2.5 border-t border-slate-800/80 flex items-center justify-between gap-1 flex-wrap">
 <div class="flex items-center gap-1 flex-wrap">
 <a href="tel:${escapeHtml(job.phone)}" onclick="handleCallFollowUp('${escapeHtml(job.billNo)}', '${escapeHtml(job.phone)}')" title="Call" class="w-8 h-8 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 flex items-center justify-center text-xs transition"><i class="fa-solid fa-phone"></i></a>
-<button onclick="handleStatusWhatsApp('${escapeHtml(job.billNo)}')" title="WhatsApp" class="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-sm shadow transition"><i class="fa-brands fa-whatsapp"></i></button>
+<button onclick="handleStatusWhatsApp('${escapeHtml(job.billNo)}')" title="WhatsApp + Live Tracking Link" class="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-sm shadow transition"><i class="fa-brands fa-whatsapp"></i></button>
 <button onclick="openCustomerHistoryModal('${escapeHtml(normalizePhoneLocal(job.phone))}')" title="Customer" class="w-8 h-8 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white border border-indigo-500/30 flex items-center justify-center text-xs transition"><i class="fa-solid fa-user"></i></button>
 ${!isDelivered&&!isUnrepairable?`<button onclick="toggleDeviceReady('${escapeHtml(job.billNo)}')" title="${isReady?'Pending':'Ready'}" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 ${isReady?'bg-blue-600 text-white border-blue-500':'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'}"><i class="fa-solid fa-bell"></i> ${isReady?'Ready':'Set Ready'}</button><button onclick="openDiagnosisModal('${escapeHtml(job.billNo)}')" title="Diagnosis" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition bg-amber-500/20 text-amber-400 border-amber-500/30 hover:bg-amber-500 hover:text-white flex items-center gap-1"><i class="fa-solid fa-stethoscope"></i> Est</button>`:''}
 ${isDelivered&&isWarrantyValid(job)?`<button onclick="checkAndFileWarranty('${escapeHtml(job.billNo)}')" title="Warranty Claim" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition bg-amber-500/20 text-amber-400 border-amber-500/30 hover:bg-amber-500 hover:text-white flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> Claim</button>`:''}
@@ -1894,10 +1970,11 @@ if(window.JsBarcode){container.querySelectorAll('svg.bill-barcode').forEach(svg=
 
 function reprintJob(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(job)printDirectThermalVoucher(job,false);}
 
-function openJobDetailModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;currentViewingJobBill=billNo;document.getElementById('modalJobBill').innerText=job.billNo;document.getElementById('modalJobStatus').innerHTML=`<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300 border border-slate-700">${escapeHtml(job.status)}</span>`;
+function openJobDetailModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;currentViewingJobBill=billNo;document.getElementById('modalJobBill').innerText=job.billNo;document.getElementById('modalJobStatus').innerHTML=`<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-slate-800 text-indigo-300 border border-slate-700">${escapeHtml(job.status)}${job.status==='Parts-Ordered'&&job.partsOrderStatus?' - '+escapeHtml(job.partsOrderStatus):''}</span>`;
 const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(job.estCost)||0;const finalAmt=parseFloat(job.finalAmount)||0;
 const totalBilled=job.status==='Unrepairable'?0:(job.status==='Delivered'?finalAmt:(displayEst>0?displayEst:origEst));
 const discPct=getEffectiveDiscount(job);const discAmt=discPct > 0 ? (parseFloat(job.discountAmount) || 0) : 0;
+const trackLink=buildCustomerTrackLink(job.billNo);
 document.getElementById('modalJobInfoBody').innerHTML=`
 <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950 p-4 rounded-2xl border border-slate-800">
 <div><span class="text-slate-400">Customer:</span> <strong class="text-white block mt-0.5">${escapeHtml(job.customerName)}</strong></div>
@@ -1912,12 +1989,16 @@ ${job.remarks?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 rounded
 <div><span class="text-slate-400">Total Billed:</span> <strong class="text-white block mt-0.5">₹${totalBilled}</strong></div>
 <div><span class="text-slate-400">Advance:</span> <strong class="text-emerald-400 block mt-0.5">₹${job.advPaid} (${escapeHtml(job.advPayMethod||'Cash')})</strong></div>
 ${job.dueBalance>0?`<div class="col-span-2 text-rose-400 font-bold border-t border-slate-800 pt-1.5 flex justify-between items-center"><span>Pending Due: ₹${job.dueBalance}</span><button onclick="closeJobDetailModal(); openCollectDueModal('${escapeHtml(job.billNo)}')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-hand-holding-dollar"></i> Collect Now</button></div>`:''}
+<div class="col-span-2 pt-1.5 border-t border-slate-800 flex items-center justify-between gap-2">
+  <span class="text-slate-400 truncate text-[11px] font-mono">${escapeHtml(trackLink)}</span>
+  <a href="${escapeHtml(trackLink)}" target="_blank" class="px-2.5 py-1 bg-indigo-600/20 hover:bg-indigo-600 text-indigo-300 hover:text-white border border-indigo-500/30 rounded-lg text-[11px] font-bold whitespace-nowrap"><i class="fa-solid fa-up-right-from-square mr-1"></i>Open Live Page</a>
+</div>
 </div>
 `;
 renderFollowUpList(job.followUps||[]);
 document.getElementById('jobDetailModal').classList.remove('hidden');document.getElementById('jobDetailModal').classList.add('flex');}
 
-function renderFollowUpList(logs){const container=document.getElementById('followUpList');container.innerHTML='';document.getElementById('followUpCountBadge').innerText=`${logs.length} Logs`;if(!logs||logs.length===0){container.innerHTML=`<p class="text-xs text-slate-500 py-3 text-center">No follow-ups yet.</p>`;return;}logs.forEach(item=>{let icon='<i class="fa-solid fa-info text-slate-400"></i>';if(item.type==='Call')icon='<i class="fa-solid fa-phone text-emerald-400"></i>';if(item.type==='WhatsApp')icon='<i class="fa-brands fa-whatsapp text-emerald-400"></i>';if(item.type==='Diagnosis')icon='<i class="fa-solid fa-stethoscope text-amber-400"></i>';if(item.type==='Payment')icon='<i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i>';container.innerHTML+=`
+function renderFollowUpList(logs){const container=document.getElementById('followUpList');container.innerHTML='';document.getElementById('followUpCountBadge').innerText=`${logs.length} Logs`;if(!logs||logs.length===0){container.innerHTML=`<p class="text-xs text-slate-500 py-3 text-center">No follow-ups yet.</p>`;return;}logs.forEach(item=>{let icon='<i class="fa-solid fa-info text-slate-400"></i>';if(item.type==='Call')icon='<i class="fa-solid fa-phone text-emerald-400"></i>';if(item.type==='WhatsApp')icon='<i class="fa-brands fa-whatsapp text-emerald-400"></i>';if(item.type==='Diagnosis')icon='<i class="fa-solid fa-stethoscope text-amber-400"></i>';if(item.type==='Payment')icon='<i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i>';if(item.type==='Parts Order')icon='<i class="fa-solid fa-box text-indigo-400"></i>';container.innerHTML+=`
 <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 flex items-start gap-2.5 text-xs">
 <div class="mt-0.5">${icon}</div>
 <div class="flex-1"><div class="flex items-center justify-between text-[10px] text-slate-400"><span class="font-bold text-slate-300 uppercase">${escapeHtml(item.type)}</span><span>${escapeHtml(item.time)}</span></div><p class="text-slate-300 mt-0.5">${escapeHtml(item.note)}</p></div>
@@ -1937,7 +2018,8 @@ async function toggleDeviceReady(billNo){
         repairJobs[idx].readyDate = getTodayStr();
         repairJobs[idx].reminderSent = false;
         if(currentStore && currentStore.waApiUrl) {
-            let msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your device *${repairJobs[idx].model}* is repaired and *READY FOR PICKUP*.\nBill No: *${repairJobs[idx].billNo}*\n\nPlease collect it from ${currentStore.shopName}.`;
+            const trackLink = buildCustomerTrackLink(billNo);
+            let msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your device *${repairJobs[idx].model}* is repaired and *READY FOR PICKUP*.\nBill No: *${repairJobs[idx].billNo}*\n\n🔍 Live Status: ${trackLink}\n\nPlease collect it from ${currentStore.shopName}.`;
             sendWhatsAppAPI(repairJobs[idx].phone, msg);
         }
     }
@@ -2046,7 +2128,8 @@ renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTab
 syncJobToFirestore(repairJobs[idx]);
 
 if(currentStore && currentStore.waApiUrl) {
-    let msg = `Dear ${repairJobs[idx].customerName},\n\nThank you for choosing *${currentStore.shopName}*!\nYour device *${repairJobs[idx].model}* has been delivered successfully.\n`;
+    const trackLink = buildCustomerTrackLink(repairJobs[idx].billNo);
+    let msg = `Dear ${repairJobs[idx].customerName},\n\nThank you for choosing *${currentStore.shopName}*!\nYour device *${repairJobs[idx].model}* has been delivered successfully.\nReceipt & Status: ${trackLink}\n`;
     if (currentStore.googleReviewLink) {
         msg += `\nPlease take a moment to rate our service on Google (1-5 Stars):\n${currentStore.googleReviewLink}\n\nYour feedback helps us grow! 🙏`;
     } else {
@@ -2068,6 +2151,7 @@ const oldPartId=repairJobs[idx].partId||'';
 repairJobs[idx].partId=newPartId;
 repairJobs[idx].partName=editedPartName;
 repairJobs[idx].customerName=document.getElementById('editCustName').value.trim();repairJobs[idx].phone=document.getElementById('editCustPhone').value.trim();repairJobs[idx].model=document.getElementById('editModel').value.trim();repairJobs[idx].imei=document.getElementById('editImei').value.trim();repairJobs[idx].fault=document.getElementById('editFault').value.trim();repairJobs[idx].idType=document.getElementById('editIdType').value;repairJobs[idx].idNumber=document.getElementById('editIdNumber').value.trim();repairJobs[idx].remarks=document.getElementById('editRemarks').value.trim();repairJobs[idx].status=newStatus;
+if(newStatus==='Parts-Ordered'&&!repairJobs[idx].partsOrderStatus)repairJobs[idx].partsOrderStatus='Order Pending';
 const inputCost=parseFloat(document.getElementById('editEstCost').value)||0;
 if(newStatus==='Unrepairable'){repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].partCost=0;repairJobs[idx].netProfit=0;repairJobs[idx].dueBalance=0;repairJobs[idx].refundPaid=parseFloat(repairJobs[idx].advPaid)||0;}
 else{repairJobs[idx].finalAmount=inputCost;repairJobs[idx].estCost=inputCost;repairJobs[idx].diagnosedEstimate=inputCost;repairJobs[idx].advPaid=parseFloat(document.getElementById('editAdvPaid').value)||0;repairJobs[idx].dueBalance=parseFloat(document.getElementById('editDueBalance').value)||0;const pCost=parseFloat(repairJobs[idx].partCost)||0;const discPct=getEffectiveDiscount(repairJobs[idx]);const discAmt=discPct>0?Math.round(inputCost*discPct/100):0;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].netProfit=Math.max(0,Math.max(0,inputCost-discAmt)-pCost);}
@@ -2143,9 +2227,6 @@ document.getElementById('footDue').innerText="₹"+totalMarketDue;
 document.getElementById('footProfit').innerText="₹"+totalProfit;
 }
 
-// =========================================================================
-// EXPORT DUE / CREDIT CUSTOMERS ONLY TO PDF
-// =========================================================================
 function exportDueOnlyPDF() {
   try {
     const { jsPDF } = window.jspdf;
@@ -2232,7 +2313,8 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
     const waPhone=normalizePhoneForWhatsApp(phone);
     if(!waPhone||waPhone.length<10){alert('Invalid phone');return;}
     const sName=currentStore?currentStore.shopName:"SmartFix Mobile Care";
-    const message=`Dear ${name},\nThis is a friendly reminder from *${sName}* regarding *${model}* (Bill: *${billNo}*).\nPending balance: *₹${dueAmount}*.\nKindly settle at your convenience.\nThank you!`;
+    const trackLink=buildCustomerTrackLink(billNo);
+    const message=`Dear ${name},\nThis is a friendly reminder from *${sName}* regarding *${model}* (Bill: *${billNo}*).\nPending balance: *₹${dueAmount}*.\nKindly settle at your convenience.\n\n🔗 Check Bill & Status: ${trackLink}\n\nThank you!`;
     
     if(currentStore && currentStore.waApiUrl) {
         sendWhatsAppAPI(phone, message).then(() => alert("Reminder sent via WhatsApp API!"));
@@ -2241,13 +2323,16 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
     }
 }
 
+// =========================================================================
+// COMPACT 58MM THERMAL VOUCHER (SAME FONT SIZE & STYLE, REDUCED VERTICAL HEIGHT)
+// =========================================================================
 async function printDirectThermalVoucher(job,isDualIntake=false){
 const isUnrepairable=job.status==="Unrepairable";const isDelivered=job.status==="Delivered";const isPartsOnly=job.status==="Parts-Ordered";
 let voucherTitle="REPAIR INTAKE MEMO";if(isPartsOnly)voucherTitle="PARTS ORDER BOOKING RECEIPT";else if(isUnrepairable)voucherTitle="NON-REPAIR RETURN VOUCHER";else if(isDelivered)voucherTitle="REPAIR DELIVERY CASH MEMO";else if(job.isComplaint)voucherTitle="WARRANTY COMPLAINT RECEIPT";
 const sName=esc(currentStore?currentStore.shopName:"TULSI MOBILE STORE");
 const sAddr=esc(currentStore?currentStore.shopAddress:"Main Road, Workshop Station");
 const sPhone=esc(currentStore?currentStore.shopPhone:"9876543210");
-const billBarcodeSvg=createBarcodeSvg(job.billNo);
+const billBarcodeSvg=createBarcodeSvgCompact(job.billNo);
 const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(job.estCost)||0;const finalAmt=parseFloat(job.finalAmount)||0;
 const shownEstimate=isDelivered?finalAmt:(displayEst>0?displayEst:origEst);const totalOrEst=isUnrepairable?0:shownEstimate;
 const advPaid=parseFloat(job.advPaid)||0;const delCollected=parseFloat(job.deliveryCollected)||0;const due=parseFloat(job.dueBalance)||0;
@@ -2260,93 +2345,83 @@ if(isUnrepairable)paymentStatusText="RETURNED (CLOSED)";else if(isDelivered)paym
 
 let printHTML=`
 <div>
-<div class="${isDualIntake?'receipt-cut-line':''}" style="padding: 2px 0;">
-<div style="height: 8px;"></div>
-<div style="text-align: center; margin-bottom: 5px;"><h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; color: #000;">${sName}</h2><p style="font-size: 9.5px; font-weight: 600; margin: 2px 0; color: #000;">${sAddr}</p><p style="font-size: 9.5px; font-weight: 900; margin: 1px 0; color: #000;">Helpdesk: +91 ${sPhone}</p></div>
-<div style="border-top: 1.5px solid #000; margin: 4px 0;"></div>
-<div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.5px; padding: 2px 0; color: #000;">${voucherTitle}</div>
-<div style="text-align: center; font-size: 9.5px; font-weight: 600; font-family: monospace; margin-bottom: 3px; color: #000;">Memo No: <strong style="font-weight: 900;">${esc(job.billNo)}</strong><div style="display:flex;justify-content:center;margin-top:3px;background:#fff;">${billBarcodeSvg}</div></div>
-<div style="border-top: 1px solid #000; margin: 4px 0;"></div>
-<table style="width: 100%; font-size: 10.5px; line-height: 1.4; font-weight: 600; color: #000;">
-<tr><td style="width: 45%;">Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.intakeDate)}</td></tr>
+<div class="${isDualIntake?'receipt-cut-line':''}" style="padding: 1px 0;">
+<div style="text-align: center; margin-bottom: 3px;"><h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.4px; color: #000;">${sName}</h2><p style="font-size: 9.5px; font-weight: 600; margin: 1px 0; color: #000;">${sAddr}</p><p style="font-size: 9.5px; font-weight: 900; margin: 0; color: #000;">Helpdesk: +91 ${sPhone}</p></div>
+<div style="border-top: 1.5px solid #000; margin: 2px 0;"></div>
+<div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.4px; padding: 1px 0; color: #000;">${voucherTitle}</div>
+<div style="text-align: center; font-size: 9.5px; font-weight: 600; font-family: monospace; margin-bottom: 2px; color: #000;">Memo No: <strong style="font-weight: 900;">${esc(job.billNo)}</strong><div style="display:flex;justify-content:center;margin-top:2px;background:#fff;">${billBarcodeSvg}</div></div>
+<div style="border-top: 1px solid #000; margin: 2px 0;"></div>
+<table style="width: 100%; font-size: 10.5px; line-height: 1.25; font-weight: 600; color: #000; border-collapse: collapse;">
+<tr><td style="width: 42%;">Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.intakeDate)}</td></tr>
 ${isDelivered?`<tr><td>Delivery Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.deliveryDate||'--')}</td></tr>`:''}
 <tr><td>Customer:</td><td style="text-align: right; font-weight: 900;">${esc(job.customerName)}</td></tr>
 <tr><td>Contact:</td><td style="text-align: right; font-weight: 900;">${esc(job.phone)}</td></tr>
 ${job.idNumber?`<tr><td>ID Proof:</td><td style="text-align: right; font-weight: 900;">${esc(job.idType)} - ${esc(job.idNumber)}</td></tr>`:''}
 </table>
-<div style="border-top: 1px solid #000; margin: 4px 0;"></div>
-<table style="width: 100%; font-size: 10.5px; line-height: 1.4; font-weight: 600; color: #000;">
+<div style="border-top: 1px solid #000; margin: 2px 0;"></div>
+<table style="width: 100%; font-size: 10.5px; line-height: 1.25; font-weight: 600; color: #000; border-collapse: collapse;">
 <tr><td>Device Model:</td><td style="text-align: right; font-weight: 900;">${esc(job.model)}</td></tr>
 <tr><td>IMEI:</td><td style="text-align: right; font-family: monospace; font-weight: 900;">${esc(job.imei)}</td></tr>
 <tr><td>Requirement:</td><td style="text-align: right; font-weight: 900;">${esc(job.fault)}</td></tr>
 ${isPartsOnly?`<tr><td colspan="2" style="font-weight: 900; color: #000;">* CUSTOMER HAS DEVICE (PARTS ORDER BOOKED)</td></tr>`:''}
-${job.diagnosedNote&&!isDelivered?`<tr><td colspan="2" style="font-weight: 900; color: #000; padding-top: 3px;">Diagnosis: ${esc(job.diagnosedNote)}</td></tr>`:''}
+${job.diagnosedNote&&!isDelivered?`<tr><td colspan="2" style="font-weight: 900; color: #000; padding-top: 1px;">Diagnosis: ${esc(job.diagnosedNote)}</td></tr>`:''}
 ${isDelivered&&job.partName?`<tr><td>Replaced Parts:</td><td style="text-align: right; font-weight: 900;">${esc(job.partName)}</td></tr>`:''}
 </table>
-<div style="border-top: 1.5px solid #000; margin: 5px 0;"></div>
-<table style="width: 100%; font-size: 10.5px; line-height: 1.4; font-weight: 600; color: #000;">
+<div style="border-top: 1.5px solid #000; margin: 3px 0;"></div>
+<table style="width: 100%; font-size: 10.5px; line-height: 1.25; font-weight: 600; color: #000; border-collapse: collapse;">
 <tr><td>${isDelivered?'Total Service Fee:':(displayEst>0?'Revised Estimate:':'Estimated Cost:')}</td><td style="text-align: right; font-weight: 900;">Rs. ${totalOrEst.toFixed(2)}</td></tr>
 ${discPct>0?`<tr><td style="font-weight: 900; color: #000;">🎁 Loyalty Discount (${discPct}%):</td><td style="text-align: right; font-weight: 900; color: #000;">- Rs. ${discAmt.toFixed(2)}</td></tr>`:''}
 <tr><td>Advance Received:</td><td style="text-align: right; font-weight: 900;">Rs. ${advPaid.toFixed(2)} (${esc(job.advPayMethod||'Cash')})</td></tr>
 ${isDelivered&&delCollected>0?`<tr><td>Delivery & Due Paid:</td><td style="text-align: right; font-weight: 900;">Rs. ${delCollected.toFixed(2)} (${esc(job.deliveryPayMethod||'Cash')})</td></tr>`:''}
 ${due>0&&!isUnrepairable?`<tr><td style="font-weight: 900; color: #000;">Pending Balance:</td><td style="text-align: right; font-weight: 900; color: #000;">Rs. ${due.toFixed(2)}</td></tr>`:''}
 </table>
-<div style="border-top: 1.5px solid #000; margin: 5px 0 3px 0;"></div>
-<table style="width: 100%; font-size: 10.5px; font-weight: 900; color: #000;">
+<div style="border-top: 1.5px solid #000; margin: 3px 0 2px 0;"></div>
+<table style="width: 100%; font-size: 10.5px; font-weight: 900; color: #000; border-collapse: collapse;">
 <tr><td>NET PAYABLE:</td><td style="text-align: right;">Rs. ${Math.max(0,totalOrEst-discAmt).toFixed(2)}</td></tr>
 <tr><td style="font-size: 9.5px;">Payment Mode:</td><td style="text-align: right; font-size: 9.5px;">${paymentStatusText}</td></tr>
 </table>
-${isLoyaltyEnabled() ? (discPct>0 ? `<div style="margin: 5px 0; border: 1.5px dashed #000; padding: 4px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 YOU SAVED Rs. ${discAmt.toFixed(2)} (${esc(job.discountTier||'')} LOYALTY) 🎁</div>` : `<div style="margin: 5px 0; border: 1.5px dashed #000; padding: 4px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 THANK YOU! NEXT VISIT: 2% LOYALTY DISCOUNT 🎁</div>`) : ''}
-${promoText ? `<div style="margin: 6px 0 4px 0; border: 1.5px dashed #000; padding: 5px 4px; text-align: center; font-size: 10px; font-weight: 900; color: #000; background: #fff;">🎁 ${promoText.toUpperCase()} 🎁<br><span style="font-size: 9px; font-weight: 700;">(Bring this bill to claim)</span></div>` : ''}
-<div style="margin: 6px 0 4px 0; border: 1.5px solid #000; padding: 4px; text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.3px; color: #000;">WARRANTY: ${esc((job.warranty||'NO WARRANTY').toUpperCase())}</div>
-<div style="border-top: 1px solid #000; margin: 5px 0;"></div>
-<div style="font-size: 9.5px; font-weight: 600; line-height: 1.5; text-align: justify; color: #000;">
+${isLoyaltyEnabled() ? (discPct>0 ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 2.5px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 SAVED Rs. ${discAmt.toFixed(2)} (${esc(job.discountTier||'')} LOYALTY) 🎁</div>` : `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 2.5px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 NEXT VISIT: 2% LOYALTY DISCOUNT 🎁</div>`) : ''}
+${promoText ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 3px; text-align: center; font-size: 10px; font-weight: 900; color: #000; background: #fff;">🎁 ${promoText.toUpperCase()} 🎁<br><span style="font-size: 9px; font-weight: 700;">(Bring this bill to claim)</span></div>` : ''}
+<div style="margin: 3px 0; border: 1.5px solid #000; padding: 2.5px; text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.3px; color: #000;">WARRANTY: ${esc((job.warranty||'NO WARRANTY').toUpperCase())}</div>
+<div style="border-top: 1px solid #000; margin: 3px 0;"></div>
+<div style="font-size: 9.5px; font-weight: 600; line-height: 1.3; text-align: justify; color: #000;">
 <strong style="font-weight: 900;">TERMS &amp; CONDITIONS:</strong><br>
-<strong style="font-weight: 900;">1.</strong> NO WARRANTY on physical damage, broken glass, liquid damage.<br>
-<strong style="font-weight: 900;">2.</strong> Devices must be claimed within 30 days.<br>
-<strong style="font-weight: 900;">3.</strong> Original memo slip mandatory for pickup.<br>
-<strong style="font-weight: 900;">4.</strong> Valid photo ID may be requested.<br>
-${promoText ? `<strong style="font-weight: 900;">5.</strong> ${promoText}. Valid only with warranty display replacement. Bring this bill to claim.` : ''}
+<strong style="font-weight: 900;">1.</strong> NO WARRANTY on physical damage, broken glass, liquid damage. <strong style="font-weight: 900;">2.</strong> Claim within 30 days.<br>
+<strong style="font-weight: 900;">3.</strong> Original memo slip mandatory for pickup. <strong style="font-weight: 900;">4.</strong> Valid photo ID may be requested.${promoText ? `<br><strong style="font-weight: 900;">5.</strong> ${promoText} (Warranty display only).` : ''}
 </div>
-<div style="border-top: 1px solid #000; margin: 12px 0 4px 0;"></div>
-<table style="width: 100%; font-size: 9.5px; margin-top: 8px; font-weight: 600; color: #000;">
-<tr><td style="text-align: left; width: 50%;">____________________<br><strong style="font-weight: 900;">Customer Signature</strong></td><td style="text-align: right; width: 50%;">____________________<br><strong style="font-weight: 900;">Authorized Signatory</strong></td></tr>
+<table style="width: 100%; font-size: 9.5px; margin-top: 12px; font-weight: 600; color: #000;">
+<tr><td style="text-align: left; width: 50%;">__________________<br><strong style="font-weight: 900;">Customer Sign</strong></td><td style="text-align: right; width: 50%;">__________________<br><strong style="font-weight: 900;">Authorized Sign</strong></td></tr>
 </table>
-<div style="border-top: 1px solid #000; margin: 7px 0 5px 0;"></div>
-<div style="border: 1.5px dashed #000; padding: 5px 4px; margin: 10px 0; color: #000; background: #fff; border-radius: 4px;">
+<div style="border: 1.5px dashed #000; padding: 3.5px 4px; margin: 5px 0 3px 0; color: #000; background: #fff; border-radius: 4px;">
 <table style="width: 100%; border-collapse: collapse; text-align: left;">
 <tr>
-<td style="width: 38px; vertical-align: middle;"><svg viewBox="0 0 100 100" style="width: 32px; height: 32px; display: block;"><polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="#000"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="84" r="5" fill="#fff"/><text x="50" y="64" fill="#fff" font-family="'Courier New', monospace" font-weight="900" font-size="30" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text></svg></td>
-<td style="vertical-align: middle; padding-left: 5px;"><div style="font-size: 16px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;">SmartFix</div><div style="border-bottom: 1.5px solid #000; margin: 3px 0 5px 0; position: relative; width: 95%;"><div style="position: absolute; right: 0; bottom: -3px; width: 4px; height: 4px; background: #000; border-radius: 50%;"></div></div><div style="font-size: 6.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">"Your Concern, We Customize"</div><div style="font-size: 5.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">[ CODE • HARDWARE • DEV ]</div><div style="font-size: 7px; font-weight: 900; margin-top: 3px; white-space: nowrap;">CALL / WHATSAPP: +91 9046356631</div></td>
+<td style="width: 34px; vertical-align: middle;"><svg viewBox="0 0 100 100" style="width: 28px; height: 28px; display: block;"><polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="#000"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="84" r="5" fill="#fff"/><text x="50" y="64" fill="#fff" font-family="'Courier New', monospace" font-weight="900" font-size="30" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text></svg></td>
+<td style="vertical-align: middle; padding-left: 4px;"><div style="font-size: 15px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;">SmartFix</div><div style="border-bottom: 1.5px solid #000; margin: 2px 0 3px 0; position: relative; width: 95%;"><div style="position: absolute; right: 0; bottom: -3px; width: 4px; height: 4px; background: #000; border-radius: 50%;"></div></div><div style="font-size: 6.5px; font-weight: bold; white-space: nowrap;">"Your Concern, We Customize"</div><div style="font-size: 7px; font-weight: 900; margin-top: 1px; white-space: nowrap;">CALL / WHATSAPP: +91 9046356631</div></td>
 </tr>
 </table>
 </div>
-<div style="border-top: 1px solid #000; margin: 5px 0 2px 0;"></div>
-<div style="text-align: center; font-size: 10.5px; font-weight: 900; line-height: 1.5; color: #000;">Developed by Debapriya Sarkar<br><span style="font-size: 9px; font-weight: 600;">SmartFix Pro &copy; 2026</span></div>
-<div style="height: 5mm;"></div>
+<div style="text-align: center; font-size: 10px; font-weight: 900; line-height: 1.3; color: #000;">Developed by Debapriya Sarkar | SmartFix Pro &copy; 2026</div>
 </div>
 `;
-if(isDualIntake){const tagBarcode=createBarcodeSvg(job.billNo);printHTML+=`
-<div style="padding: 2px 0;">
-<div style="height: 8px;"></div>
-<div style="text-align: center; margin-bottom: 3px;"><h3 style="font-size: 12px; font-weight: 900; margin: 0; text-transform: uppercase; color: #000;">WORKSHOP RECORD TAG</h3><p style="font-size: 9.5px; font-weight: 600; margin: 1px 0; color: #000;">${isPartsOnly?'(SPARE PARTS BOOKING TOKEN)':'(ATTACH TO PHONE BACK)'}</p></div>
-<div style="border-top: 1px solid #000; margin: 4px 0;"></div>
-<div style="font-size: 10.5px; font-weight: 600; line-height: 1.5; color: #000;">
-<p style="margin: 2px 0;"><strong style="font-weight:900;">BILL NO :</strong> <span style="font-size: 12px; font-weight: 900; font-family: monospace;">${esc(job.billNo)}</span></p><div style="display:flex;justify-content:center;background:#fff;">${tagBarcode}</div>
-<p style="margin: 2px 0;"><strong style="font-weight:900;">DATE:</strong> ${esc(job.intakeDate)}</p>
-<p style="margin: 2px 0;"><strong style="font-weight:900;">MODEL:</strong> ${esc(job.model)}</p>
-<p style="margin: 2px 0;"><strong style="font-weight:900;">ITEM:</strong> ${esc(job.fault)}</p>
-<p style="margin: 2px 0;"><strong style="font-weight:900;">CUST:</strong> ${esc(job.customerName)} (${esc(job.phone)})</p>
-<p style="margin: 2px 0;"><strong style="font-weight:900;">ADV:</strong> Rs. ${advPaid.toFixed(2)} (${esc(job.advPayMethod||'Cash')})</p>
-${displayEst>0?`<p style="margin: 2px 0;"><strong style="font-weight:900;">EST:</strong> Rs. ${displayEst.toFixed(2)}</p>`:''}
-${isLoyaltyEnabled() && discPct>0?`<p style="margin: 2px 0; background: #fff; border: 1px solid #000; padding: 2px;"><strong style="font-weight:900;">🎁 DISCOUNT:</strong> ${discPct}% (Rs. ${discAmt})</p>`:''}
-${promoText?`<p style="margin: 2px 0; background: #fff; border: 1px solid #000; padding: 2px;"><strong style="font-weight:900;">🎁 PROMO:</strong> ${promoText}</p>`:''}
-${job.idNumber?`<p style="margin: 2px 0;"><strong style="font-weight:900;">ID:</strong> ${esc(job.idType)} - ${esc(job.idNumber)}</p>`:''}
-${job.remarks?`<p style="margin: 2px 0;"><strong style="font-weight:900;">NOTE:</strong> ${esc(job.remarks)}</p>`:''}
+if(isDualIntake){const tagBarcode=createBarcodeSvgCompact(job.billNo);printHTML+=`
+<div style="padding: 1px 0;">
+<div style="text-align: center; margin-bottom: 2px;"><h3 style="font-size: 12px; font-weight: 900; margin: 0; text-transform: uppercase; color: #000;">WORKSHOP RECORD TAG</h3><p style="font-size: 9.5px; font-weight: 600; margin: 0; color: #000;">${isPartsOnly?'(SPARE PARTS BOOKING TOKEN)':'(ATTACH TO PHONE BACK)'}</p></div>
+<div style="border-top: 1px solid #000; margin: 2px 0;"></div>
+<div style="font-size: 10.5px; font-weight: 600; line-height: 1.3; color: #000;">
+<p style="margin: 1px 0;"><strong style="font-weight:900;">BILL NO :</strong> <span style="font-size: 12px; font-weight: 900; font-family: monospace;">${esc(job.billNo)}</span></p><div style="display:flex;justify-content:center;background:#fff;">${tagBarcode}</div>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">DATE:</strong> ${esc(job.intakeDate)}</p>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">MODEL:</strong> ${esc(job.model)}</p>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">ITEM:</strong> ${esc(job.fault)}</p>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">CUST:</strong> ${esc(job.customerName)} (${esc(job.phone)})</p>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">ADV:</strong> Rs. ${advPaid.toFixed(2)} (${esc(job.advPayMethod||'Cash')})</p>
+${displayEst>0?`<p style="margin: 1px 0;"><strong style="font-weight:900;">EST:</strong> Rs. ${displayEst.toFixed(2)}</p>`:''}
+${isLoyaltyEnabled() && discPct>0?`<p style="margin: 1px 0; background: #fff; border: 1px solid #000; padding: 1.5px;"><strong style="font-weight:900;">🎁 DISCOUNT:</strong> ${discPct}% (Rs. ${discAmt})</p>`:''}
+${promoText?`<p style="margin: 1px 0; background: #fff; border: 1px solid #000; padding: 1.5px;"><strong style="font-weight:900;">🎁 PROMO:</strong> ${promoText}</p>`:''}
+${job.idNumber?`<p style="margin: 1px 0;"><strong style="font-weight:900;">ID:</strong> ${esc(job.idType)} - ${esc(job.idNumber)}</p>`:''}
+${job.remarks?`<p style="margin: 1px 0;"><strong style="font-weight:900;">NOTE:</strong> ${esc(job.remarks)}</p>`:''}
 </div>
-<div style="border-top: 1px solid #000; margin: 5px 0;"></div>
-<div style="text-align: center; font-size: 10.5px; font-weight: 900; line-height: 1.5; color: #000;">Developed by Debapriya Sarkar<br><span style="font-size: 9px; font-weight: 600;">SmartFix Pro &copy; 2026</span></div>
-<div style="height: 5mm;"></div>
+<div style="border-top: 1px solid #000; margin: 3px 0;"></div>
+<div style="text-align: center; font-size: 10px; font-weight: 900; line-height: 1.3; color: #000;">Developed by Debapriya Sarkar | SmartFix Pro &copy; 2026</div>
 </div>
 `;}
 printHTML+=`</div>`;
@@ -2355,7 +2430,7 @@ executeDirectPrint(printHTML);
 }
 
 // =========================================================================
-// 58MM THERMAL DAILY CASHIER REPORT PRINT FUNCTION (NEW)
+// 58MM THERMAL DAILY CASHIER REPORT PRINT FUNCTION
 // =========================================================================
 function printDirectDailyThermal() {
   renderDailyCashReport();
@@ -2401,35 +2476,34 @@ function printDirectDailyThermal() {
   }
 
   const thermalHTML = `
-    <div style="padding: 2px 0; color: #000;">
-      <div style="height: 6px;"></div>
-      <div style="text-align: center; margin-bottom: 5px;">
-        <h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; color: #000;">${sName}</h2>
-        <p style="font-size: 9.5px; font-weight: 600; margin: 2px 0; color: #000;">${sAddr}</p>
-        <p style="font-size: 9.5px; font-weight: 900; margin: 1px 0; color: #000;">Helpdesk: +91 ${sPhone}</p>
+    <div style="padding: 1px 0; color: #000;">
+      <div style="text-align: center; margin-bottom: 3px;">
+        <h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.4px; color: #000;">${sName}</h2>
+        <p style="font-size: 9.5px; font-weight: 600; margin: 1px 0; color: #000;">${sAddr}</p>
+        <p style="font-size: 9.5px; font-weight: 900; margin: 0; color: #000;">Helpdesk: +91 ${sPhone}</p>
       </div>
 
-      <div style="border-top: 1.5px solid #000; margin: 4px 0;"></div>
-      <div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.5px; padding: 2px 0; color: #000;">
+      <div style="border-top: 1.5px solid #000; margin: 2px 0;"></div>
+      <div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.4px; padding: 1px 0; color: #000;">
         DAILY CASHIER CLOSING SLIP
       </div>
-      <div style="text-align: center; font-size: 10px; font-weight: 900; margin-bottom: 3px; color: #000;">
+      <div style="text-align: center; font-size: 10px; font-weight: 900; margin-bottom: 2px; color: #000;">
         Report Date: ${esc(selectedDate)}
       </div>
-      <div style="border-top: 1px solid #000; margin: 4px 0;"></div>
+      <div style="border-top: 1px solid #000; margin: 2px 0;"></div>
 
-      <table style="width: 100%; font-size: 10.5px; line-height: 1.45; font-weight: 600; color: #000;">
+      <table style="width: 100%; font-size: 10.5px; line-height: 1.3; font-weight: 600; color: #000;">
         <tr><td>Adv Received (Cash):</td><td style="text-align: right; font-weight: 900;">${esc(advRecv)}</td></tr>
         <tr><td>Delivery &amp; Due Cash:</td><td style="text-align: right; font-weight: 900;">${esc(delCash)}</td></tr>
         <tr><td>Online / UPI Total:</td><td style="text-align: right; font-weight: 900;">${esc(onlineUPI)}</td></tr>
         <tr><td>Advance Refunded:</td><td style="text-align: right; font-weight: 900;">${esc(advRef)}</td></tr>
       </table>
 
-      <div style="margin: 6px 0; border: 1.5px solid #000; padding: 5px 4px; text-align: center; font-size: 11.5px; font-weight: 900; color: #000;">
+      <div style="margin: 4px 0; border: 1.5px solid #000; padding: 3.5px 4px; text-align: center; font-size: 11.5px; font-weight: 900; color: #000;">
         NET CASH IN DRAWER: ${esc(netCash)}
       </div>
 
-      <table style="width: 100%; font-size: 9.5px; line-height: 1.4; font-weight: 600; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 3px 0; margin: 4px 0; color: #000;">
+      <table style="width: 100%; font-size: 9.5px; line-height: 1.3; font-weight: 600; border-top: 1px dashed #000; border-bottom: 1px dashed #000; padding: 2px 0; margin: 3px 0; color: #000;">
         <tr>
           <td>Received: <strong>${esc(cntRecv)}</strong></td>
           <td style="text-align: right;">Delivered: <strong>${esc(cntDel)}</strong></td>
@@ -2440,10 +2514,10 @@ function printDirectDailyThermal() {
         </tr>
       </table>
 
-      <div style="font-size: 10px; font-weight: 900; text-transform: uppercase; margin: 5px 0 3px 0; text-decoration: underline; color: #000;">
+      <div style="font-size: 10px; font-weight: 900; text-transform: uppercase; margin: 4px 0 2px 0; text-decoration: underline; color: #000;">
         Transaction Audit List:
       </div>
-      <table style="width: 100%; border-collapse: collapse; font-size: 9.5px; line-height: 1.3; color: #000;">
+      <table style="width: 100%; border-collapse: collapse; font-size: 9.5px; line-height: 1.25; color: #000;">
         <thead>
           <tr style="border-bottom: 1.5px solid #000;">
             <th style="text-align: left; padding-bottom: 2px;">Bill / Cust</th>
@@ -2456,26 +2530,22 @@ function printDirectDailyThermal() {
         </tbody>
       </table>
 
-      <div style="border-top: 1px solid #000; margin: 10px 0 4px 0;"></div>
-      <table style="width: 100%; font-size: 9px; margin-top: 6px; font-weight: 600; color: #000;">
+      <table style="width: 100%; font-size: 9px; margin-top: 10px; font-weight: 600; color: #000;">
         <tr>
           <td style="text-align: left; width: 55%;">Printed:<br>${esc(new Date().toLocaleString())}</td>
-          <td style="text-align: right; width: 45%; vertical-align: bottom;">____________________<br><strong style="font-weight: 900;">Cashier Sign</strong></td>
+          <td style="text-align: right; width: 45%; vertical-align: bottom;">__________________<br><strong style="font-weight: 900;">Cashier Sign</strong></td>
         </tr>
       </table>
 
-      <div style="border-top: 1px solid #000; margin: 7px 0 5px 0;"></div>
-      <div style="border: 1.5px dashed #000; padding: 5px 4px; margin: 8px 0; color: #000; background: #fff; border-radius: 4px;">
+      <div style="border: 1.5px dashed #000; padding: 3.5px 4px; margin: 5px 0 3px 0; color: #000; background: #fff; border-radius: 4px;">
         <table style="width: 100%; border-collapse: collapse; text-align: left;">
           <tr>
-            <td style="width: 38px; vertical-align: middle;"><svg viewBox="0 0 100 100" style="width: 32px; height: 32px; display: block;"><polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="#000"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="84" r="5" fill="#fff"/><text x="50" y="64" fill="#fff" font-family="'Courier New', monospace" font-weight="900" font-size="30" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text></svg></td>
-            <td style="vertical-align: middle; padding-left: 5px;"><div style="font-size: 16px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;">SmartFix</div><div style="border-bottom: 1.5px solid #000; margin: 3px 0 5px 0; position: relative; width: 95%;"><div style="position: absolute; right: 0; bottom: -3px; width: 4px; height: 4px; background: #000; border-radius: 50%;"></div></div><div style="font-size: 6.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">"Your Concern, We Customize"</div><div style="font-size: 5.5px; font-weight: bold; margin-top: 2px; white-space: nowrap;">[ CODE • HARDWARE • DEV ]</div><div style="font-size: 7px; font-weight: 900; margin-top: 3px; white-space: nowrap;">CALL / WHATSAPP: +91 9046356631</div></td>
+            <td style="width: 34px; vertical-align: middle;"><svg viewBox="0 0 100 100" style="width: 28px; height: 28px; display: block;"><polygon points="50 5, 95 27.5, 95 72.5, 50 95, 5 72.5, 5 27.5" fill="#000"/><circle cx="50" cy="16" r="5" fill="#fff"/><circle cx="50" cy="84" r="5" fill="#fff"/><text x="50" y="64" fill="#fff" font-family="'Courier New', monospace" font-weight="900" font-size="30" text-anchor="middle" letter-spacing="-2">&lt;/&gt;</text></svg></td>
+            <td style="vertical-align: middle; padding-left: 4px;"><div style="font-size: 15px; font-weight: 900; line-height: 1; letter-spacing: -0.5px;">SmartFix</div><div style="border-bottom: 1.5px solid #000; margin: 2px 0 3px 0; position: relative; width: 95%;"><div style="position: absolute; right: 0; bottom: -3px; width: 4px; height: 4px; background: #000; border-radius: 50%;"></div></div><div style="font-size: 6.5px; font-weight: bold; white-space: nowrap;">"Your Concern, We Customize"</div><div style="font-size: 7px; font-weight: 900; margin-top: 1px; white-space: nowrap;">CALL / WHATSAPP: +91 9046356631</div></td>
           </tr>
         </table>
       </div>
-      <div style="border-top: 1px solid #000; margin: 5px 0 2px 0;"></div>
-      <div style="text-align: center; font-size: 10.5px; font-weight: 900; line-height: 1.5; color: #000;">Developed by Debapriya Sarkar<br><span style="font-size: 9px; font-weight: 600;">SmartFix Pro &copy; 2026</span></div>
-      <div style="height: 5mm;"></div>
+      <div style="text-align: center; font-size: 10px; font-weight: 900; line-height: 1.3; color: #000;">Developed by Debapriya Sarkar | SmartFix Pro &copy; 2026</div>
     </div>
   `;
 
@@ -2519,6 +2589,8 @@ const pageHeight=doc.internal.pageSize.height;doc.setFontSize(8);doc.setTextColo
 }catch(e){alert('PDF failed: '+e.message);}}
 
 function createBarcodeSvg(value){if(!window.JsBarcode)return `<span style="font-size:8px;font-weight:bold;">${escapeHtml(value)}</span>`;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');try{window.JsBarcode(svg,String(value||''),{format:'CODE128',displayValue:false,margin:1,height:28,width:1.35,background:'#ffffff',lineColor:'#000000'});return svg.outerHTML;}catch(_){return `<span style="font-family:monospace;font-weight:bold;">${escapeHtml(value)}</span>`;}}
+
+function createBarcodeSvgCompact(value){if(!window.JsBarcode)return `<span style="font-size:8px;font-weight:bold;">${escapeHtml(value)}</span>`;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');try{window.JsBarcode(svg,String(value||''),{format:'CODE128',displayValue:false,margin:0,height:20,width:1.3,background:'#ffffff',lineColor:'#000000'});return svg.outerHTML;}catch(_){return `<span style="font-family:monospace;font-weight:bold;">${escapeHtml(value)}</span>`;}}
 
 function setBackupStatus(message,isError=false){const el=document.getElementById('backupStatus');if(el){el.textContent=message;el.className=`text-xs mt-4 ${isError?'text-rose-300':'text-emerald-300'}`;}}
 function downloadBlob(filename,content,type='application/json'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
