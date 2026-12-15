@@ -11,6 +11,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.6/dist/JsBarcode.all.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="https://unpkg.com/html5-qrcode"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
@@ -134,7 +135,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <svg class="smartfix-logo-svg" viewBox="0 0 100 100"><defs><linearGradient id="sfLogoGrad"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#c7d2fe"/></linearGradient></defs><g transform="rotate(-45 50 50)"><path d="M 36 8 L 44 8 L 44 26 L 56 26 L 56 8 L 64 8 L 64 34 L 36 34 Z" fill="url(#sfLogoGrad)"/><rect x="45" y="34" width="10" height="54" rx="4" fill="url(#sfLogoGrad)"/></g><g transform="rotate(45 50 50)"><rect x="42" y="58" width="16" height="30" rx="4" fill="url(#sfLogoGrad)"/><rect x="47.5" y="24" width="5" height="34" fill="url(#sfLogoGrad)"/><rect x="45" y="12" width="10" height="14" rx="1" fill="url(#sfLogoGrad)"/></g></svg>
 </div>
 <div id="authTitleArea">
-<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.7</span></h1>
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.8</span></h1>
 <p class="text-[11px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-0.5">Complete Mobile Workshop & Retail OS</p>
 </div>
 </div>
@@ -234,7 +235,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 
 <div class="pt-4 border-t border-slate-800/80 mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 relative z-10">
-<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.7 Auto-Sync Vault</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.8 Auto-Sync Vault</span>
 <span>Lead Dev: <strong class="text-indigo-300">Debapriya Sarkar</strong></span>
 </div>
 </div>
@@ -867,7 +868,24 @@ function storeMirrorKey(){return getStoreScopedKey(STORE_MIRROR_KEY);}
 const debouncedRenderJobCards=debounce(()=>renderJobCards(),200);
 const debouncedRenderCustomers=debounce(()=>renderCustomers(),200);
 
-// HELPER: Build Live Customer Tracking URL (track.html)
+function applyDefaultViewDates() {
+    const t = getTodayStr();
+    const trackFrom = document.getElementById('trackFromDate');
+    const trackTo = document.getElementById('trackToDate');
+    if (trackFrom && trackTo) {
+        trackFrom.value = t;
+        trackTo.value = t;
+    }
+    const now = new Date();
+    const monthStart = localDateString(new Date(now.getFullYear(), now.getMonth(), 1));
+    const ledgerFrom = document.getElementById('ledgerFromDate');
+    const ledgerTo = document.getElementById('ledgerToDate');
+    if (ledgerFrom && ledgerTo) {
+        ledgerFrom.value = monthStart;
+        ledgerTo.value = t;
+    }
+}
+
 function buildCustomerTrackLink(billNo) {
     const storeId = auth.currentUser?.uid || '';
     try {
@@ -1639,11 +1657,12 @@ if(partId)adjustStockForJob('',partId);
 printDirectThermalVoucher(newJob,true);
 e.target.reset();
 hideCustomerRecognition();
+if (document.getElementById('trackFromDate')) document.getElementById('trackFromDate').value = today;
+if (document.getElementById('trackToDate')) document.getElementById('trackToDate').value = today;
 activateTab('trackJobs');
 renderDailyCashReport();
 renderJobCards();
 
-// Send Intake / Parts Order WhatsApp with Live Tracking Link if API configured
 if(currentStore && currentStore.waApiUrl) {
     const trackLink = buildCustomerTrackLink(newJob.billNo);
     let msg = isPartsOnly
@@ -1713,9 +1732,6 @@ async function logFollowUp(billNo,type,note){const idx=repairJobs.findIndex(j=>j
 
 function handleCallFollowUp(billNo,phone){logFollowUp(billNo,"Call",`Direct call to ${phone}`);}
 
-// =========================================================================
-// UPDATE PARTS ORDER SUB-STATUS (Order Pending / Ordered / Part Arrived)
-// =========================================================================
 async function updatePartsOrderSubStatus(billNo, newSubStatus) {
   const idx = repairJobs.findIndex(j => j.billNo === billNo);
   if (idx === -1) return;
@@ -1731,7 +1747,6 @@ async function updatePartsOrderSubStatus(billNo, newSubStatus) {
   renderJobCards();
   await syncJobToFirestore(repairJobs[idx]);
 
-  // If part arrived & WhatsApp API is configured, auto-send alert with live link
   if (newSubStatus === 'Part Arrived' && currentStore && currentStore.waApiUrl) {
     const trackLink = buildCustomerTrackLink(billNo);
     const msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your ordered spare part (*${repairJobs[idx].fault}*) for *${repairJobs[idx].model}* has *ARRIVED* at *${currentStore.shopName}*! 🎉\nBill No: *${billNo}*\n\nPlease bring your phone to our workshop for fitting.\n🔍 Live Tracking: ${trackLink}`;
@@ -1785,9 +1800,6 @@ if(currentStore && currentStore.waApiUrl) {
 }
 }
 
-// =========================================================================
-// COLLECT DUE BALANCE MODAL LOGIC
-// =========================================================================
 function openCollectDueModal(billNo) {
   const job = repairJobs.find(j => j.billNo === billNo);
   if (!job) return;
@@ -1919,7 +1931,6 @@ const displayEst=parseFloat(job.diagnosedEstimate)||0;const originalEst=parseFlo
 const totalBilled=isUnrepairable?0:(isDelivered?finalAmt:(displayEst>0?displayEst:originalEst));
 const hasDiagnosis=displayEst>0&&!isDelivered;
 
-// Parts Order Sub-Status Interactive Selector
 const partsSubControls = isPartsOnly ? `
   <div onclick="event.stopPropagation()" class="mt-2 p-2 rounded-xl bg-slate-950 border border-indigo-500/30 flex items-center justify-between gap-1.5">
     <span class="text-[10px] font-bold text-indigo-300 uppercase flex items-center gap-1"><i class="fa-solid fa-box"></i> Part Status:</span>
@@ -2324,7 +2335,7 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
 }
 
 // =========================================================================
-// COMPACT 58MM THERMAL VOUCHER (SAME FONT SIZE & STYLE, REDUCED VERTICAL HEIGHT)
+// COMPACT 58MM THERMAL VOUCHER WITH INDIVIDUAL QR CODE PER BILL
 // =========================================================================
 async function printDirectThermalVoucher(job,isDualIntake=false){
 const isUnrepairable=job.status==="Unrepairable";const isDelivered=job.status==="Delivered";const isPartsOnly=job.status==="Parts-Ordered";
@@ -2333,6 +2344,10 @@ const sName=esc(currentStore?currentStore.shopName:"TULSI MOBILE STORE");
 const sAddr=esc(currentStore?currentStore.shopAddress:"Main Road, Workshop Station");
 const sPhone=esc(currentStore?currentStore.shopPhone:"9876543210");
 const billBarcodeSvg=createBarcodeSvgCompact(job.billNo);
+const qrCodeDataUrl=await createQrCodeDataUrl(buildCustomerTrackLink(job.billNo), 86);
+const qrCodeImgHtml = qrCodeDataUrl
+  ? `<div style="text-align:center;margin:3px 0 2px 0;background:#fff;padding:2px 0;"><img src="${qrCodeDataUrl}" alt="QR ${esc(job.billNo)}" style="width:74px;height:74px;display:inline-block;border:1px solid #000;padding:1px;background:#fff;"><div style="font-size:8px;font-weight:900;color:#000;margin-top:1px;">SCAN FOR LIVE STATUS</div></div>`
+  : '';
 const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(job.estCost)||0;const finalAmt=parseFloat(job.finalAmount)||0;
 const shownEstimate=isDelivered?finalAmt:(displayEst>0?displayEst:origEst);const totalOrEst=isUnrepairable?0:shownEstimate;
 const advPaid=parseFloat(job.advPaid)||0;const delCollected=parseFloat(job.deliveryCollected)||0;const due=parseFloat(job.dueBalance)||0;
@@ -2380,6 +2395,7 @@ ${due>0&&!isUnrepairable?`<tr><td style="font-weight: 900; color: #000;">Pending
 <tr><td>NET PAYABLE:</td><td style="text-align: right;">Rs. ${Math.max(0,totalOrEst-discAmt).toFixed(2)}</td></tr>
 <tr><td style="font-size: 9.5px;">Payment Mode:</td><td style="text-align: right; font-size: 9.5px;">${paymentStatusText}</td></tr>
 </table>
+${qrCodeImgHtml}
 ${isLoyaltyEnabled() ? (discPct>0 ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 2.5px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 SAVED Rs. ${discAmt.toFixed(2)} (${esc(job.discountTier||'')} LOYALTY) 🎁</div>` : `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 2.5px; text-align: center; font-size: 10px; font-weight: 900; color: #000;">🎁 NEXT VISIT: 2% LOYALTY DISCOUNT 🎁</div>`) : ''}
 ${promoText ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 3px; text-align: center; font-size: 10px; font-weight: 900; color: #000; background: #fff;">🎁 ${promoText.toUpperCase()} 🎁<br><span style="font-size: 9px; font-weight: 700;">(Bring this bill to claim)</span></div>` : ''}
 <div style="margin: 3px 0; border: 1.5px solid #000; padding: 2.5px; text-align: center; font-size: 9.5px; font-weight: 900; letter-spacing: 0.3px; color: #000;">WARRANTY: ${esc((job.warranty||'NO WARRANTY').toUpperCase())}</div>
@@ -2592,6 +2608,42 @@ function createBarcodeSvg(value){if(!window.JsBarcode)return `<span style="font-
 
 function createBarcodeSvgCompact(value){if(!window.JsBarcode)return `<span style="font-size:8px;font-weight:bold;">${escapeHtml(value)}</span>`;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');try{window.JsBarcode(svg,String(value||''),{format:'CODE128',displayValue:false,margin:0,height:20,width:1.3,background:'#ffffff',lineColor:'#000000'});return svg.outerHTML;}catch(_){return `<span style="font-family:monospace;font-weight:bold;">${escapeHtml(value)}</span>`;}}
 
+function createQrCodeDataUrl(text, size = 86) {
+  return new Promise((resolve) => {
+    if (!text || !window.QRCode) { resolve(''); return; }
+    const holder = document.createElement('div');
+    holder.style.position = 'fixed';
+    holder.style.left = '-9999px';
+    document.body.appendChild(holder);
+    try {
+      new window.QRCode(holder, {
+        text: String(text),
+        width: size,
+        height: size,
+        colorDark: '#000000',
+        colorLight: '#ffffff',
+        correctLevel: window.QRCode.CorrectLevel.M
+      });
+      setTimeout(() => {
+        const canvas = holder.querySelector('canvas');
+        const img = holder.querySelector('img');
+        let url = '';
+        if (canvas) {
+          try { url = canvas.toDataURL('image/png'); } catch (_) {}
+        }
+        if (!url && img && img.src) {
+          url = img.src;
+        }
+        holder.remove();
+        resolve(url);
+      }, 40);
+    } catch (_) {
+      holder.remove();
+      resolve('');
+    }
+  });
+}
+
 function setBackupStatus(message,isError=false){const el=document.getElementById('backupStatus');if(el){el.textContent=message;el.className=`text-xs mt-4 ${isError?'text-rose-300':'text-emerald-300'}`;}}
 function downloadBlob(filename,content,type='application/json'){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500);}
 
@@ -2641,7 +2693,7 @@ setTimeout(()=>{logoBox.classList.add('logo-revealed');stage.style.display='none
 setTimeout(()=>{logoBox.classList.add('logo-glowing');},3850);
 setTimeout(()=>{if(!logoBox.classList.contains('logo-revealed')){logoBox.classList.add('logo-revealed','logo-glowing');stage.style.display='none';}},6000);});});}
 
-window.addEventListener('DOMContentLoaded',()=>{document.getElementById('currentDateDisplay').innerText=getTodayStr();document.getElementById('dailyReportDatePicker').value=getTodayStr();setTimeout(playLogoIntroAnimation,250);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg animateTransform').forEach(a=>a.setAttribute('begin','indefinite'));}});
+window.addEventListener('DOMContentLoaded',()=>{document.getElementById('currentDateDisplay').innerText=getTodayStr();document.getElementById('dailyReportDatePicker').value=getTodayStr();applyDefaultViewDates();setTimeout(playLogoIntroAnimation,250);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg animateTransform').forEach(a=>a.setAttribute('begin','indefinite'));}});
 </script>
 </body>
 </html>
