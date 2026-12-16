@@ -142,15 +142,32 @@
           </div>
         </div>
 
-        <!-- Current Status Highlight Box -->
-        <div id="statusHighlightBox" class="p-4 sm:p-5 rounded-2xl border flex items-center gap-4">
-          <div id="statusIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
-            <i class="fa-solid fa-wrench"></i>
+        <!-- Current Status Highlight Box + Dropdown Stage Selector -->
+        <div id="statusHighlightBox" class="p-4 sm:p-5 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div id="statusIconBox" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl flex-shrink-0">
+              <i class="fa-solid fa-wrench"></i>
+            </div>
+            <div class="flex-1 min-w-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-80 block">Current Live Status</span>
+              <h3 id="resStatusHeadline" class="text-lg sm:text-xl font-black leading-tight mt-0.5">Received</h3>
+              <p id="resStatusSubtext" class="text-xs mt-1 opacity-90">Your device is registered in our service queue.</p>
+            </div>
           </div>
-          <div class="flex-1 min-w-0">
-            <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-80 block">Current Live Status</span>
-            <h3 id="resStatusHeadline" class="text-lg sm:text-xl font-black leading-tight mt-0.5">Received</h3>
-            <p id="resStatusSubtext" class="text-xs mt-1 opacity-90">Your device is registered in our service queue.</p>
+
+          <!-- Dropdown Menu for Serial Stage View / Update -->
+          <div class="sm:w-52 flex-shrink-0">
+            <label for="stageDropdown" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-300 mb-1">
+              <i class="fa-solid fa-list-check mr-1"></i> Stage Menu
+            </label>
+            <select id="stageDropdown" onchange="handleStageDropdownChange(this.value)" class="w-full bg-slate-950/95 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-indigo-400">
+              <option value="Received">📥 Received</option>
+              <option value="Diagnosed">🔬 Diagnosed</option>
+              <option value="In Repair">🔧 In Repair</option>
+              <option value="Ready">✅ Ready</option>
+              <option value="Delivered">📦 Delivered</option>
+              <option value="Unrepairable">✖ Unrepairable</option>
+            </select>
           </div>
         </div>
 
@@ -165,7 +182,7 @@
           <p id="resWarrantyDetail" class="font-semibold mt-1"></p>
         </div>
 
-        <!-- Serial Repair Procedure Steps (No Waiting; Unrepairable when cancelled/non-repairable) -->
+        <!-- Serial Repair Procedure Steps (No Waiting; Unrepairable when non-repairable) -->
         <div id="progressTrackerWrap" class="pt-1 space-y-2">
           <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
             <span>Service Procedure</span>
@@ -380,6 +397,9 @@
     let unsubJob = null;
     let activeStoreId = '';
     let activeBillNo = '';
+    let latestJobData = null;
+    let latestStoreInfo = null;
+    let latestWaPhone = '';
     let selectedStoreRating = 0;
     let selectedTechRating = 0;
 
@@ -413,6 +433,44 @@
       document.getElementById('errorTitle').innerText = title;
       document.getElementById('errorMessage').innerText = msg;
       document.getElementById('errorBox').classList.remove('hidden');
+    }
+
+    function deriveCurrentStage(job) {
+      const status = job.status || 'Pending';
+      if (status === 'Unrepairable') return 'Unrepairable';
+      if (status === 'Delivered') return 'Delivered';
+      if (status === 'Ready') return 'Ready';
+      if (status === 'Parts-Ordered') {
+        if (job.partsOrderStatus === 'Part Arrived') return 'Ready';
+        if (job.partsOrderStatus === 'Ordered from Market') return 'In Repair';
+        return 'Diagnosed';
+      }
+      const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
+      return hasDiag ? 'In Repair' : 'Received';
+    }
+
+    function handleStageDropdownChange(stageVal) {
+      if (!latestJobData) return;
+      const previewJob = { ...latestJobData };
+      if (stageVal === 'Received') {
+        previewJob.status = 'Pending';
+        previewJob.diagnosedNote = '';
+        previewJob.diagnosedEstimate = 0;
+      } else if (stageVal === 'Diagnosed') {
+        previewJob.status = 'Pending';
+        previewJob.diagnosedNote = previewJob.diagnosedNote || 'Diagnosis completed';
+      } else if (stageVal === 'In Repair') {
+        previewJob.status = 'Pending';
+        previewJob.diagnosedNote = previewJob.diagnosedNote || 'Repair in progress';
+        previewJob.diagnosedEstimate = previewJob.diagnosedEstimate || previewJob.estCost || 1;
+      } else if (stageVal === 'Ready') {
+        previewJob.status = 'Ready';
+      } else if (stageVal === 'Delivered') {
+        previewJob.status = 'Delivered';
+      } else if (stageVal === 'Unrepairable') {
+        previewJob.status = 'Unrepairable';
+      }
+      renderTrackingCard(previewJob, latestStoreInfo || {}, latestWaPhone || '', stageVal);
     }
 
     function setStarRating(target, rating) {
@@ -648,6 +706,9 @@
         document.getElementById('btnCallShop').href = `tel:${cleanShopPhone}`;
       }
 
+      latestStoreInfo = storeInfo;
+      latestWaPhone = waShopPhone;
+
       unsubJob = db.collection('stores').doc(storeId).collection('jobs').doc(billNo)
         .onSnapshot((docSnap) => {
           document.getElementById('loadingBox').classList.add('hidden');
@@ -660,12 +721,16 @@
           }
 
           const job = docSnap.data();
+          latestJobData = job;
           if (!document.getElementById('inputCustPhone').value && job.phone) {
             document.getElementById('inputCustPhone').value = normalizePhone(job.phone) || prefillPhone;
           }
           document.getElementById('inputBillNo').value = billNo;
 
-          renderTrackingCard(job, storeInfo, waShopPhone);
+          const currentStage = deriveCurrentStage(job);
+          document.getElementById('stageDropdown').value = currentStage;
+
+          renderTrackingCard(job, storeInfo, waShopPhone, currentStage);
           hydrateExistingReview(job);
         }, (err) => {
           console.error(err);
@@ -676,11 +741,9 @@
         });
     }
 
-    function renderSerialSteps(job) {
+    function renderSerialSteps(job, activeStage) {
       const status = job.status || 'Pending';
       const isPartsOrder = status === 'Parts-Ordered';
-      const partsSub = job.partsOrderStatus || 'Order Pending';
-      const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
 
       const stepIds = ['sStep1', 'sStep2', 'sStep3', 'sStep4', 'sStep5'];
       stepIds.forEach(id => {
@@ -708,18 +771,18 @@
         el.className = `p-2 rounded-xl border ${cls} font-black shadow-md transition`;
       };
 
-      if (status === 'Unrepairable') {
+      stageText.innerText = activeStage;
+
+      if (activeStage === 'Unrepairable') {
         s5Icon.className = "fa-solid fa-circle-xmark block text-sm mb-1";
         s5Label.innerText = "Unrepairable";
-        stageText.innerText = "Unrepairable";
         markDone('sStep1', 'border-rose-500/30 bg-rose-500/10 text-rose-300');
         markDone('sStep2', 'border-rose-500/30 bg-rose-500/10 text-rose-300');
         markCurrent('sStep5', 'border-rose-400 bg-rose-600 text-white');
         return;
       }
 
-      if (status === 'Delivered') {
-        stageText.innerText = "Delivered";
+      if (activeStage === 'Delivered') {
         markDone('sStep1', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
         markDone('sStep2', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
         markDone('sStep3', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
@@ -728,8 +791,7 @@
         return;
       }
 
-      if (status === 'Ready') {
-        stageText.innerText = "Ready";
+      if (activeStage === 'Ready') {
         markDone('sStep1', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
         markDone('sStep2', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
         markDone('sStep3', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
@@ -737,39 +799,23 @@
         return;
       }
 
-      if (isPartsOrder) {
-        if (partsSub === 'Part Arrived') {
-          stageText.innerText = "Part Arrived";
-          markDone('sStep1', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
-          markDone('sStep2', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
-          markDone('sStep3', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
-          markCurrent('sStep4', 'border-emerald-400 bg-emerald-600 text-white');
-        } else if (partsSub === 'Ordered from Market') {
-          stageText.innerText = "In Repair / Ordered";
-          markDone('sStep1', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
-          markDone('sStep2', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
-          markCurrent('sStep3', 'border-indigo-400 bg-indigo-600 text-white');
-        } else {
-          stageText.innerText = "Diagnosed";
-          markDone('sStep1', 'border-amber-500/30 bg-amber-500/10 text-amber-300');
-          markCurrent('sStep2', 'border-amber-400 bg-amber-500 text-slate-950');
-        }
-        return;
-      }
-
-      // Pending / Serial flow: Received -> Diagnosed -> In Repair
-      if (hasDiag) {
-        stageText.innerText = "In Repair";
+      if (activeStage === 'In Repair') {
         markDone('sStep1', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
         markDone('sStep2', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
         markCurrent('sStep3', 'border-indigo-400 bg-indigo-600 text-white');
-      } else {
-        stageText.innerText = "Received";
-        markCurrent('sStep1', 'border-amber-400 bg-amber-500 text-slate-950');
+        return;
       }
+
+      if (activeStage === 'Diagnosed') {
+        markDone('sStep1', 'border-amber-500/30 bg-amber-500/10 text-amber-300');
+        markCurrent('sStep2', 'border-amber-400 bg-amber-500 text-slate-950');
+        return;
+      }
+
+      markCurrent('sStep1', 'border-amber-400 bg-amber-500 text-slate-950');
     }
 
-    function renderTrackingCard(job, storeInfo, waShopPhone) {
+    function renderTrackingCard(job, storeInfo, waShopPhone, activeStage) {
       document.getElementById('errorBox').classList.add('hidden');
       document.getElementById('resultSection').classList.remove('hidden');
 
@@ -814,7 +860,6 @@
       }
 
       const status = job.status || 'Pending';
-      const partsSub = job.partsOrderStatus || 'Order Pending';
       const isPartsOrder = status === 'Parts-Ordered';
 
       document.getElementById('resTypeBadge').innerText = isPartsOrder
@@ -826,7 +871,7 @@
       const headline = document.getElementById('resStatusHeadline');
       const subtext = document.getElementById('resStatusSubtext');
 
-      renderSerialSteps(job);
+      renderSerialSteps(job, activeStage);
 
       const wBanner = document.getElementById('resWarrantyBanner');
       const wBadge = document.getElementById('resWarrantyBadge');
@@ -849,67 +894,52 @@
         wBanner.classList.add('hidden');
       }
 
-      if (status === 'Delivered') {
-        box.className = "p-4 sm:p-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 flex items-center gap-4";
+      if (activeStage === 'Delivered') {
+        box.className = "p-4 sm:p-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl flex-shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-box"></i>';
         headline.innerText = "Delivered";
         headline.className = "text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5";
         subtext.innerText = `Device delivered on ${job.deliveryDate || 'record'}. Thank you for choosing us!`;
-      } else if (status === 'Unrepairable') {
-        box.className = "p-4 sm:p-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-200 flex items-center gap-4";
+      } else if (activeStage === 'Unrepairable') {
+        box.className = "p-4 sm:p-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl flex-shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
         headline.innerText = "Unrepairable";
         headline.className = "text-lg sm:text-xl font-black text-rose-300 leading-tight mt-0.5";
         subtext.innerText = "Device could not be repaired. Please visit the store to collect your phone.";
-      } else if (status === 'Ready') {
-        box.className = "p-4 sm:p-5 rounded-2xl border border-blue-500/50 bg-blue-500/15 text-blue-100 flex items-center gap-4";
+      } else if (activeStage === 'Ready') {
+        box.className = "p-4 sm:p-5 rounded-2xl border border-blue-500/50 bg-blue-500/15 text-blue-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-blue-500/25 text-blue-300 flex items-center justify-center text-2xl flex-shrink-0";
         iconBox.innerHTML = '<i class="fa-solid fa-check animate-bounce"></i>';
-        headline.innerText = "Ready";
+        headline.innerText = isPartsOrder ? "Part Arrived (Ready)" : "Ready";
         headline.className = "text-lg sm:text-xl font-black text-blue-300 leading-tight mt-0.5";
-        subtext.innerText = "Your device is repaired and ready for pickup. Please bring your receipt.";
-      } else if (isPartsOrder) {
-        if (partsSub === 'Part Arrived') {
-          box.className = "p-4 sm:p-5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-100 flex items-center gap-4";
-          iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-500/25 text-emerald-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-check animate-bounce"></i>';
-          headline.innerText = "Part Arrived (Ready)";
-          headline.className = "text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5";
-          subtext.innerText = "Your requested spare part has arrived at our workshop. Please bring your phone for fitting.";
-        } else if (partsSub === 'Ordered from Market') {
-          box.className = "p-4 sm:p-5 rounded-2xl border border-indigo-500/50 bg-indigo-500/15 text-indigo-100 flex items-center gap-4";
-          iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-500/25 text-indigo-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-wrench"></i>';
-          headline.innerText = "In Repair (Part Ordered)";
-          headline.className = "text-lg sm:text-xl font-black text-indigo-300 leading-tight mt-0.5";
-          subtext.innerText = "Your spare part has been ordered from our supplier.";
-        } else {
-          box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex items-center gap-4";
-          iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-microscope"></i>';
-          headline.innerText = "Diagnosed (Part Booking)";
-          headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
-          subtext.innerText = "Your parts booking is registered and under processing.";
-        }
+        subtext.innerText = isPartsOrder
+          ? "Your requested spare part has arrived at our workshop. Please bring your phone for fitting."
+          : "Your device is repaired and ready for pickup. Please bring your receipt.";
+      } else if (activeStage === 'In Repair') {
+        box.className = "p-4 sm:p-5 rounded-2xl border border-indigo-500/40 bg-indigo-500/15 text-indigo-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-2xl flex-shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-wrench"></i>';
+        headline.innerText = isPartsOrder ? "In Repair (Part Ordered)" : "In Repair";
+        headline.className = "text-lg sm:text-xl font-black text-indigo-300 leading-tight mt-0.5";
+        subtext.innerText = isPartsOrder
+          ? "Your spare part has been ordered from our supplier."
+          : "Diagnosed and currently in repair at our workshop.";
+      } else if (activeStage === 'Diagnosed') {
+        box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-microscope"></i>';
+        headline.innerText = "Diagnosed";
+        headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
+        subtext.innerText = "Device inspection/diagnosis completed.";
       } else {
-        const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
-        if (hasDiag) {
-          box.className = "p-4 sm:p-5 rounded-2xl border border-indigo-500/40 bg-indigo-500/15 text-indigo-100 flex items-center gap-4";
-          iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-wrench"></i>';
-          headline.innerText = "In Repair";
-          headline.className = "text-lg sm:text-xl font-black text-indigo-300 leading-tight mt-0.5";
-          subtext.innerText = "Diagnosed and currently in repair at our workshop.";
-        } else {
-          box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex items-center gap-4";
-          iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-inbox"></i>';
-          headline.innerText = "Received";
-          headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
-          subtext.innerText = "Device received at our workshop and ready for diagnosis.";
-        }
+        box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4";
+        iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
+        iconBox.innerHTML = '<i class="fa-solid fa-inbox"></i>';
+        headline.innerText = "Received";
+        headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
+        subtext.innerText = "Device received at our workshop and ready for diagnosis.";
       }
 
       const isUnrepairable = status === 'Unrepairable';
