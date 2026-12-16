@@ -1754,6 +1754,88 @@ async function updatePartsOrderSubStatus(billNo, newSubStatus) {
   }
 }
 
+// =========================================================================
+// CARD STAGE DROPDOWN HANDLER (REPLACES "SET READY" BUTTON ON TRACKING CARDS)
+// =========================================================================
+function getCardStageValue(job) {
+  const status = job.status || 'Pending';
+  if (status === 'Unrepairable') return 'Unrepairable';
+  if (status === 'Delivered') return 'Delivered';
+  if (status === 'Ready') return 'Ready';
+  if (status === 'Parts-Ordered') {
+    if (job.partsOrderStatus === 'Part Arrived') return 'Ready';
+    if (job.partsOrderStatus === 'Ordered from Market') return 'In Repair';
+    return 'Diagnosed';
+  }
+  const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
+  return hasDiag ? 'In Repair' : 'Received';
+}
+
+async function handleCardStageSelect(billNo, chosenStage) {
+  const idx = repairJobs.findIndex(j => j.billNo === billNo);
+  if (idx === -1) return;
+  const job = repairJobs[idx];
+
+  if (chosenStage === 'Delivered') {
+    openDeliveryModal(billNo, job.estCost, job.advPaid);
+    renderJobCards();
+    return;
+  }
+
+  if (chosenStage === 'Unrepairable') {
+    if (!window.confirm(`Mark Bill "${billNo}" as Unrepairable?`)) {
+      renderJobCards();
+      return;
+    }
+    const advPaid = parseFloat(job.advPaid) || 0;
+    job.status = 'Unrepairable';
+    job.deliveryDate = getTodayStr();
+    job.warranty = 'No Warranty';
+    job.partName = 'Unrepairable / Returned';
+    job.partCost = 0;
+    job.finalAmount = 0;
+    job.estCost = 0;
+    job.refundPaid = advPaid;
+    job.deliveryCollected = 0;
+    job.dueBalance = 0;
+    job.netProfit = 0;
+  } else if (chosenStage === 'Ready') {
+    job.status = 'Ready';
+    job.readyDate = getTodayStr();
+    job.reminderSent = false;
+    if (currentStore && currentStore.waApiUrl) {
+      const trackLink = buildCustomerTrackLink(billNo);
+      const msg = `Dear ${job.customerName},\n\nGood news! Your device *${job.model}* is repaired and *READY FOR PICKUP*.\nBill No: *${job.billNo}*\n\n🔍 Live Status: ${trackLink}\n\nPlease collect it from ${currentStore.shopName}.`;
+      sendWhatsAppAPI(job.phone, msg);
+    }
+  } else if (chosenStage === 'In Repair') {
+    job.status = 'Pending';
+    job.diagnosedNote = job.diagnosedNote || 'Repair in progress';
+    if ((parseFloat(job.diagnosedEstimate) || 0) <= 0) {
+      job.diagnosedEstimate = parseFloat(job.estCost) || 1;
+    }
+  } else if (chosenStage === 'Diagnosed') {
+    job.status = 'Pending';
+    job.diagnosedNote = job.diagnosedNote || 'Device diagnosed';
+  } else if (chosenStage === 'Received') {
+    job.status = 'Pending';
+    job.diagnosedNote = '';
+    job.diagnosedEstimate = 0;
+  }
+
+  if (!job.followUps) job.followUps = [];
+  job.followUps.unshift({
+    type: 'Status',
+    time: new Date().toLocaleString(),
+    note: `Stage set to: ${chosenStage}`
+  });
+
+  renderJobCards();
+  renderDailyCashReport();
+  if (isOwnerAuthenticated) renderLedgerTable();
+  await syncJobToFirestore(job);
+}
+
 function handleStatusWhatsApp(billNo){
 const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;
 const waPhone=normalizePhoneForWhatsApp(job.phone);
@@ -1888,9 +1970,6 @@ async function submitDueCollection() {
   }
 }
 
-// =========================================================================
-// JOB CARDS RENDERER (SEARCHES ALL DATES AUTOMATICALLY WHEN TYPING)
-// =========================================================================
 function renderJobCards(){
 const isComplaintsTab=!document.getElementById('view-complaints').classList.contains('hidden');
 const q=(document.getElementById(isComplaintsTab?'complaintSearchInput':'searchInput')?.value||'').trim().toLowerCase();
@@ -1919,6 +1998,7 @@ if(filtered.length===0){container.innerHTML=`<div class="col-span-full py-10 tex
 filtered.forEach(job=>{
 const isDelivered=job.status==="Delivered";const isUnrepairable=job.status==="Unrepairable";const isReady=job.status==="Ready";const isPartsOnly=job.status==="Parts-Ordered";const hasDue=(job.dueBalance||0)>0;const discPct=getEffectiveDiscount(job);
 const partsSub = job.partsOrderStatus || 'Order Pending';
+const curStage = getCardStageValue(job);
 
 let statusBadge="";
 if(isDelivered)statusBadge='<span class="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Delivered</span>';
@@ -1946,6 +2026,16 @@ const partsSubControls = isPartsOnly ? `
   </div>
 ` : '';
 
+const cardStageDropdown = !isDelivered && !isUnrepairable
+  ? `<select onclick="event.stopPropagation()" onchange="handleCardStageSelect('${escapeHtml(job.billNo)}', this.value)" title="Change Stage" class="px-2 py-1.5 rounded-xl text-[11px] font-bold bg-slate-800 text-white border border-slate-700 focus:outline-none focus:border-indigo-500">
+      <option value="Received" ${curStage==='Received'?'selected':''}>📥 Received</option>
+      <option value="Diagnosed" ${curStage==='Diagnosed'?'selected':''}>🔬 Diagnosed</option>
+      <option value="In Repair" ${curStage==='In Repair'?'selected':''}>🔧 In Repair</option>
+      <option value="Ready" ${curStage==='Ready'?'selected':''}>✅ Ready</option>
+      <option value="Unrepairable">✖ Unrepairable</option>
+    </select><button onclick="openDiagnosisModal('${escapeHtml(job.billNo)}')" title="Diagnosis" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition bg-amber-500/20 text-amber-400 border-amber-500/30 hover:bg-amber-500 hover:text-white flex items-center gap-1"><i class="fa-solid fa-stethoscope"></i> Est</button>`
+  : '';
+
 const card=document.createElement('div');card.className="bg-slate-900 border border-slate-800 hover:border-indigo-500/50 p-3.5 rounded-2xl flex flex-col justify-between shadow-sm transition";
 card.innerHTML=`
 <div onclick="openJobDetailModal('${escapeHtml(job.billNo)}')" class="cursor-pointer space-y-2">
@@ -1966,7 +2056,7 @@ ${partsSubControls}
 <a href="tel:${escapeHtml(job.phone)}" onclick="handleCallFollowUp('${escapeHtml(job.billNo)}', '${escapeHtml(job.phone)}')" title="Call" class="w-8 h-8 rounded-xl bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 flex items-center justify-center text-xs transition"><i class="fa-solid fa-phone"></i></a>
 <button onclick="handleStatusWhatsApp('${escapeHtml(job.billNo)}')" title="WhatsApp + Live Tracking Link" class="w-8 h-8 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white flex items-center justify-center text-sm shadow transition"><i class="fa-brands fa-whatsapp"></i></button>
 <button onclick="openCustomerHistoryModal('${escapeHtml(normalizePhoneLocal(job.phone))}')" title="Customer" class="w-8 h-8 rounded-xl bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white border border-indigo-500/30 flex items-center justify-center text-xs transition"><i class="fa-solid fa-user"></i></button>
-${!isDelivered&&!isUnrepairable?`<button onclick="toggleDeviceReady('${escapeHtml(job.billNo)}')" title="${isReady?'Pending':'Ready'}" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition flex items-center gap-1 ${isReady?'bg-blue-600 text-white border-blue-500':'bg-slate-800 text-slate-300 border-slate-700 hover:text-white'}"><i class="fa-solid fa-bell"></i> ${isReady?'Ready':'Set Ready'}</button><button onclick="openDiagnosisModal('${escapeHtml(job.billNo)}')" title="Diagnosis" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition bg-amber-500/20 text-amber-400 border-amber-500/30 hover:bg-amber-500 hover:text-white flex items-center gap-1"><i class="fa-solid fa-stethoscope"></i> Est</button>`:''}
+${cardStageDropdown}
 ${isDelivered&&isWarrantyValid(job)?`<button onclick="checkAndFileWarranty('${escapeHtml(job.billNo)}')" title="Warranty Claim" class="px-2 py-1.5 rounded-xl text-[11px] font-bold border transition bg-amber-500/20 text-amber-400 border-amber-500/30 hover:bg-amber-500 hover:text-white flex items-center gap-1"><i class="fa-solid fa-shield-halved"></i> Claim</button>`:''}
 </div>
 <div class="flex items-center gap-1">
@@ -1990,6 +2080,14 @@ const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(j
 const totalBilled=job.status==='Unrepairable'?0:(job.status==='Delivered'?finalAmt:(displayEst>0?displayEst:origEst));
 const discPct=getEffectiveDiscount(job);const discAmt=discPct > 0 ? (parseFloat(job.discountAmount) || 0) : 0;
 const trackLink=buildCustomerTrackLink(job.billNo);
+const rev=job.customerReview;
+const reviewBlock=(rev&&(rev.storeRating||rev.techRating))
+  ? `<div class="col-span-2 bg-amber-500/10 border border-amber-500/25 p-2.5 rounded-xl text-amber-200 space-y-1">
+      <div class="font-bold text-amber-300"><i class="fa-solid fa-star mr-1"></i> Customer Rating: Store ${esc(rev.storeRating)}★ &bull; Tech ${esc(rev.techRating)}★</div>
+      ${rev.storeComment?`<div class="text-[11px] text-slate-300">Store: ${esc(rev.storeComment)}</div>`:''}
+      ${rev.techComment?`<div class="text-[11px] text-slate-300">Tech: ${esc(rev.techComment)}</div>`:''}
+    </div>`
+  : '';
 document.getElementById('modalJobInfoBody').innerHTML=`
 <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950 p-4 rounded-2xl border border-slate-800">
 <div><span class="text-slate-400">Customer:</span> <strong class="text-white block mt-0.5">${escapeHtml(job.customerName)}</strong></div>
@@ -2001,6 +2099,7 @@ ${job.diagnosedNote?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 r
 ${discPct>0?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 rounded-lg border border-amber-500/20 flex justify-between"><span>🎁 Loyalty Discount (${discPct}%):</span><strong>-₹${discAmt}</strong></div>`:''}
 ${job.idNumber?`<div class="col-span-2 text-indigo-300"><i class="fa-solid fa-id-card mr-1"></i> ${escapeHtml(job.idType)}: <strong class="font-mono">${escapeHtml(job.idNumber)}</strong></div>`:''}
 ${job.remarks?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 rounded-lg border border-amber-500/20"><i class="fa-solid fa-note-sticky mr-1"></i> ${escapeHtml(job.remarks)}</div>`:''}
+${reviewBlock}
 <div><span class="text-slate-400">Total Billed:</span> <strong class="text-white block mt-0.5">₹${totalBilled}</strong></div>
 <div><span class="text-slate-400">Advance:</span> <strong class="text-emerald-400 block mt-0.5">₹${job.advPaid} (${escapeHtml(job.advPayMethod||'Cash')})</strong></div>
 ${job.dueBalance>0?`<div class="col-span-2 text-rose-400 font-bold border-t border-slate-800 pt-1.5 flex justify-between items-center"><span>Pending Due: ₹${job.dueBalance}</span><button onclick="closeJobDetailModal(); openCollectDueModal('${escapeHtml(job.billNo)}')" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold flex items-center gap-1"><i class="fa-solid fa-hand-holding-dollar"></i> Collect Now</button></div>`:''}
@@ -2013,7 +2112,7 @@ ${job.dueBalance>0?`<div class="col-span-2 text-rose-400 font-bold border-t bord
 renderFollowUpList(job.followUps||[]);
 document.getElementById('jobDetailModal').classList.remove('hidden');document.getElementById('jobDetailModal').classList.add('flex');}
 
-function renderFollowUpList(logs){const container=document.getElementById('followUpList');container.innerHTML='';document.getElementById('followUpCountBadge').innerText=`${logs.length} Logs`;if(!logs||logs.length===0){container.innerHTML=`<p class="text-xs text-slate-500 py-3 text-center">No follow-ups yet.</p>`;return;}logs.forEach(item=>{let icon='<i class="fa-solid fa-info text-slate-400"></i>';if(item.type==='Call')icon='<i class="fa-solid fa-phone text-emerald-400"></i>';if(item.type==='WhatsApp')icon='<i class="fa-brands fa-whatsapp text-emerald-400"></i>';if(item.type==='Diagnosis')icon='<i class="fa-solid fa-stethoscope text-amber-400"></i>';if(item.type==='Payment')icon='<i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i>';if(item.type==='Parts Order')icon='<i class="fa-solid fa-box text-indigo-400"></i>';container.innerHTML+=`
+function renderFollowUpList(logs){const container=document.getElementById('followUpList');container.innerHTML='';document.getElementById('followUpCountBadge').innerText=`${logs.length} Logs`;if(!logs||logs.length===0){container.innerHTML=`<p class="text-xs text-slate-500 py-3 text-center">No follow-ups yet.</p>`;return;}logs.forEach(item=>{let icon='<i class="fa-solid fa-info text-slate-400"></i>';if(item.type==='Call')icon='<i class="fa-solid fa-phone text-emerald-400"></i>';if(item.type==='WhatsApp')icon='<i class="fa-brands fa-whatsapp text-emerald-400"></i>';if(item.type==='Diagnosis')icon='<i class="fa-solid fa-stethoscope text-amber-400"></i>';if(item.type==='Payment')icon='<i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i>';if(item.type==='Parts Order')icon='<i class="fa-solid fa-box text-indigo-400"></i>';if(item.type==='Status')icon='<i class="fa-solid fa-list-check text-cyan-400"></i>';container.innerHTML+=`
 <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800/80 flex items-start gap-2.5 text-xs">
 <div class="mt-0.5">${icon}</div>
 <div class="flex-1"><div class="flex items-center justify-between text-[10px] text-slate-400"><span class="font-bold text-slate-300 uppercase">${escapeHtml(item.type)}</span><span>${escapeHtml(item.time)}</span></div><p class="text-slate-300 mt-0.5">${escapeHtml(item.note)}</p></div>
