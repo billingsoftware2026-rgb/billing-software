@@ -41,6 +41,7 @@
       0% { left: -120%; }
       55%, 100% { left: 130%; }
     }
+    .star-btn.active { color: #fbbf24; transform: scale(1.12); }
   </style>
 </head>
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans antialiased selection:bg-indigo-600 selection:text-white relative overflow-x-hidden">
@@ -148,12 +149,12 @@
           </div>
           <div class="flex-1 min-w-0">
             <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-80 block">Current Live Status</span>
-            <h3 id="resStatusHeadline" class="text-lg sm:text-xl font-black leading-tight mt-0.5">Checking / Under Repair</h3>
-            <p id="resStatusSubtext" class="text-xs mt-1 opacity-90">Our technician is working on your device.</p>
+            <h3 id="resStatusHeadline" class="text-lg sm:text-xl font-black leading-tight mt-0.5">Received</h3>
+            <p id="resStatusSubtext" class="text-xs mt-1 opacity-90">Your device is registered in our service queue.</p>
           </div>
         </div>
 
-        <!-- Warranty / Guarantee Guarantee Banner (Shown clearly for Delivered items) -->
+        <!-- Warranty / Guarantee Banner (Shown clearly for Delivered items) -->
         <div id="resWarrantyBanner" class="hidden p-4 rounded-2xl border text-xs space-y-1">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <span class="font-extrabold uppercase tracking-wider flex items-center gap-1.5">
@@ -164,24 +165,32 @@
           <p id="resWarrantyDetail" class="font-semibold mt-1"></p>
         </div>
 
-        <!-- Visual Step Progress Tracker -->
-        <div id="progressTrackerWrap" class="pt-1">
-          <div class="grid grid-cols-4 gap-1.5 text-center text-[10px] sm:text-xs font-bold">
-            <div id="step1" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
-              <i class="fa-solid fa-clipboard-check block text-sm mb-1"></i>
+        <!-- Serial Repair Procedure Steps (No Waiting; Unrepairable when cancelled/non-repairable) -->
+        <div id="progressTrackerWrap" class="pt-1 space-y-2">
+          <div class="flex items-center justify-between text-[10px] font-bold uppercase tracking-wider text-slate-400">
+            <span>Service Procedure</span>
+            <span id="resSerialStageText" class="text-indigo-300">Received</span>
+          </div>
+          <div id="serialStepsGrid" class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 text-center text-[10px] sm:text-xs font-bold">
+            <div id="sStep1" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
+              <i class="fa-solid fa-inbox block text-sm mb-1"></i>
               <span>Received</span>
             </div>
-            <div id="step2" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
-              <i class="fa-solid fa-screwdriver-wrench block text-sm mb-1"></i>
-              <span id="step2Label">In Progress</span>
+            <div id="sStep2" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
+              <i class="fa-solid fa-microscope block text-sm mb-1"></i>
+              <span>Diagnosed</span>
             </div>
-            <div id="step3" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
-              <i class="fa-solid fa-bell block text-sm mb-1"></i>
-              <span id="step3Label">Ready</span>
+            <div id="sStep3" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
+              <i class="fa-solid fa-wrench block text-sm mb-1"></i>
+              <span id="sStep3Label">In Repair</span>
             </div>
-            <div id="step4" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
-              <i class="fa-solid fa-circle-check block text-sm mb-1"></i>
-              <span>Delivered</span>
+            <div id="sStep4" class="p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
+              <i class="fa-solid fa-check block text-sm mb-1"></i>
+              <span id="sStep4Label">Ready</span>
+            </div>
+            <div id="sStep5" class="col-span-2 sm:col-span-1 p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500">
+              <i id="sStep5Icon" class="fa-solid fa-box block text-sm mb-1"></i>
+              <span id="sStep5Label">Delivered</span>
             </div>
           </div>
         </div>
@@ -251,6 +260,59 @@
         </div>
       </div>
 
+      <!-- CUSTOMER RATING FOR STORE & TECHNICIAN -->
+      <div id="reviewSection" class="bg-slate-900 border border-amber-500/30 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
+        <div class="flex items-center justify-between gap-2 flex-wrap border-b border-slate-800 pb-3">
+          <div>
+            <span class="text-[10px] font-extrabold uppercase tracking-widest text-amber-400">Customer Feedback</span>
+            <h3 class="text-base sm:text-lg font-black text-white">Rate Store &amp; Technician</h3>
+          </div>
+          <span id="reviewSavedBadge" class="hidden text-[10px] font-bold uppercase px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+            <i class="fa-solid fa-check mr-1"></i> Review Saved
+          </span>
+        </div>
+
+        <form onsubmit="handleReviewSubmit(event)" class="space-y-4 text-xs">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <!-- Store Rating -->
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+              <label class="block font-bold text-slate-200">
+                <i class="fa-solid fa-store text-indigo-400 mr-1"></i> Store Service Rating *
+              </label>
+              <div id="storeStars" class="flex items-center gap-2 text-2xl text-slate-600 py-1">
+                <button type="button" onclick="setStarRating('store', 1)" data-star="1" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('store', 2)" data-star="2" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('store', 3)" data-star="3" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('store', 4)" data-star="4" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('store', 5)" data-star="5" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+              </div>
+              <input type="text" id="storeReviewComment" placeholder="Comment on store service (optional)" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+            </div>
+
+            <!-- Technician Rating -->
+            <div class="bg-slate-950 p-4 rounded-2xl border border-slate-800 space-y-2">
+              <label class="block font-bold text-slate-200">
+                <i class="fa-solid fa-user-gear text-emerald-400 mr-1"></i> Technician Work Rating *
+              </label>
+              <div id="techStars" class="flex items-center gap-2 text-2xl text-slate-600 py-1">
+                <button type="button" onclick="setStarRating('tech', 1)" data-star="1" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('tech', 2)" data-star="2" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('tech', 3)" data-star="3" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('tech', 4)" data-star="4" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+                <button type="button" onclick="setStarRating('tech', 5)" data-star="5" class="star-btn transition"><i class="fa-solid fa-star"></i></button>
+              </div>
+              <input type="text" id="techReviewComment" placeholder="Comment on repair / technician (optional)" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-emerald-500">
+            </div>
+          </div>
+
+          <div id="reviewStatusMsg" class="hidden text-xs font-semibold px-3 py-2 rounded-xl"></div>
+
+          <button type="submit" id="submitReviewBtn" class="w-full sm:w-auto px-6 py-3 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black rounded-xl shadow-lg transition flex items-center justify-center gap-2">
+            <i class="fa-solid fa-paper-plane"></i> <span>Submit Rating</span>
+          </button>
+        </form>
+      </div>
+
       <!-- Activity Timeline -->
       <div id="timelineSection" class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl space-y-3">
         <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-300 flex items-center gap-2">
@@ -316,6 +378,10 @@
     const db = firebase.firestore();
 
     let unsubJob = null;
+    let activeStoreId = '';
+    let activeBillNo = '';
+    let selectedStoreRating = 0;
+    let selectedTechRating = 0;
 
     function esc(str) {
       if (str === null || str === undefined) return '';
@@ -347,6 +413,93 @@
       document.getElementById('errorTitle').innerText = title;
       document.getElementById('errorMessage').innerText = msg;
       document.getElementById('errorBox').classList.remove('hidden');
+    }
+
+    function setStarRating(target, rating) {
+      const val = Number(rating) || 0;
+      if (target === 'store') selectedStoreRating = val;
+      if (target === 'tech') selectedTechRating = val;
+
+      const containerId = target === 'store' ? 'storeStars' : 'techStars';
+      document.querySelectorAll(`#${containerId} .star-btn`).forEach(btn => {
+        const s = Number(btn.dataset.star) || 0;
+        if (s <= val) {
+          btn.classList.add('active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('active');
+          btn.classList.add('text-slate-600');
+        }
+      });
+    }
+
+    function hydrateExistingReview(job) {
+      const rev = job.customerReview;
+      const badge = document.getElementById('reviewSavedBadge');
+      if (rev && (rev.storeRating || rev.techRating)) {
+        setStarRating('store', rev.storeRating || 0);
+        setStarRating('tech', rev.techRating || 0);
+        document.getElementById('storeReviewComment').value = rev.storeComment || '';
+        document.getElementById('techReviewComment').value = rev.techComment || '';
+        badge.classList.remove('hidden');
+      } else {
+        setStarRating('store', 0);
+        setStarRating('tech', 0);
+        document.getElementById('storeReviewComment').value = '';
+        document.getElementById('techReviewComment').value = '';
+        badge.classList.add('hidden');
+      }
+    }
+
+    async function handleReviewSubmit(e) {
+      e.preventDefault();
+      const statusMsg = document.getElementById('reviewStatusMsg');
+      statusMsg.classList.add('hidden');
+
+      if (!activeStoreId || !activeBillNo) {
+        statusMsg.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30";
+        statusMsg.innerText = "Please load a valid bill first.";
+        statusMsg.classList.remove('hidden');
+        return;
+      }
+
+      if (selectedStoreRating < 1 || selectedTechRating < 1) {
+        statusMsg.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-500/30";
+        statusMsg.innerText = "Please select 1 to 5 stars for both Store and Technician.";
+        statusMsg.classList.remove('hidden');
+        return;
+      }
+
+      const btn = document.getElementById('submitReviewBtn');
+      const origHTML = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
+
+      try {
+        const reviewPayload = {
+          customerReview: {
+            storeRating: selectedStoreRating,
+            storeComment: document.getElementById('storeReviewComment').value.trim(),
+            techRating: selectedTechRating,
+            techComment: document.getElementById('techReviewComment').value.trim(),
+            updatedAt: new Date().toLocaleString()
+          }
+        };
+
+        await db.collection('stores').doc(activeStoreId).collection('jobs').doc(activeBillNo).set(reviewPayload, { merge: true });
+        document.getElementById('reviewSavedBadge').classList.remove('hidden');
+        statusMsg.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30";
+        statusMsg.innerText = "Thank you! Your store and technician ratings have been saved.";
+        statusMsg.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        statusMsg.className = "text-xs font-semibold px-3 py-2 rounded-xl bg-rose-500/15 text-rose-300 border border-rose-500/30";
+        statusMsg.innerText = "Could not save review. Please check Firestore permissions or try again.";
+        statusMsg.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = origHTML;
+      }
     }
 
     function getWarrantyDays(warrantyText) {
@@ -461,6 +614,9 @@
         unsubJob = null;
       }
 
+      activeStoreId = storeId;
+      activeBillNo = billNo;
+
       document.getElementById('errorBox').classList.add('hidden');
       document.getElementById('resultSection').classList.add('hidden');
       document.getElementById('loadingBox').classList.remove('hidden');
@@ -510,6 +666,7 @@
           document.getElementById('inputBillNo').value = billNo;
 
           renderTrackingCard(job, storeInfo, waShopPhone);
+          hydrateExistingReview(job);
         }, (err) => {
           console.error(err);
           showError(
@@ -517,6 +674,99 @@
             "Connection error or invalid tracking link. Please contact the service center."
           );
         });
+    }
+
+    function renderSerialSteps(job) {
+      const status = job.status || 'Pending';
+      const isPartsOrder = status === 'Parts-Ordered';
+      const partsSub = job.partsOrderStatus || 'Order Pending';
+      const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
+
+      const stepIds = ['sStep1', 'sStep2', 'sStep3', 'sStep4', 'sStep5'];
+      stepIds.forEach(id => {
+        const el = document.getElementById(id);
+        el.className = "p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500 transition";
+      });
+
+      const s3Label = document.getElementById('sStep3Label');
+      const s4Label = document.getElementById('sStep4Label');
+      const s5Icon = document.getElementById('sStep5Icon');
+      const s5Label = document.getElementById('sStep5Label');
+      const stageText = document.getElementById('resSerialStageText');
+
+      s3Label.innerText = isPartsOrder ? 'Ordered' : 'In Repair';
+      s4Label.innerText = isPartsOrder ? 'Part Arrived' : 'Ready';
+      s5Icon.className = "fa-solid fa-box block text-sm mb-1";
+      s5Label.innerText = "Delivered";
+
+      const markDone = (id, cls) => {
+        const el = document.getElementById(id);
+        el.className = `p-2 rounded-xl border ${cls} font-bold transition`;
+      };
+      const markCurrent = (id, cls) => {
+        const el = document.getElementById(id);
+        el.className = `p-2 rounded-xl border ${cls} font-black shadow-md transition`;
+      };
+
+      if (status === 'Unrepairable') {
+        s5Icon.className = "fa-solid fa-circle-xmark block text-sm mb-1";
+        s5Label.innerText = "Unrepairable";
+        stageText.innerText = "Unrepairable";
+        markDone('sStep1', 'border-rose-500/30 bg-rose-500/10 text-rose-300');
+        markDone('sStep2', 'border-rose-500/30 bg-rose-500/10 text-rose-300');
+        markCurrent('sStep5', 'border-rose-400 bg-rose-600 text-white');
+        return;
+      }
+
+      if (status === 'Delivered') {
+        stageText.innerText = "Delivered";
+        markDone('sStep1', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+        markDone('sStep2', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+        markDone('sStep3', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+        markDone('sStep4', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+        markCurrent('sStep5', 'border-emerald-400 bg-emerald-600 text-white');
+        return;
+      }
+
+      if (status === 'Ready') {
+        stageText.innerText = "Ready";
+        markDone('sStep1', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
+        markDone('sStep2', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
+        markDone('sStep3', 'border-blue-500/30 bg-blue-500/10 text-blue-300');
+        markCurrent('sStep4', 'border-blue-400 bg-blue-600 text-white');
+        return;
+      }
+
+      if (isPartsOrder) {
+        if (partsSub === 'Part Arrived') {
+          stageText.innerText = "Part Arrived";
+          markDone('sStep1', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+          markDone('sStep2', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+          markDone('sStep3', 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300');
+          markCurrent('sStep4', 'border-emerald-400 bg-emerald-600 text-white');
+        } else if (partsSub === 'Ordered from Market') {
+          stageText.innerText = "In Repair / Ordered";
+          markDone('sStep1', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
+          markDone('sStep2', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
+          markCurrent('sStep3', 'border-indigo-400 bg-indigo-600 text-white');
+        } else {
+          stageText.innerText = "Diagnosed";
+          markDone('sStep1', 'border-amber-500/30 bg-amber-500/10 text-amber-300');
+          markCurrent('sStep2', 'border-amber-400 bg-amber-500 text-slate-950');
+        }
+        return;
+      }
+
+      // Pending / Serial flow: Received -> Diagnosed -> In Repair
+      if (hasDiag) {
+        stageText.innerText = "In Repair";
+        markDone('sStep1', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
+        markDone('sStep2', 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300');
+        markCurrent('sStep3', 'border-indigo-400 bg-indigo-600 text-white');
+      } else {
+        stageText.innerText = "Received";
+        markCurrent('sStep1', 'border-amber-400 bg-amber-500 text-slate-950');
+      }
     }
 
     function renderTrackingCard(job, storeInfo, waShopPhone) {
@@ -576,19 +826,8 @@
       const headline = document.getElementById('resStatusHeadline');
       const subtext = document.getElementById('resStatusSubtext');
 
-      ['step1', 'step2', 'step3', 'step4'].forEach(id => {
-        const el = document.getElementById(id);
-        el.className = "p-2 rounded-xl border border-slate-800 bg-slate-950 text-slate-500 transition";
-      });
-      const activeStep = (id, colorClass) => {
-        const el = document.getElementById(id);
-        el.className = `p-2 rounded-xl border ${colorClass} font-extrabold transition`;
-      };
+      renderSerialSteps(job);
 
-      document.getElementById('step2Label').innerText = isPartsOrder ? 'Ordered' : 'Checking/Repair';
-      document.getElementById('step3Label').innerText = isPartsOrder ? 'Part Arrived' : 'Ready';
-
-      // Warranty Banner for Delivered items
       const wBanner = document.getElementById('resWarrantyBanner');
       const wBadge = document.getElementById('resWarrantyBadge');
       const wDetail = document.getElementById('resWarrantyDetail');
@@ -613,86 +852,66 @@
       if (status === 'Delivered') {
         box.className = "p-4 sm:p-5 rounded-2xl border border-emerald-500/40 bg-emerald-500/10 text-emerald-200 flex items-center gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-2xl flex-shrink-0";
-        iconBox.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
-        headline.innerText = "Delivered & Completed";
+        iconBox.innerHTML = '<i class="fa-solid fa-box"></i>';
+        headline.innerText = "Delivered";
         headline.className = "text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5";
         subtext.innerText = `Device delivered on ${job.deliveryDate || 'record'}. Thank you for choosing us!`;
-        activeStep('step1', 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400');
-        activeStep('step2', 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400');
-        activeStep('step3', 'border-emerald-500/40 bg-emerald-500/10 text-emerald-400');
-        activeStep('step4', 'border-emerald-400 bg-emerald-600 text-white shadow-lg');
       } else if (status === 'Unrepairable') {
         box.className = "p-4 sm:p-5 rounded-2xl border border-rose-500/40 bg-rose-500/10 text-rose-200 flex items-center gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-2xl flex-shrink-0";
-        iconBox.innerHTML = '<i class="fa-solid fa-ban"></i>';
-        headline.innerText = "Unrepairable / Ready for Return";
+        iconBox.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+        headline.innerText = "Unrepairable";
         headline.className = "text-lg sm:text-xl font-black text-rose-300 leading-tight mt-0.5";
         subtext.innerText = "Device could not be repaired. Please visit the store to collect your phone.";
-        activeStep('step1', 'border-rose-500/40 bg-rose-500/10 text-rose-400');
-        activeStep('step2', 'border-rose-500/40 bg-rose-500/10 text-rose-400');
-        activeStep('step3', 'border-rose-400 bg-rose-600 text-white');
       } else if (status === 'Ready') {
         box.className = "p-4 sm:p-5 rounded-2xl border border-blue-500/50 bg-blue-500/15 text-blue-100 flex items-center gap-4";
         iconBox.className = "w-12 h-12 rounded-2xl bg-blue-500/25 text-blue-300 flex items-center justify-center text-2xl flex-shrink-0";
-        iconBox.innerHTML = '<i class="fa-solid fa-bell animate-bounce"></i>';
-        headline.innerText = "Repaired & Ready for Pickup!";
+        iconBox.innerHTML = '<i class="fa-solid fa-check animate-bounce"></i>';
+        headline.innerText = "Ready";
         headline.className = "text-lg sm:text-xl font-black text-blue-300 leading-tight mt-0.5";
-        subtext.innerText = "Your device is completely repaired and tested. Please bring your receipt to collect it.";
-        activeStep('step1', 'border-blue-500/40 bg-blue-500/10 text-blue-300');
-        activeStep('step2', 'border-blue-500/40 bg-blue-500/10 text-blue-300');
-        activeStep('step3', 'border-blue-400 bg-blue-600 text-white shadow-lg');
+        subtext.innerText = "Your device is repaired and ready for pickup. Please bring your receipt.";
       } else if (isPartsOrder) {
         if (partsSub === 'Part Arrived') {
           box.className = "p-4 sm:p-5 rounded-2xl border border-emerald-500/50 bg-emerald-500/15 text-emerald-100 flex items-center gap-4";
           iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-500/25 text-emerald-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-box-open animate-bounce"></i>';
-          headline.innerText = "Ordered Part Has Arrived!";
+          iconBox.innerHTML = '<i class="fa-solid fa-check animate-bounce"></i>';
+          headline.innerText = "Part Arrived (Ready)";
           headline.className = "text-lg sm:text-xl font-black text-emerald-300 leading-tight mt-0.5";
-          subtext.innerText = "Your requested spare part is now available at our workshop. Please bring your phone for fitting.";
-          activeStep('step1', 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300');
-          activeStep('step2', 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300');
-          activeStep('step3', 'border-emerald-400 bg-emerald-600 text-white shadow-lg');
+          subtext.innerText = "Your requested spare part has arrived at our workshop. Please bring your phone for fitting.";
         } else if (partsSub === 'Ordered from Market') {
           box.className = "p-4 sm:p-5 rounded-2xl border border-indigo-500/50 bg-indigo-500/15 text-indigo-100 flex items-center gap-4";
           iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-500/25 text-indigo-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-truck-fast"></i>';
-          headline.innerText = "Spare Part Ordered (In Transit)";
+          iconBox.innerHTML = '<i class="fa-solid fa-wrench"></i>';
+          headline.innerText = "In Repair (Part Ordered)";
           headline.className = "text-lg sm:text-xl font-black text-indigo-300 leading-tight mt-0.5";
-          subtext.innerText = "Your spare part has been ordered from our supplier. We will notify you as soon as it arrives.";
-          activeStep('step1', 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300');
-          activeStep('step2', 'border-indigo-400 bg-indigo-600 text-white shadow-lg');
+          subtext.innerText = "Your spare part has been ordered from our supplier.";
         } else {
           box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex items-center gap-4";
           iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-hourglass-half"></i>';
-          headline.innerText = "Parts Booking Received (Order Processing)";
+          iconBox.innerHTML = '<i class="fa-solid fa-microscope"></i>';
+          headline.innerText = "Diagnosed (Part Booking)";
           headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
-          subtext.innerText = "Your parts advance booking is registered. Our team is arranging the part.";
-          activeStep('step1', 'border-amber-400 bg-amber-600 text-white shadow-lg');
+          subtext.innerText = "Your parts booking is registered and under processing.";
         }
       } else {
         const hasDiag = (parseFloat(job.diagnosedEstimate) || 0) > 0 || Boolean(job.diagnosedNote);
         if (hasDiag) {
           box.className = "p-4 sm:p-5 rounded-2xl border border-indigo-500/40 bg-indigo-500/15 text-indigo-100 flex items-center gap-4";
           iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-screwdriver-wrench"></i>';
-          headline.innerText = "Checked & Under Repair";
+          iconBox.innerHTML = '<i class="fa-solid fa-wrench"></i>';
+          headline.innerText = "In Repair";
           headline.className = "text-lg sm:text-xl font-black text-indigo-300 leading-tight mt-0.5";
-          subtext.innerText = "Technician has diagnosed the issue and repair work is currently in progress.";
-          activeStep('step1', 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300');
-          activeStep('step2', 'border-indigo-400 bg-indigo-600 text-white shadow-lg');
+          subtext.innerText = "Diagnosed and currently in repair at our workshop.";
         } else {
           box.className = "p-4 sm:p-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 text-amber-100 flex items-center gap-4";
           iconBox.className = "w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-2xl flex-shrink-0";
-          iconBox.innerHTML = '<i class="fa-solid fa-clock-rotate-left"></i>';
-          headline.innerText = "In Queue / Checking Pending";
+          iconBox.innerHTML = '<i class="fa-solid fa-inbox"></i>';
+          headline.innerText = "Received";
           headline.className = "text-lg sm:text-xl font-black text-amber-300 leading-tight mt-0.5";
-          subtext.innerText = "Your device is safely received at our workshop and queued for technician inspection.";
-          activeStep('step1', 'border-amber-400 bg-amber-600 text-white shadow-lg');
+          subtext.innerText = "Device received at our workshop and ready for diagnosis.";
         }
       }
 
-      // Accurate Billing Calculation (Fixes pre-delivery due showing ₹0)
       const isUnrepairable = status === 'Unrepairable';
       const isDelivered = status === 'Delivered';
       const diagEst = parseFloat(job.diagnosedEstimate) || 0;
@@ -752,7 +971,7 @@
       list.innerHTML = '';
       const logs = Array.isArray(job.followUps) ? job.followUps.filter(l => l.type !== 'Note') : [];
       if (logs.length === 0) {
-        list.innerHTML = `<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400">Job registered on ${esc(job.intakeDate || '—')}.</div>`;
+        list.innerHTML = `<div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-slate-400">Received on ${esc(job.intakeDate || '—')}.</div>`;
       } else {
         logs.forEach(item => {
           list.innerHTML += `
