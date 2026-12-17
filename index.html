@@ -395,7 +395,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div class="flex flex-col md:flex-row items-center justify-between gap-4">
 <div class="flex items-center gap-3">
 <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center"><i class="fa-solid fa-users text-xl"></i></div>
-<div><h2 class="text-xl font-bold text-white">Customer CRM & Loyalty</h2><p class="text-xs text-slate-400">Auto-detects tier & discount from phone</p></div>
+<div><h2 class="text-xl font-bold text-white">Customer CRM & Loyalty</h2><p class="text-xs text-slate-400">Auto-detects tier, discount & customer star ratings</p></div>
 </div>
 <div class="flex items-center gap-2 w-full md:w-auto">
 <div class="relative w-full md:w-64"><i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-500"></i><input type="text" id="customerSearchInput" oninput="debouncedRenderCustomers()" placeholder="Search name or phone..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-emerald-500 text-white placeholder-slate-500"></div>
@@ -639,7 +639,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4 my-6">
 <div class="flex items-center justify-between border-b border-slate-800 pb-3"><h3 class="text-base font-bold text-white flex items-center gap-2"><i class="fa-solid fa-stethoscope text-indigo-400"></i> Diagnosis & Revised Estimate</h3><button onclick="closeDiagnosisModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button></div>
 <input type="hidden" id="diagBillNo">
-<div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Refined Diagnosis</label><textarea id="diagFault" rows="3" placeholder="e.g. Display combo burnt..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea></div>
+<div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Refined Diagnosis</label><textarea id="diagFault" rows="3" placeholder="Write diagnosis details or extra issue notes..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></textarea></div>
 <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Revised Estimate (₹)</label><input type="number" id="diagEstimate" min="0" class="w-full bg-slate-950 border border-indigo-500/50 rounded-xl px-3 py-2 text-sm font-bold text-white focus:outline-none focus:border-indigo-500"></div><div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Parts Cost (₹)</label><input type="number" id="diagPartsCost" min="0" value="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"></div></div>
 
 <div class="relative">
@@ -986,7 +986,7 @@ async function autoRestoreMirroredJobsIfCloudEmpty(userUid,cloudDocsCount){if(ha
 
 function isWarrantyValid(job){if(!job.warranty||job.warranty==="No Warranty"||job.warranty==="None"||job.warranty.includes('No Warranty'))return false;if(!job.deliveryDate||job.deliveryDate==="--")return false;const dd=new Date(job.deliveryDate),today=new Date();dd.setHours(0,0,0,0);today.setHours(0,0,0,0);if(today<dd)return false;const diff=Math.round((today-dd)/(1000*60*60*24));let max=0;if(job.warranty.includes('30 Days'))max=30;else if(job.warranty.includes('60 Days'))max=60;else if(job.warranty.includes('90 Days'))max=90;else if(job.warranty.includes('6 Months'))max=180;else return true;return diff<=max;}
 
-async function checkAndFileWarranty(originalBillNo){const job=repairJobs.find(j=>j.billNo===originalBillNo);if(!job)return;if(!isWarrantyValid(job)){alert(`Warranty Claim Denied!\n\nWarranty: ${job.warranty}\nDelivered: ${job.deliveryDate}`);return;}if(!window.confirm(`Register Warranty Claim for ${job.customerName}?\n\nDevice: ${job.model}`))return;let newBill;do{newBill='CMP-'+Math.floor(1000+Math.random()*9000);}while(repairJobs.some(j=>j.billNo===newBill));const nowMs=Date.now();const newJob={billNo:newBill,createdAtMs:nowMs,intakeDate:localDateString(),deliveryDate:"--",customerName:job.customerName,phone:job.phone,model:job.model,imei:job.imei,fault:"Warranty Claim for Bill "+originalBillNo,remarks:"Original: "+job.fault,estCost:0,advPaid:0,advPayMethod:"Cash",refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:"Pending",warranty:job.warranty,partName:"",partId:"",partCost:0,finalAmount:0,netProfit:0,isComplaint:true,originalBill:originalBillNo,idType:job.idType||"",idNumber:job.idNumber||"",diagnosedEstimate:0,diagnosedNote:"",discountPercent:0,discountAmount:0,discountTier:"Warranty",discountReason:"Warranty Claim",followUps:[{type:"System",time:new Date().toLocaleString(),note:`Warranty Claim from ${originalBillNo}`}]};await syncJobToFirestore(newJob);alert("✅ Warranty Claim Registered.");activateTab('complaints');}
+async function checkAndFileWarranty(originalBillNo){const job=repairJobs.find(j=>j.billNo===originalBillNo);if(!job)return;if(!isWarrantyValid(job)){alert(`Warranty Claim Denied!\n\nWarranty: ${job.warranty}\nDelivered: ${job.deliveryDate}`);return;}if(!window.confirm(`Register Warranty Claim for ${job.customerName}?\n\nDevice: ${job.model}`))return;let newBill;do{newBill='CMP-'+Math.floor(1000+Math.random()*9000);}while(repairJobs.some(j=>j.billNo===newBill));const nowMs=Date.now();const newJob={billNo:newBill,createdAtMs:nowMs,intakeDate:localDateString(),deliveryDate:"--",customerName:job.customerName,phone:job.phone,model:job.model,imei:job.imei,fault:"Warranty Claim for Bill "+originalBillNo,remarks:"Original: "+job.fault,estCost:0,advPaid:0,advPayMethod:"Cash",refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:"Pending",repairStage:"Received",warranty:job.warranty,partName:"",partId:"",partCost:0,finalAmount:0,netProfit:0,isComplaint:true,originalBill:originalBillNo,idType:job.idType||"",idNumber:job.idNumber||"",diagnosedEstimate:0,diagnosedNote:"",discountPercent:0,discountAmount:0,discountTier:"Warranty",discountReason:"Warranty Claim",followUps:[{type:"System",time:new Date().toLocaleString(),note:`Warranty Claim from ${originalBillNo}`}]};await syncJobToFirestore(newJob);alert("✅ Warranty Claim Registered.");activateTab('complaints');}
 
 function togglePasswordVisibility(fieldId,btn){const input=document.getElementById(fieldId);const icon=btn.querySelector('i');if(input.type==='password'){input.type='text';icon.className='fa-solid fa-eye-slash text-xs text-indigo-400';}else{input.type='password';icon.className='fa-solid fa-eye text-xs text-slate-500';}}
 function toggleAuthMode(mode){currentAuthMode=mode;document.getElementById('authErrorMsg').classList.add('hidden');if(mode==='register'){document.getElementById('btnLoginTab').className="flex-1 py-3 rounded-xl text-slate-400 hover:text-white transition flex items-center justify-center gap-2";document.getElementById('btnRegisterTab').className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg transition flex items-center justify-center gap-2";document.getElementById('shopMetaFields').classList.remove('hidden');document.getElementById('authTitle').innerText="Register Your Workshop";document.getElementById('authSubtitle').innerText="Start your 30-day free trial today";document.getElementById('authSubmitBtn').innerHTML='<span>Create Store</span><i class="fa-solid fa-arrow-right text-xs"></i>';}else{document.getElementById('btnLoginTab').className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg transition flex items-center justify-center gap-2";document.getElementById('btnRegisterTab').className="flex-1 py-3 rounded-xl text-slate-400 hover:text-white transition flex items-center justify-center gap-2";document.getElementById('shopMetaFields').classList.add('hidden');document.getElementById('authTitle').innerText="Owner Authorization";document.getElementById('authSubtitle').innerText="Sign in with your registered workshop credentials";document.getElementById('authSubmitBtn').innerHTML='<span>Sign In</span><i class="fa-solid fa-arrow-right text-xs"></i>';}}
@@ -1333,7 +1333,7 @@ function calculateLoyaltyDiscount(stats) {
     return { percent: discountPct, tier: tier, reason: reason };
 }
 
-function getCustomerStats(phone){const key=normalizePhoneLocal(phone);const jobs=repairJobs.filter(j=>normalizePhoneLocal(j.phone)===key);let totalVisits=0,totalSpent=0,totalDue=0;let firstVisit='',lastVisit='',name='';const seenBills=new Set();jobs.forEach(job=>{if(!job.billNo||seenBills.has(job.billNo))return;seenBills.add(job.billNo);totalVisits++;if(job.status==='Delivered')totalSpent+=parseFloat(job.finalAmount)||0;if(job.status!=='Unrepairable')totalDue+=parseFloat(job.dueBalance)||0;const date=job.intakeDate||'';if(!firstVisit||(date&&date<firstVisit))firstVisit=date;if(!lastVisit||(date&&date>lastVisit))lastVisit=date;if(job.customerName&&(!name||name==='Unknown'))name=job.customerName;});return{phone:key,jobs,totalVisits,totalSpent,totalDue,firstVisit,lastVisit,name};}
+function getCustomerStats(phone){const key=normalizePhoneLocal(phone);const jobs=repairJobs.filter(j=>normalizePhoneLocal(j.phone)===key);let totalVisits=0,totalSpent=0,totalDue=0;let firstVisit='',lastVisit='',name='';let latestReview=null;const seenBills=new Set();jobs.forEach(job=>{if(!job.billNo||seenBills.has(job.billNo))return;seenBills.add(job.billNo);totalVisits++;if(job.status==='Delivered')totalSpent+=parseFloat(job.finalAmount)||0;if(job.status!=='Unrepairable')totalDue+=parseFloat(job.dueBalance)||0;const date=job.intakeDate||'';if(!firstVisit||(date&&date<firstVisit))firstVisit=date;if(!lastVisit||(date&&date>lastVisit))lastVisit=date;if(job.customerName&&(!name||name==='Unknown'))name=job.customerName;if(!latestReview&&job.customerReview&&(job.customerReview.storeRating||job.customerReview.techRating))latestReview=job.customerReview;});return{phone:key,jobs,totalVisits,totalSpent,totalDue,firstVisit,lastVisit,name,latestReview};}
 
 function computeTier(spend,visits,due) {
     if (due > 0) return 'Returning';
@@ -1431,6 +1431,14 @@ filtered.forEach(c=>{
         ? `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">${c.discount.percent}% OFF</span>`
         : `<span class="text-[9px] font-bold px-1.5 py-0.5 rounded bg-slate-700 text-slate-400 border border-slate-600">0%</span>`;
   }
+
+  const rev = c.latestReview;
+  const ratingBadge = (rev && (rev.storeRating || rev.techRating))
+    ? `<div class="mt-2 px-2.5 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/25 flex items-center justify-between text-[10px]">
+        <span class="font-bold text-amber-300"><i class="fa-solid fa-star mr-1"></i>Store ${esc(rev.storeRating || 0)}★ &bull; Tech ${esc(rev.techRating || 0)}★</span>
+        <span class="text-slate-400 truncate max-w-[120px]">${esc(rev.techComment || rev.storeComment || 'Rated')}</span>
+      </div>`
+    : '';
     
   card.innerHTML=`
 <div class="space-y-1.5">
@@ -1443,6 +1451,7 @@ filtered.forEach(c=>{
 <div><p class="text-[9px] text-slate-500 uppercase">Spent</p><p class="text-xs font-bold text-emerald-400">₹${c.totalSpent||0}</p></div>
 <div><p class="text-[9px] text-slate-500 uppercase">Due</p><p class="text-xs font-bold ${(c.totalDue||0)>0?'text-rose-400':'text-slate-500'}">₹${c.totalDue||0}</p></div>
 </div>
+${ratingBadge}
 <p class="text-[10px] text-slate-500 pt-1">Last: ${escapeHtml(c.lastVisit||'—')}</p>
 </div>
 `;grid.appendChild(card);});}
@@ -1451,11 +1460,12 @@ function filterCustomerTier(tier,evt){currentCustomerTierFilter=tier;document.qu
 
 function renderCustomerModalTags(tags){const tagsDiv=document.getElementById('custHistTags');tagsDiv.innerHTML='';if(!tags||tags.length===0){tagsDiv.innerHTML='<span class="text-[10px] text-slate-500 italic">No tags</span>';return;}tags.forEach(tag=>{const span=document.createElement('span');span.className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center gap-1";span.innerHTML=`${escapeHtml(tag)} <button data-tag="${escapeHtml(tag)}" onclick="removeCustomerTag(this.dataset.tag)" class="text-indigo-400 hover:text-rose-400"><i class="fa-solid fa-xmark text-[8px]"></i></button>`;tagsDiv.appendChild(span);});}
 
-function renderCustomerModalJobs(jobs){const jobsDiv=document.getElementById('custHistJobs');jobsDiv.innerHTML='';if(!jobs||jobs.length===0){jobsDiv.innerHTML='<p class="text-xs text-slate-500 text-center py-3">No records yet.</p>';return;}jobs.forEach(job=>{const div=document.createElement('div');div.className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs flex justify-between items-start gap-2";const amount=job.status==='Unrepairable'?0:(job.finalAmount||job.diagnosedEstimate||job.estCost||0);const disc=getEffectiveDiscount(job);div.innerHTML=`
+function renderCustomerModalJobs(jobs){const jobsDiv=document.getElementById('custHistJobs');jobsDiv.innerHTML='';if(!jobs||jobs.length===0){jobsDiv.innerHTML='<p class="text-xs text-slate-500 text-center py-3">No records yet.</p>';return;}jobs.forEach(job=>{const div=document.createElement('div');div.className="p-2.5 rounded-xl bg-slate-950 border border-slate-800 text-xs flex justify-between items-start gap-2";const amount=job.status==='Unrepairable'?0:(job.finalAmount||job.diagnosedEstimate||job.estCost||0);const disc=getEffectiveDiscount(job);const rev=job.customerReview;const revLine=(rev&&(rev.storeRating||rev.techRating))?`<p class="text-[10px] text-amber-300 font-bold mt-0.5">★ Store ${esc(rev.storeRating)} / Tech ${esc(rev.techRating)}${rev.techComment?' — '+esc(rev.techComment):''}</p>`:'';div.innerHTML=`
 <div class="flex-1 min-w-0">
 <div class="flex items-center gap-2 mb-0.5"><span class="font-mono font-bold text-indigo-400 text-[11px]">${escapeHtml(job.billNo)}</span><span class="text-[9px] px-1.5 py-0.5 rounded font-bold uppercase ${job.status==='Delivered'?'bg-emerald-500/20 text-emerald-400':job.status==='Unrepairable'?'bg-rose-500/20 text-rose-400':'bg-amber-500/20 text-amber-400'}">${escapeHtml(job.status)}</span>${disc>0?`<span class="text-[9px] bg-amber-500/20 text-amber-300 px-1 py-0.5 rounded">${disc}% OFF</span>`:''}</div>
 <p class="text-white font-semibold truncate">${escapeHtml(job.model)}</p>
 <p class="text-slate-500 text-[10px]">${escapeHtml(job.fault||'')}</p>
+${revLine}
 <p class="text-slate-600 text-[10px] mt-0.5">${escapeHtml(job.intakeDate)}${job.deliveryDate&&job.deliveryDate!=='--'?' → '+escapeHtml(job.deliveryDate):''}</p>
 </div>
 <div class="text-right flex-shrink-0"><p class="text-emerald-400 font-bold text-sm">₹${amount}</p><button data-bill="${escapeHtml(job.billNo)}" onclick="event.stopPropagation(); closeCustomerHistoryModal(); openJobDetailModal(this.dataset.bill)" class="text-[10px] text-indigo-400 underline">View</button></div>
@@ -1651,7 +1661,7 @@ const appliedDiscountReason=isLoyaltyEnabled() ? (document.getElementById('appli
 const discountAmount=appliedDiscountPercent>0?Math.round(est*appliedDiscountPercent/100):0;
 const partName=document.getElementById('intakePartName').value.trim();
 const partId=partName ? document.getElementById('intakePartId').value : '';
-const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'}${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
+const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",repairStage:"Received",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'}${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
 syncJobToFirestore(newJob);
 if(partId)adjustStockForJob('',partId);
 printDirectThermalVoucher(newJob,true);
@@ -1737,6 +1747,10 @@ async function updatePartsOrderSubStatus(billNo, newSubStatus) {
   if (idx === -1) return;
 
   repairJobs[idx].partsOrderStatus = newSubStatus;
+  if (newSubStatus === 'Part Arrived') repairJobs[idx].repairStage = 'Ready';
+  else if (newSubStatus === 'Ordered from Market') repairJobs[idx].repairStage = 'In Repair';
+  else repairJobs[idx].repairStage = 'Diagnosed';
+
   if (!repairJobs[idx].followUps) repairJobs[idx].followUps = [];
   repairJobs[idx].followUps.unshift({
     type: "Parts Order",
@@ -1755,13 +1769,16 @@ async function updatePartsOrderSubStatus(billNo, newSubStatus) {
 }
 
 // =========================================================================
-// CARD STAGE DROPDOWN HANDLER (REPLACES "SET READY" BUTTON ON TRACKING CARDS)
+// CARD STAGE DROPDOWN HANDLER (DOES NOT OVERWRITE DIAGNOSIS NOTE)
 // =========================================================================
 function getCardStageValue(job) {
   const status = job.status || 'Pending';
   if (status === 'Unrepairable') return 'Unrepairable';
   if (status === 'Delivered') return 'Delivered';
   if (status === 'Ready') return 'Ready';
+  if (job.repairStage === 'In Repair' || job.repairStage === 'Diagnosed' || job.repairStage === 'Received') {
+    return job.repairStage;
+  }
   if (status === 'Parts-Ordered') {
     if (job.partsOrderStatus === 'Part Arrived') return 'Ready';
     if (job.partsOrderStatus === 'Ordered from Market') return 'In Repair';
@@ -1789,6 +1806,7 @@ async function handleCardStageSelect(billNo, chosenStage) {
     }
     const advPaid = parseFloat(job.advPaid) || 0;
     job.status = 'Unrepairable';
+    job.repairStage = 'Unrepairable';
     job.deliveryDate = getTodayStr();
     job.warranty = 'No Warranty';
     job.partName = 'Unrepairable / Returned';
@@ -1801,6 +1819,7 @@ async function handleCardStageSelect(billNo, chosenStage) {
     job.netProfit = 0;
   } else if (chosenStage === 'Ready') {
     job.status = 'Ready';
+    job.repairStage = 'Ready';
     job.readyDate = getTodayStr();
     job.reminderSent = false;
     if (currentStore && currentStore.waApiUrl) {
@@ -1808,19 +1827,9 @@ async function handleCardStageSelect(billNo, chosenStage) {
       const msg = `Dear ${job.customerName},\n\nGood news! Your device *${job.model}* is repaired and *READY FOR PICKUP*.\nBill No: *${job.billNo}*\n\n🔍 Live Status: ${trackLink}\n\nPlease collect it from ${currentStore.shopName}.`;
       sendWhatsAppAPI(job.phone, msg);
     }
-  } else if (chosenStage === 'In Repair') {
-    job.status = 'Pending';
-    job.diagnosedNote = job.diagnosedNote || 'Repair in progress';
-    if ((parseFloat(job.diagnosedEstimate) || 0) <= 0) {
-      job.diagnosedEstimate = parseFloat(job.estCost) || 1;
-    }
-  } else if (chosenStage === 'Diagnosed') {
-    job.status = 'Pending';
-    job.diagnosedNote = job.diagnosedNote || 'Device diagnosed';
-  } else if (chosenStage === 'Received') {
-    job.status = 'Pending';
-    job.diagnosedNote = '';
-    job.diagnosedEstimate = 0;
+  } else {
+    if (job.status !== 'Parts-Ordered') job.status = 'Pending';
+    job.repairStage = chosenStage;
   }
 
   if (!job.followUps) job.followUps = [];
@@ -1970,6 +1979,9 @@ async function submitDueCollection() {
   }
 }
 
+// =========================================================================
+// JOB CARDS RENDERER: LIFETIME COUNTS ON FILTER BUTTONS + TODAY DEFAULT CARDS
+// =========================================================================
 function renderJobCards(){
 const isComplaintsTab=!document.getElementById('view-complaints').classList.contains('hidden');
 const q=(document.getElementById(isComplaintsTab?'complaintSearchInput':'searchInput')?.value||'').trim().toLowerCase();
@@ -1981,9 +1993,18 @@ container.innerHTML='';
 
 const sortedJobs = sortJobsLatestFirst([...repairJobs]);
 
-const filteredByDateAndQuery=sortedJobs.filter(job=>{
-if(isComplaintsTab&&!job.isComplaint)return false;
-if(!isComplaintsTab&&job.isComplaint)return false;
+const tabScopeJobs = sortedJobs.filter(job => isComplaintsTab ? Boolean(job.isComplaint) : !job.isComplaint);
+
+if(!isComplaintsTab){
+  document.getElementById('cntAll').innerText=tabScopeJobs.length;
+  document.getElementById('cntPending').innerText=tabScopeJobs.filter(j=>j.status==='Pending').length;
+  document.getElementById('cntPartsOrder').innerText=tabScopeJobs.filter(j=>j.status==='Parts-Ordered').length;
+  document.getElementById('cntReady').innerText=tabScopeJobs.filter(j=>j.status==='Ready').length;
+  document.getElementById('cntUnrepair').innerText=tabScopeJobs.filter(j=>j.status==='Unrepairable').length;
+  document.getElementById('cntDelivered').innerText=tabScopeJobs.filter(j=>j.status==='Delivered').length;
+}
+
+const filteredByDateAndQuery=tabScopeJobs.filter(job=>{
 const matchesQuery=[job.billNo,job.imei,job.phone,job.customerName,job.model].some(v=>String(v??'').toLowerCase().includes(q));
 if(!matchesQuery)return false;
 const dateA=String(job.intakeDate||'');
@@ -1992,7 +2013,7 @@ if(fromDate&&dateA<fromDate&&dateB<fromDate)return false;
 if(toDate&&dateA>toDate&&dateB>toDate)return false;
 return true;
 });
-if(!isComplaintsTab){document.getElementById('cntAll').innerText=filteredByDateAndQuery.length;document.getElementById('cntPending').innerText=filteredByDateAndQuery.filter(j=>j.status==='Pending').length;document.getElementById('cntPartsOrder').innerText=filteredByDateAndQuery.filter(j=>j.status==='Parts-Ordered').length;document.getElementById('cntReady').innerText=filteredByDateAndQuery.filter(j=>j.status==='Ready').length;document.getElementById('cntUnrepair').innerText=filteredByDateAndQuery.filter(j=>j.status==='Unrepairable').length;document.getElementById('cntDelivered').innerText=filteredByDateAndQuery.filter(j=>j.status==='Delivered').length;}
+
 const filtered=(currentStatusFilter==='ALL'||hasSearchQuery)?filteredByDateAndQuery:filteredByDateAndQuery.filter(j=>j.status===currentStatusFilter);
 if(filtered.length===0){container.innerHTML=`<div class="col-span-full py-10 text-center text-slate-500 bg-slate-900 border border-slate-800 rounded-3xl"><i class="fa-solid fa-magnifying-glass text-3xl mb-2 text-slate-600"></i><p class="text-sm font-medium">No records found</p></div>`;return;}
 filtered.forEach(job=>{
@@ -2128,6 +2149,7 @@ async function toggleDeviceReady(billNo){
     if(idx===-1)return;
     const newStatus=repairJobs[idx].status==="Ready"?"Pending":"Ready";
     repairJobs[idx].status=newStatus;
+    repairJobs[idx].repairStage=newStatus;
     if(newStatus==="Ready") {
         repairJobs[idx].readyDate = getTodayStr();
         repairJobs[idx].reminderSent = false;
@@ -2144,14 +2166,16 @@ async function toggleDeviceReady(billNo){
 function checkAdminThenEdit(billNo){if(isOwnerAuthenticated)openEditModal(billNo);else{pendingDestinationTab='edit_'+billNo;openPasswordModal();}}
 function requestDirectDelete(billNo){if(isOwnerAuthenticated)executeConfirmedDeletion(billNo);else{pendingDestinationTab='delete_'+billNo;openPasswordModal();}}
 
-function openDiagnosisModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;document.getElementById('diagBillNo').value=billNo;document.getElementById('diagFault').value=job.diagnosedNote||job.fault||'';document.getElementById('diagEstimate').value=job.diagnosedEstimate||job.estCost||0;document.getElementById('diagPartsCost').value=job.partCost||0;document.getElementById('diagPartsName').value=job.partName||'';document.getElementById('diagPartId').value=job.partId||'';document.getElementById('diagNotifyWhatsApp').checked=false;document.getElementById('diagnosisModal').classList.remove('hidden');document.getElementById('diagnosisModal').classList.add('flex');}
+// DIAGNOSIS MODAL: LEAVES TEXTAREA CLEAN SO USER CAN TYPE FREELY WITHOUT DELETING PREFILLED TEXT
+function openDiagnosisModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;document.getElementById('diagBillNo').value=billNo;document.getElementById('diagFault').value=job.diagnosedNote||'';document.getElementById('diagEstimate').value=job.diagnosedEstimate||job.estCost||0;document.getElementById('diagPartsCost').value=job.partCost||0;document.getElementById('diagPartsName').value=job.partName||'';document.getElementById('diagPartId').value=job.partId||'';document.getElementById('diagNotifyWhatsApp').checked=false;document.getElementById('diagnosisModal').classList.remove('hidden');document.getElementById('diagnosisModal').classList.add('flex');}
 function closeDiagnosisModal(){document.getElementById('diagnosisModal').classList.add('hidden');document.getElementById('diagnosisModal').classList.remove('flex');}
 
 async function saveDiagnosis(){const billNo=document.getElementById('diagBillNo').value;const idx=repairJobs.findIndex(j=>j.billNo===billNo);if(idx===-1)return;const btn=document.getElementById('diagSaveBtn');const origHTML=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Saving...';try{const newNote=document.getElementById('diagFault').value.trim();const newEst=parseFloat(document.getElementById('diagEstimate').value)||0;const newParts=parseFloat(document.getElementById('diagPartsCost').value)||0;const partsName=document.getElementById('diagPartsName').value.trim();const notify=document.getElementById('diagNotifyWhatsApp').checked;
 const newPartId=partsName ? document.getElementById('diagPartId').value : '';const oldPartId=repairJobs[idx].partId||'';
 repairJobs[idx].partId=newPartId;
 repairJobs[idx].diagnosedNote=newNote;repairJobs[idx].diagnosedEstimate=newEst;repairJobs[idx].estCost=newEst;repairJobs[idx].partCost=newParts;repairJobs[idx].partName=partsName;
-if(isLoyaltyEnabled() && repairJobs[idx].discountPercent>0){repairJobs[idx].discountAmount=Math.round(newEst*repairJobs[idx].discountPercent/100);}if(!repairJobs[idx].followUps)repairJobs[idx].followUps=[];repairJobs[idx].followUps.unshift({type:"Diagnosis",time:new Date().toLocaleString(),note:`Estimate revised to ₹${newEst}. ${newNote}`});
+if(newNote || newEst>0) repairJobs[idx].repairStage='In Repair';
+if(isLoyaltyEnabled() && repairJobs[idx].discountPercent>0){repairJobs[idx].discountAmount=Math.round(newEst*repairJobs[idx].discountPercent/100);}if(!repairJobs[idx].followUps)repairJobs[idx].followUps=[];repairJobs[idx].followUps.unshift({type:"Diagnosis",time:new Date().toLocaleString(),note:`Estimate revised to ₹${newEst}${newNote?'. '+newNote:''}`});
 renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();closeDiagnosisModal();
 syncJobToFirestore(repairJobs[idx]);
 await adjustStockForJob(oldPartId,newPartId);
@@ -2221,7 +2245,7 @@ const bNo=document.getElementById('modalBillNo').value;const status=document.get
 const btn=document.getElementById('deliverySubmitBtn');const origHTML=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 try{
 repairJobs[idx].deliveryDate=today;
-if(status==="Unrepairable"){repairJobs[idx].status="Unrepairable";repairJobs[idx].warranty="No Warranty";repairJobs[idx].partName="Unrepairable / Returned";repairJobs[idx].partCost=0;repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].refundPaid=advPaid;repairJobs[idx].deliveryCollected=0;repairJobs[idx].dueBalance=0;repairJobs[idx].netProfit=0;}
+if(status==="Unrepairable"){repairJobs[idx].status="Unrepairable";repairJobs[idx].repairStage="Unrepairable";repairJobs[idx].warranty="No Warranty";repairJobs[idx].partName="Unrepairable / Returned";repairJobs[idx].partCost=0;repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].refundPaid=advPaid;repairJobs[idx].deliveryCollected=0;repairJobs[idx].dueBalance=0;repairJobs[idx].netProfit=0;}
 else{const pName=document.getElementById('modalPartName').value.trim();const pCost=parseFloat(document.getElementById('modalPartCost').value)||0;const fAmount=parseFloat(document.getElementById('modalFinalAmount').value)||0;const warranty=document.getElementById('modalWarranty').value;const collected=parseFloat(document.getElementById('modalDeliveryCashCollected').value)||0;const delMethod=document.getElementById('modalDeliveryPaymentMethod').value||"Cash";
 const discPct=getEffectiveDiscount(repairJobs[idx]);
 const discAmt=Math.round(fAmount*discPct/100);
@@ -2230,7 +2254,7 @@ const remainingPayable=Math.max(0,netPayable-advPaid);
 const pendingDue=Math.max(0,remainingPayable-collected);
 const overpaid=Math.max(0,advPaid-netPayable);
 const calculatedProfit=Math.max(0,netPayable-pCost);
-repairJobs[idx].status="Delivered";repairJobs[idx].warranty=warranty;repairJobs[idx].partName=pName;repairJobs[idx].partCost=pCost;repairJobs[idx].finalAmount=fAmount;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].deliveryCollected=collected;repairJobs[idx].deliveryPayMethod=delMethod;repairJobs[idx].dueBalance=pendingDue;repairJobs[idx].refundPaid=overpaid;repairJobs[idx].netProfit=calculatedProfit;
+repairJobs[idx].status="Delivered";repairJobs[idx].repairStage="Delivered";repairJobs[idx].warranty=warranty;repairJobs[idx].partName=pName;repairJobs[idx].partCost=pCost;repairJobs[idx].finalAmount=fAmount;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].deliveryCollected=collected;repairJobs[idx].deliveryPayMethod=delMethod;repairJobs[idx].dueBalance=pendingDue;repairJobs[idx].refundPaid=overpaid;repairJobs[idx].netProfit=calculatedProfit;
 const newPartId=pName ? document.getElementById('modalPartId').value : '';const oldPartId=repairJobs[idx].partId||'';repairJobs[idx].partId=newPartId;
 await adjustStockForJob(oldPartId,newPartId);
 if(overpaid>0)alert(`Note: Advance (₹${advPaid}) exceeded bill (₹${netPayable}). ₹${overpaid} must be refunded.`);
@@ -2265,6 +2289,7 @@ const oldPartId=repairJobs[idx].partId||'';
 repairJobs[idx].partId=newPartId;
 repairJobs[idx].partName=editedPartName;
 repairJobs[idx].customerName=document.getElementById('editCustName').value.trim();repairJobs[idx].phone=document.getElementById('editCustPhone').value.trim();repairJobs[idx].model=document.getElementById('editModel').value.trim();repairJobs[idx].imei=document.getElementById('editImei').value.trim();repairJobs[idx].fault=document.getElementById('editFault').value.trim();repairJobs[idx].idType=document.getElementById('editIdType').value;repairJobs[idx].idNumber=document.getElementById('editIdNumber').value.trim();repairJobs[idx].remarks=document.getElementById('editRemarks').value.trim();repairJobs[idx].status=newStatus;
+if(newStatus==='Delivered'||newStatus==='Unrepairable'||newStatus==='Ready') repairJobs[idx].repairStage=newStatus;
 if(newStatus==='Parts-Ordered'&&!repairJobs[idx].partsOrderStatus)repairJobs[idx].partsOrderStatus='Order Pending';
 const inputCost=parseFloat(document.getElementById('editEstCost').value)||0;
 if(newStatus==='Unrepairable'){repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].partCost=0;repairJobs[idx].netProfit=0;repairJobs[idx].dueBalance=0;repairJobs[idx].refundPaid=parseFloat(repairJobs[idx].advPaid)||0;}
@@ -2437,6 +2462,9 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
     }
 }
 
+// =========================================================================
+// PREMIUM 58MM THERMAL VOUCHER WITH LARGE, CRISP QR CODE & RATING REQUEST
+// =========================================================================
 async function printDirectThermalVoucher(job,isDualIntake=false){
 const isUnrepairable=job.status==="Unrepairable";const isDelivered=job.status==="Delivered";const isPartsOnly=job.status==="Parts-Ordered";
 let voucherTitle="REPAIR INTAKE MEMO";if(isPartsOnly)voucherTitle="PARTS ORDER BOOKING RECEIPT";else if(isUnrepairable)voucherTitle="NON-REPAIR RETURN VOUCHER";else if(isDelivered)voucherTitle="REPAIR DELIVERY CASH MEMO";else if(job.isComplaint)voucherTitle="WARRANTY COMPLAINT RECEIPT";
@@ -2444,9 +2472,9 @@ const sName=esc(currentStore?currentStore.shopName:"TULSI MOBILE STORE");
 const sAddr=esc(currentStore?currentStore.shopAddress:"Main Road, Workshop Station");
 const sPhone=esc(currentStore?currentStore.shopPhone:"9876543210");
 const billBarcodeSvg=createBarcodeSvgCompact(job.billNo);
-const qrCodeDataUrl=await createQrCodeDataUrl(buildCustomerTrackLink(job.billNo), 86);
+const qrCodeDataUrl=await createQrCodeDataUrl(buildCustomerTrackLink(job.billNo), 140);
 const qrCodeImgHtml = qrCodeDataUrl
-  ? `<div style="text-align:center;margin:3px 0 2px 0;background:#fff;padding:2px 0;"><img src="${qrCodeDataUrl}" alt="QR ${esc(job.billNo)}" style="width:74px;height:74px;display:inline-block;border:1px solid #000;padding:1px;background:#fff;"><div style="font-size:8px;font-weight:900;color:#000;margin-top:1px;">SCAN FOR LIVE STATUS</div></div>`
+  ? `<div style="text-align:center;margin:5px 0 4px 0;background:#fff;padding:5px 4px;border:2px solid #000;border-radius:5px;"><div style="font-size:9px;font-weight:900;color:#000;letter-spacing:0.4px;margin-bottom:3px;">LIVE TRACKING &amp; STAR RATING</div><img src="${qrCodeDataUrl}" alt="QR ${esc(job.billNo)}" style="width:98px;height:98px;display:inline-block;background:#fff;padding:2px;"><div style="font-size:8.5px;font-weight:900;color:#000;margin-top:2px;">SCAN QR FOR LIVE STATUS &amp; RATE US ★★★★★</div></div>`
   : '';
 const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(job.estCost)||0;const finalAmt=parseFloat(job.finalAmount)||0;
 const shownEstimate=isDelivered?finalAmt:(displayEst>0?displayEst:origEst);const totalOrEst=isUnrepairable?0:shownEstimate;
@@ -2460,11 +2488,11 @@ if(isUnrepairable)paymentStatusText="RETURNED (CLOSED)";else if(isDelivered)paym
 
 let printHTML=`
 <div>
-<div class="${isDualIntake?'receipt-cut-line':''}" style="padding: 1px 0;">
-<div style="text-align: center; margin-bottom: 3px;"><h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.4px; color: #000;">${sName}</h2><p style="font-size: 9.5px; font-weight: 600; margin: 1px 0; color: #000;">${sAddr}</p><p style="font-size: 9.5px; font-weight: 900; margin: 0; color: #000;">Helpdesk: +91 ${sPhone}</p></div>
-<div style="border-top: 1.5px solid #000; margin: 2px 0;"></div>
-<div style="text-align: center; font-size: 11px; font-weight: 900; text-decoration: underline; letter-spacing: 0.4px; padding: 1px 0; color: #000;">${voucherTitle}</div>
-<div style="text-align: center; font-size: 9.5px; font-weight: 600; font-family: monospace; margin-bottom: 2px; color: #000;">Memo No: <strong style="font-weight: 900;">${esc(job.billNo)}</strong><div style="display:flex;justify-content:center;margin-top:2px;background:#fff;">${billBarcodeSvg}</div></div>
+<div class="${isDualIntake?'receipt-cut-line':''}" style="padding: 2px 1px; border: 1.5px solid #000; border-radius: 4px;">
+<div style="text-align: center; margin-bottom: 3px; background: #fff; padding: 2px 0;"><h2 style="font-size: 14px; font-weight: 900; margin: 0; text-transform: uppercase; letter-spacing: 0.5px; color: #000;">${sName}</h2><p style="font-size: 9.5px; font-weight: 600; margin: 1px 0; color: #000;">${sAddr}</p><p style="font-size: 9.5px; font-weight: 900; margin: 0; color: #000;">Helpdesk: +91 ${sPhone}</p></div>
+<div style="border-top: 2px solid #000; margin: 2px 0;"></div>
+<div style="text-align: center; font-size: 11px; font-weight: 900; letter-spacing: 0.4px; padding: 2px 0; color: #000; border-bottom: 1.5px solid #000;">${voucherTitle}</div>
+<div style="text-align: center; font-size: 9.5px; font-weight: 600; font-family: monospace; margin: 3px 0 2px 0; color: #000;">Memo No: <strong style="font-weight: 900;">${esc(job.billNo)}</strong><div style="display:flex;justify-content:center;margin-top:2px;background:#fff;">${billBarcodeSvg}</div></div>
 <div style="border-top: 1px solid #000; margin: 2px 0;"></div>
 <table style="width: 100%; font-size: 10.5px; line-height: 1.25; font-weight: 600; color: #000; border-collapse: collapse;">
 <tr><td style="width: 42%;">Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.intakeDate)}</td></tr>
@@ -2520,7 +2548,7 @@ ${promoText ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 3p
 </div>
 `;
 if(isDualIntake){const tagBarcode=createBarcodeSvgCompact(job.billNo);printHTML+=`
-<div style="padding: 1px 0;">
+<div style="padding: 2px 1px; border: 1px solid #000; border-radius: 4px;">
 <div style="text-align: center; margin-bottom: 2px;"><h3 style="font-size: 12px; font-weight: 900; margin: 0; text-transform: uppercase; color: #000;">WORKSHOP RECORD TAG</h3><p style="font-size: 9.5px; font-weight: 600; margin: 0; color: #000;">${isPartsOnly?'(SPARE PARTS BOOKING TOKEN)':'(ATTACH TO PHONE BACK)'}</p></div>
 <div style="border-top: 1px solid #000; margin: 2px 0;"></div>
 <div style="font-size: 10.5px; font-weight: 600; line-height: 1.3; color: #000;">
@@ -2688,7 +2716,7 @@ ${sourceTable.outerHTML}
 </div>
 `;document.body.classList.remove('mode-thermal');document.body.classList.add('mode-a4');executeDirectPrint(reportHTML);}
 
-function executeDirectPrint(htmlContent){const printArea=document.getElementById('masterDirectPrintArea');printArea.innerHTML=htmlContent;printArea.style.display='block';requestAnimationFrame(()=>{setTimeout(()=>{window.print();},120);});}
+function executeDirectPrint(htmlContent){const printArea=document.getElementById('masterDirectPrintArea');printArea.innerHTML=htmlContent;printArea.style.display='block';requestAnimationFrame(()=>{setTimeout(()=>{window.print();},150);});}
 window.addEventListener('afterprint',()=>{const area=document.getElementById('masterDirectPrintArea');if(area){area.innerHTML='';area.style.display='none';}document.body.classList.remove('mode-thermal','mode-a4');});
 
 function exportA4PDF(){try{const{jsPDF}=window.jspdf;const doc=new jsPDF('landscape','pt','a4');const sName=currentStore?currentStore.shopName:"SMARTFIX MOBILE CARE";doc.setFontSize(15);doc.text(`${sName} - FINANCIAL STATEMENT`,40,40);doc.setFontSize(9);doc.text(`Generated: ${new Date().toLocaleDateString()}`,40,56);
@@ -2705,7 +2733,7 @@ function createBarcodeSvg(value){if(!window.JsBarcode)return `<span style="font-
 
 function createBarcodeSvgCompact(value){if(!window.JsBarcode)return `<span style="font-size:8px;font-weight:bold;">${escapeHtml(value)}</span>`;const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');try{window.JsBarcode(svg,String(value||''),{format:'CODE128',displayValue:false,margin:0,height:20,width:1.3,background:'#ffffff',lineColor:'#000000'});return svg.outerHTML;}catch(_){return `<span style="font-family:monospace;font-weight:bold;">${escapeHtml(value)}</span>`;}}
 
-function createQrCodeDataUrl(text, size = 86) {
+function createQrCodeDataUrl(text, size = 140) {
   return new Promise((resolve) => {
     if (!text || !window.QRCode) { resolve(''); return; }
     const holder = document.createElement('div');
@@ -2719,9 +2747,11 @@ function createQrCodeDataUrl(text, size = 86) {
         height: size,
         colorDark: '#000000',
         colorLight: '#ffffff',
-        correctLevel: window.QRCode.CorrectLevel.M
+        correctLevel: window.QRCode.CorrectLevel.H
       });
-      setTimeout(() => {
+      let tries = 0;
+      const checkReady = () => {
+        tries++;
         const canvas = holder.querySelector('canvas');
         const img = holder.querySelector('img');
         let url = '';
@@ -2731,9 +2761,14 @@ function createQrCodeDataUrl(text, size = 86) {
         if (!url && img && img.src) {
           url = img.src;
         }
-        holder.remove();
-        resolve(url);
-      }, 40);
+        if (url || tries >= 10) {
+          holder.remove();
+          resolve(url);
+        } else {
+          setTimeout(checkReady, 30);
+        }
+      };
+      setTimeout(checkReady, 30);
     } catch (_) {
       holder.remove();
       resolve('');
