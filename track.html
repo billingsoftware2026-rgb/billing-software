@@ -420,6 +420,9 @@
       if (status === 'Unrepairable') return 'Unrepairable';
       if (status === 'Delivered') return 'Delivered';
       if (status === 'Ready') return 'Ready';
+      if (job.repairStage === 'In Repair' || job.repairStage === 'Diagnosed' || job.repairStage === 'Received') {
+        return job.repairStage;
+      }
       if (status === 'Parts-Ordered') {
         if (job.partsOrderStatus === 'Part Arrived') return 'Ready';
         if (job.partsOrderStatus === 'Ordered from Market') return 'In Repair';
