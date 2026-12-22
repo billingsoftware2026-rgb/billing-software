@@ -1125,7 +1125,7 @@ sessionStorage.removeItem('sfx_disclaimer_agreed');
 auth.signOut().finally(()=>location.reload());
 }
 
-async function savePromoOffer(){if(!auth.currentUser)return;const newText=document.getElementById('promoOfferInput').value.trim();if(!newText){alert('Please enter a promo text.');return;}try{await db.collection('stores').doc(auth.currentUser.uid).update({promoOffer:newText});if(currentStore)currentStore.promoOffer=newText;localStorage.setItem(storeMirrorKey(),JSON.stringify(currentStore));document.getElementById('currentPromoDisplay').innerText=newText;alert('✅ Promo offer updated successfully!');}catch(e){alert('Failed: '+e.message);}}
+async function savePromoOffer(){if(!auth.currentUser)return;const newText=document.getElementById('promoOfferInput').value.trim();if(!newText){alert('Please enter a promo text.');return;}try{await db.collection('stores').doc(auth.currentUser.uid).set({promoOffer:newText},{merge:true});if(currentStore)currentStore.promoOffer=newText;localStorage.setItem(storeMirrorKey(),JSON.stringify(currentStore));document.getElementById('currentPromoDisplay').innerText=newText;alert('✅ Promo offer updated successfully!');}catch(e){alert('Failed: '+e.message);}}
 
 async function saveFeatureToggle(field, value) {
     const allowed = field === 'enableLoyalty' ? canUseLoyalty : canUsePromo;
@@ -1135,7 +1135,7 @@ async function saveFeatureToggle(field, value) {
         return;
     }
     try {
-        await db.collection('stores').doc(auth.currentUser.uid).update({ [field]: value });
+        await db.collection('stores').doc(auth.currentUser.uid).set({ [field]: value },{merge:true});
         if (currentStore) currentStore[field] = value;
         localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
         alert('✅ Feature setting updated successfully!');
@@ -1258,7 +1258,7 @@ if (isExpired) {
     }
 }
 
-}else{const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';loadSettingsUI();}
+}else{const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",ownerEmail:user.email||"",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],defaultCameraUrl:"",subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};try{await db.collection('stores').doc(user.uid).set({...currentStore,ownerEmail:user.email||currentStore.ownerEmail||"",createdAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});}catch(_){}document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';loadSettingsUI();}
 }catch(e){const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';loadSettingsUI();}
 
 document.getElementById('authScreen').classList.add('hidden');
@@ -1599,7 +1599,7 @@ async function saveTierSettings() {
   };
   
   try {
-      await db.collection('stores').doc(auth.currentUser.uid).update({ tierDiscounts: newDiscounts });
+      await db.collection('stores').doc(auth.currentUser.uid).set({ tierDiscounts: newDiscounts },{merge:true});
       defaultTierDiscounts = newDiscounts;
       if (currentStore) currentStore.tierDiscounts = newDiscounts;
       localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
