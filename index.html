@@ -290,7 +290,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <a href="parts.html" class="px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1.5"><i class="fa-solid fa-boxes-stacked text-amber-400"></i><span>Stock</span></a>
 <button onclick="requestTabAccess('reports')" id="tab-reports" class="px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-[11px] text-amber-400"></i><span>Ledger</span></button>
 <button onclick="requestTabAccess('backup')" id="tab-backup" class="px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1.5"><i class="fa-solid fa-database text-emerald-400"></i><span>Backup</span></button>
-<button onclick="requestTabAccess('settings')" id="tab-settings" class="px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1.5"><i class="fa-solid fa-gear text-slate-400"></i><span>Settings</span></button>
+<button onclick="requestTabAccess('settings')" id="tab-settings" class="px-3 py-2 rounded-lg text-xs md:text-sm font-semibold text-slate-400 hover:text-white flex items-center gap-1.5"><i class="fa-solid fa-lock text-[11px] text-amber-400"></i><span>Settings</span></button>
 <button onclick="signOutShop()" title="Sign Out" class="px-2.5 py-2 text-slate-400 hover:text-rose-400 text-xs"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
 </nav>
 </div>
@@ -311,9 +311,8 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">IMEI / Serial</label><div class="relative"><input type="text" id="deviceImei" placeholder="15-digit IMEI (Optional)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 pr-14 text-sm focus:outline-none focus:border-indigo-500 text-white font-mono"><button type="button" onclick="openScanner('deviceImei')" title="Scan" class="absolute right-2 top-2 w-10 h-10 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-barcode text-lg"></i></button></div></div>
 <div class="md:col-span-2"><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Reported Problem *</label><textarea id="faultDesc" required rows="2" placeholder="e.g. AMOLED Display Needed" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-white"></textarea></div>
 
-<!-- TECHNICIAN ASSIGNMENT (Auto-select if 1 tech exists, dropdown if > 1) -->
-<div><label class="block text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2"><i class="fa-solid fa-user-gear mr-1"></i> Technician</label><select id="intakeTechnicianSelect" onchange="syncIntakeTechnicianPhone()" class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></select></div>
-<div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Technician Phone</label><input type="tel" id="intakeTechnicianPhone" placeholder="Auto-filled or enter phone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-indigo-500"></div>
+<!-- TECHNICIAN ASSIGNMENT (Auto-select if 1 tech exists, dropdown if > 1; phone auto-synced) -->
+<div class="md:col-span-2"><label class="block text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2"><i class="fa-solid fa-user-gear mr-1"></i> Technician</label><select id="intakeTechnicianSelect" onchange="syncIntakeTechnicianPhone()" class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></select><p id="intakeTechnicianPhonePreview" class="text-[11px] font-mono text-emerald-400 mt-1.5"></p></div>
 
 <div class="relative md:col-span-2">
 <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2"><i class="fa-solid fa-boxes-stacked"></i> Link Stock Part (Optional)</label>
@@ -975,9 +974,15 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 // ==========================================
 // TECHNICIAN MANAGEMENT & CAMERA HELPERS
 // ==========================================
+function getSelectedTechnicianPhone() {
+    const sel = document.getElementById('intakeTechnicianSelect');
+    const chosenName = sel ? sel.value : '';
+    const found = techniciansList.find(t => t.name === chosenName);
+    return (found && found.phone) ? found.phone : (currentStore?.shopPhone || '');
+}
+
 function renderTechniciansUI() {
     const sel = document.getElementById('intakeTechnicianSelect');
-    const phoneInp = document.getElementById('intakeTechnicianPhone');
     const listBox = document.getElementById('technicianListBox');
     const ledgerSel = document.getElementById('ledgerTechFilter');
     const prevLedger = ledgerSel ? ledgerSel.value : 'ALL';
@@ -986,15 +991,14 @@ function renderTechniciansUI() {
         sel.innerHTML = '';
         if (techniciansList.length === 0) {
             sel.innerHTML = '<option value="Workshop Team">Workshop Team</option>';
-            if (phoneInp && !phoneInp.value) phoneInp.value = currentStore?.shopPhone || '';
         } else if (techniciansList.length === 1) {
             const t = techniciansList[0];
             sel.innerHTML = `<option value="${esc(t.name)}" selected>${esc(t.name)} (${esc(t.phone || '')})</option>`;
-            if (phoneInp) phoneInp.value = t.phone || '';
         } else {
             sel.innerHTML = '<option value="">-- Select Technician --</option>' +
                 techniciansList.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.phone || '')})</option>`).join('');
         }
+        syncIntakeTechnicianPhone();
     }
 
     if (listBox) {
@@ -1020,11 +1024,11 @@ function renderTechniciansUI() {
 }
 
 function syncIntakeTechnicianPhone() {
-    const sel = document.getElementById('intakeTechnicianSelect');
-    const phoneInp = document.getElementById('intakeTechnicianPhone');
-    if (!sel || !phoneInp) return;
-    const found = techniciansList.find(t => t.name === sel.value);
-    if (found) phoneInp.value = found.phone || '';
+    const preview = document.getElementById('intakeTechnicianPhonePreview');
+    if (!preview) return;
+    const phone = getSelectedTechnicianPhone();
+    const norm = normalizePhoneLocal(phone);
+    preview.textContent = norm ? `Auto Phone: +91 ${norm}` : 'Auto Phone: Store default';
 }
 
 async function addTechnician() {
@@ -1113,7 +1117,7 @@ try{await db.collection('stores').doc(cred.user.uid).set(storeData);localStorage
 }else{await auth.signInWithEmailAndPassword(email,pass);}
 }catch(err){errorText.innerText=err.message;errorBox.classList.remove('hidden');}}
 
-function signOutShop(){
+function signOutShop(){isOwnerAuthenticated=false;
 if(unsubJobsSnapshot){try{unsubJobsSnapshot();}catch(_){}unsubJobsSnapshot=null;}
 if(unsubCustomersSnapshot){try{unsubCustomersSnapshot();}catch(_){}unsubCustomersSnapshot=null;}
 if(unsubLcdSnapshot){try{unsubLcdSnapshot();}catch(_){}unsubLcdSnapshot=null;}
@@ -1650,11 +1654,9 @@ function requestTabAccess(tabId){
     } else if (tabId === 'backup') {
         if(!canUseCRM) { showPremiumModal("Premium Feature Locked", "Cloud Backup is available in 6-Month and 12-Month plans. Please upgrade to access."); return; }
         activateTab('backup');
-    } else if(tabId==='settings') {
-        activateTab('settings');
-    } else if(tabId==='reports'){
-        if(isOwnerAuthenticated)activateTab('reports');
-        else{pendingDestinationTab='reports';openPasswordModal();}
+    } else if(tabId==='settings' || tabId==='reports'){
+        if(isOwnerAuthenticated)activateTab(tabId);
+        else{pendingDestinationTab=tabId;openPasswordModal();}
     } else {
         activateTab(tabId);
     }
@@ -1693,7 +1695,7 @@ const isPartsOnly=document.getElementById('intakeOnlyPartsOrder').checked;
 const custIdType=document.getElementById('custIdType').value;
 const custIdNumber=document.getElementById('custIdNumber').value.trim();
 const techName=document.getElementById('intakeTechnicianSelect')?.value || 'Workshop Team';
-const techPhone=document.getElementById('intakeTechnicianPhone')?.value.trim() || currentStore?.shopPhone || '';
+const techPhone=getSelectedTechnicianPhone();
 const camActive=document.getElementById('intakeLiveCameraActive')?.checked || false;
 const camUrl=document.getElementById('intakeLiveCameraUrl')?.value.trim() || currentStore?.defaultCameraUrl || '';
 
@@ -1847,12 +1849,20 @@ async function handleCardStageSelect(billNo, chosenStage) {
     job.repairStage = 'Ready';
     job.readyDate = getTodayStr();
     job.reminderSent = false;
-    if (job.liveSession) job.liveSession.active = false;
+    job.liveSession = { active: false, streamUrl: job.liveSession?.streamUrl || '' };
   } else {
     if (job.status !== 'Parts-Ordered') job.status = 'Pending';
     job.repairStage = chosenStage;
-    if (job.liveSession && job.liveSession.streamUrl) {
-      job.liveSession.active = (chosenStage === 'In Repair');
+    if (chosenStage === 'In Repair') {
+      const camUrl = job.liveSession?.streamUrl || currentStore?.defaultCameraUrl || '';
+      if (camUrl) {
+        job.liveSession = { active: true, streamUrl: camUrl };
+        if (window.confirm('Open WhatsApp message inviting customer to watch Live Repair?')) {
+          openLiveRepairWhatsApp(job);
+        }
+      }
+    } else if (job.liveSession) {
+      job.liveSession.active = false;
     }
   }
 
@@ -1867,6 +1877,24 @@ async function handleCardStageSelect(billNo, chosenStage) {
   renderDailyCashReport();
   if (isOwnerAuthenticated) renderLedgerTable();
   await syncJobToFirestore(job);
+}
+
+function openLiveRepairWhatsApp(job){
+  if(!job)return;
+  const waPhone=normalizePhoneForWhatsApp(job.phone);
+  if(!waPhone||waPhone.length<10){alert('Invalid phone');return;}
+  const trackLink=buildCustomerTrackLink(job.billNo);
+  const sName=currentStore?(currentStore.shopName||'Service Center'):'Service Center';
+  const msg=`Dear *${job.customerName}*,
+
+Your device *${job.model}* (Bill: *${job.billNo}*) is currently *IN REPAIR* at *${sName}*.
+
+📹 Watch Live Repair here:
+${trackLink}
+
+(Once repair is completed, the live stream will close automatically and this link will show your current status.)`;
+  logFollowUp(job.billNo,'WhatsApp','Opened live repair WhatsApp invite');
+  window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(msg)}`,'_blank');
 }
 
 function handleStatusWhatsApp(billNo){
