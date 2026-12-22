@@ -33,12 +33,10 @@
 .smartfix-logo-svg{width:100%;height:100%;display:block;overflow:visible}
 .feature-card-shimmer{position:relative;overflow:hidden}.feature-card-shimmer::before{content:'';position:absolute;top:-50%;left:-120%;width:70%;height:200%;background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.06) 35%,rgba(199,210,254,.42) 50%,rgba(255,255,255,.06) 65%,transparent 85%);transform:rotate(15deg);animation:sfCardShimmerSweep 3.8s ease-in-out infinite;pointer-events:none;z-index:10}
 @keyframes sfCardShimmerSweep{0%{left:-120%}55%,100%{left:120%}}
-.feature-icon-breathing{animation:sfIconBreath 2.4s ease-in-out infinite;transform-origin:center center;will-change:transform,filter}
-@keyframes sfIconBreath{0%,100%{transform:scale(1);filter:brightness(1) drop-shadow(0 0 0 transparent);opacity:.85}50%{transform:scale(1.25);filter:brightness(1.5) drop-shadow(0 0 6px rgba(255,255,255,.85));opacity:1}}
 .btn-loading{cursor:wait!important;opacity:.85!important}
 .customer-return-badge{animation:custBadgePulse 2s ease-in-out infinite}
 @keyframes custBadgePulse{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{box-shadow:0 0 0 6px rgba(16,185,129,0)}}
-@media(prefers-reduced-motion:reduce){#logoFlightStage .fly-tool,.feature-card-shimmer::before,.feature-icon-breathing,#finalLogoBox.logo-glowing::before,.customer-return-badge{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#logoFlightStage .fly-tool,.feature-card-shimmer::before,#finalLogoBox.logo-glowing::before,.customer-return-badge{animation:none!important}}
 input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type="date"]{color-scheme:dark}
 .tier-filter-btn.active{background-color:#4f46e5!important;color:#fff!important;border-color:#6366f1!important}
 </style>
@@ -80,7 +78,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
             </div>
         </div>
         <div class="text-sm text-slate-300 space-y-3 leading-relaxed bg-slate-950 p-4 rounded-2xl border border-slate-800">
-            <p><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> <strong>Customer Verification:</strong> Before attempting to unlock any mobile phone (especially FRP Lock, Mi Cloud, or screen lock), you <b>must</b> collect valid government ID proof (Aadhaar, Voter ID, etc.) from the customer.</p>
+            <p><i class="fa-solid fa-shield-halved text-amber-400 mr-1"></i> <strong>Customer Verification:</strong> Before attempting to unlock any mobile phone (especially FRP Lock, Mi Cloud, or screen lock), you <b>must</b> collect valid government ID proof (Aadhaar, Voter ID, Driving License, etc.) from the customer.</p>
             <p><i class="fa-solid fa-mobile-screen text-amber-400 mr-1"></i> <strong>Stolen Device Check:</strong> Always verify if the device is blacklisted or reported stolen using official CEIR/govt portals.</p>
             <p><i class="fa-solid fa-scale-balanced text-rose-400 mr-1"></i> <strong>No Liability:</strong> If any legal issue arises (such as a police case or stolen phone report) regarding the device, the shop owner will be solely responsible. <b>SmartFix Pro software or its developers will not be held liable.</b></p>
         </div>
@@ -135,7 +133,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <svg class="smartfix-logo-svg" viewBox="0 0 100 100"><defs><linearGradient id="sfLogoGrad"><stop offset="0%" stop-color="#ffffff"/><stop offset="55%" stop-color="#e0e7ff"/><stop offset="100%" stop-color="#c7d2fe"/></linearGradient></defs><g transform="rotate(-45 50 50)"><path d="M 36 8 L 44 8 L 44 26 L 56 26 L 56 8 L 64 8 L 64 34 L 36 34 Z" fill="url(#sfLogoGrad)"/><rect x="45" y="34" width="10" height="54" rx="4" fill="url(#sfLogoGrad)"/></g><g transform="rotate(45 50 50)"><rect x="42" y="58" width="16" height="30" rx="4" fill="url(#sfLogoGrad)"/><rect x="47.5" y="24" width="5" height="34" fill="url(#sfLogoGrad)"/><rect x="45" y="12" width="10" height="14" rx="1" fill="url(#sfLogoGrad)"/></g></svg>
 </div>
 <div id="authTitleArea">
-<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v3.9</span></h1>
+<h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white flex items-center gap-2"><span id="smartfixTitleSpan">SMARTFIX<span class="bg-gradient-to-r from-indigo-400 to-cyan-300 bg-clip-text text-transparent">PRO</span></span><span class="text-[10px] px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-extrabold uppercase tracking-widest">v4.0</span></h1>
 <p class="text-[11px] sm:text-xs text-slate-300 uppercase tracking-widest font-bold mt-0.5">Complete Mobile Workshop & Retail OS</p>
 </div>
 </div>
@@ -149,7 +147,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 
 <div class="space-y-1.5">
 <h2 class="text-xl sm:text-2xl lg:text-[26px] font-black text-white leading-snug">Everything Your Mobile Shop Needs in One Cloud Dashboard</h2>
-<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Manage repairs, spare parts stock, second-hand IMEI phones, customer EMI ledgers, thermal receipts, and automated WhatsApp updates effortlessly.</p>
+<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">Manage repairs, technician assignments, live bench camera links, spare parts stock, second-hand IMEI phones, customer EMI ledgers, 58mm QR thermal receipts, and offline auto-restore effortlessly.</p>
 </div>
 
 <div>
@@ -160,35 +158,35 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
 <div class="feature-card-shimmer p-2.5 rounded-xl bg-slate-900/90 border border-indigo-500/40 flex flex-col gap-1.5">
 <div class="w-7 h-7 rounded-lg bg-indigo-500/20 text-indigo-300 flex items-center justify-center text-xs"><i class="fa-solid fa-print"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">58mm Dual-Print</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Customer slip + back tag</span></div>
+<div><span class="text-xs text-white font-bold block leading-tight">58mm QR Dual-Print</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Tech name, phone & QR</span></div>
 </div>
 <div class="feature-card-shimmer p-2.5 rounded-xl bg-slate-900/90 border border-cyan-500/40 flex flex-col gap-1.5">
-<div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xs"><i class="fa-solid fa-file-invoice-dollar"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">BIN EMI Tracking</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Credit & installment ledger</span></div>
+<div class="w-7 h-7 rounded-lg bg-cyan-500/20 text-cyan-300 flex items-center justify-center text-xs"><i class="fa-solid fa-video"></i></div>
+<div><span class="text-xs text-white font-bold block leading-tight">Live Bench Cam</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Auto-expires on Ready</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-amber-500/35 flex flex-col gap-1.5">
-<div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-boxes-stacked"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">Spare Parts Stock</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Auto stock deduct & search</span></div>
+<div class="w-7 h-7 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center text-xs"><i class="fa-solid fa-user-gear"></i></div>
+<div><span class="text-xs text-white font-bold block leading-tight">Tech Ledger Filter</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Auto-assign & audit</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/35 flex flex-col gap-1.5">
-<div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs"><i class="fa-solid fa-mobile-retro"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">Used Mobile Vault</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Buy/sell IMEI & ID record</span></div>
+<div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center text-xs"><i class="fa-solid fa-boxes-stacked"></i></div>
+<div><span class="text-xs text-white font-bold block leading-tight">Spare Parts Stock</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Auto stock deduct & search</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-purple-500/35 flex flex-col gap-1.5">
 <div class="w-7 h-7 rounded-lg bg-purple-500/20 text-purple-300 flex items-center justify-center text-xs"><i class="fa-solid fa-users"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">Phone CRM & Tiers</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Auto loyalty % discounts</span></div>
+<div><span class="text-xs text-white font-bold block leading-tight">Phone CRM & Tiers</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Ratings & loyalty %</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-emerald-500/35 flex flex-col gap-1.5">
 <div class="w-7 h-7 rounded-lg bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs"><i class="fa-brands fa-whatsapp"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">WhatsApp Alerts</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Ready, due & promo msgs</span></div>
+<div><span class="text-xs text-white font-bold block leading-tight">WhatsApp Share</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Ready, due & live link</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-blue-500/35 flex flex-col gap-1.5">
 <div class="w-7 h-7 rounded-lg bg-blue-500/20 text-blue-300 flex items-center justify-center text-xs"><i class="fa-solid fa-cash-register"></i></div>
 <div><span class="text-xs text-white font-bold block leading-tight">Daily Cashier</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Cash vs UPI & profit audit</span></div>
 </div>
 <div class="p-2.5 rounded-xl bg-slate-900/80 border border-rose-500/35 flex flex-col gap-1.5">
-<div class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs"><i class="fa-solid fa-shield-halved"></i></div>
-<div><span class="text-xs text-white font-bold block leading-tight">Warranty & Barcode</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">IMEI scan & claim tracking</span></div>
+<div class="w-7 h-7 rounded-lg bg-rose-500/20 text-rose-300 flex items-center justify-center text-xs"><i class="fa-solid fa-database"></i></div>
+<div><span class="text-xs text-white font-bold block leading-tight">Offline Auto-Restore</span><span class="text-[10px] text-slate-400 leading-tight block mt-0.5">Local mirror + JSON backup</span></div>
 </div>
 </div>
 </div>
@@ -209,7 +207,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 <ul class="mt-3 space-y-1.5 text-[11px] text-slate-300">
 <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-400"></i> Unlimited Repair Jobs & 58mm Printing</li>
-<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-400"></i> Customer CRM & Full Cloud Backup</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-400"></i> Technician Tracking & Ledger Filter</li>
 <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-400"></i> Used Mobile IMEI Tracker & Stock</li>
 <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-cyan-400"></i> Daily Cashier, Ledger & A4 PDF Export</li>
 </ul>
@@ -226,7 +224,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <ul class="mt-3 space-y-1.5 text-[11px] text-slate-200">
 <li class="flex items-center gap-2"><i class="fa-solid fa-star text-amber-400"></i> <strong>Everything in 6-Month Plan</strong></li>
 <li class="flex items-center gap-2"><i class="fa-solid fa-star text-amber-400"></i> <strong>Loyalty Discount Engine</strong> (Platinum/Gold/Silver)</li>
-<li class="flex items-center gap-2"><i class="fa-solid fa-star text-amber-400"></i> <strong>Custom Receipt Promo Offers</strong> & Gift Banners</li>
+<li class="flex items-center gap-2"><i class="fa-solid fa-star text-amber-400"></i> <strong>Custom Receipt Promo Offers</strong> & Live Bench Cam</li>
 <li class="flex items-center gap-2"><i class="fa-solid fa-star text-amber-400"></i> Priority WhatsApp & Phone Tech Support</li>
 </ul>
 </div>
@@ -235,7 +233,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 
 <div class="pt-4 border-t border-slate-800/80 mt-5 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 relative z-10">
-<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v3.9 Auto-Sync Vault</span>
+<span class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Cloud v4.0 Auto-Sync Vault</span>
 <span>Lead Dev: <strong class="text-indigo-300">Debapriya Sarkar</strong></span>
 </div>
 </div>
@@ -313,6 +311,10 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">IMEI / Serial</label><div class="relative"><input type="text" id="deviceImei" placeholder="15-digit IMEI (Optional)" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 pr-14 text-sm focus:outline-none focus:border-indigo-500 text-white font-mono"><button type="button" onclick="openScanner('deviceImei')" title="Scan" class="absolute right-2 top-2 w-10 h-10 rounded-lg bg-indigo-600/20 hover:bg-indigo-600 text-indigo-400 hover:text-white flex items-center justify-center"><i class="fa-solid fa-barcode text-lg"></i></button></div></div>
 <div class="md:col-span-2"><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Reported Problem *</label><textarea id="faultDesc" required rows="2" placeholder="e.g. AMOLED Display Needed" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-indigo-500 text-white"></textarea></div>
 
+<!-- TECHNICIAN ASSIGNMENT (Auto-select if 1 tech exists, dropdown if > 1) -->
+<div><label class="block text-xs font-semibold uppercase tracking-wider text-indigo-400 mb-2"><i class="fa-solid fa-user-gear mr-1"></i> Technician</label><select id="intakeTechnicianSelect" onchange="syncIntakeTechnicianPhone()" class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></select></div>
+<div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Technician Phone</label><input type="tel" id="intakeTechnicianPhone" placeholder="Auto-filled or enter phone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white font-mono focus:outline-none focus:border-indigo-500"></div>
+
 <div class="relative md:col-span-2">
 <label class="block text-xs font-semibold uppercase tracking-wider text-emerald-400 mb-2"><i class="fa-solid fa-boxes-stacked"></i> Link Stock Part (Optional)</label>
 <input type="text" id="intakePartName" oninput="clearPartIdOnType('intakePartId'); renderPartDropdown('intakePartName', 'intakePartDropdown', this.value, '')" onfocus="renderPartDropdown('intakePartName', 'intakePartDropdown', this.value, '')" placeholder="Search by model (e.g. A18, C11) or part name..." class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-emerald-500 text-white transition" autocomplete="off">
@@ -327,6 +329,16 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div><label class="block text-[10px] font-semibold uppercase text-slate-400 mb-1">ID Number</label><input type="text" id="custIdNumber" placeholder="ID Number" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-white font-mono"></div>
 </div>
 </div>
+
+<!-- LIVE BENCH CAMERA (Auto-expires on Ready/Delivered/Unrepairable) -->
+<div class="md:col-span-2 p-4 bg-slate-950 rounded-2xl border border-cyan-500/30 space-y-3">
+<div class="flex items-center justify-between">
+<div><span class="text-xs font-bold text-cyan-300 flex items-center gap-1.5"><i class="fa-solid fa-video"></i> Live Bench Camera Link</span><p class="text-[11px] text-slate-400">Auto-expires when status becomes Ready / Delivered / Unrepairable</p></div>
+<label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="intakeLiveCameraActive" class="sr-only peer"><div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div></label>
+</div>
+<input type="url" id="intakeLiveCameraUrl" placeholder="https://... (HTTPS bench camera stream URL)" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500">
+</div>
+
 <div class="md:col-span-2 p-3.5 bg-slate-950 rounded-2xl border border-indigo-500/30 flex items-center justify-between"><div><span class="text-xs font-bold text-white flex items-center gap-1.5"><i class="fa-solid fa-box-open text-indigo-400"></i> Only Parts Advance Booking</span><p class="text-[11px] text-slate-400">Customer keeps phone, will return for repair</p></div><label class="relative inline-flex items-center cursor-pointer"><input type="checkbox" id="intakeOnlyPartsOrder" class="sr-only peer"><div class="w-11 h-6 bg-slate-800 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div></label></div>
 <div><label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Estimated Cost (₹)</label><input type="number" id="estCost" placeholder="0" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></div>
 <div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Advance (₹)</label><input type="number" id="advPaid" value="0" min="0" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-sm text-white focus:outline-none focus:border-indigo-500"></div><div><label class="block text-xs font-semibold uppercase text-slate-400 mb-2">Method</label><select id="advPayMethod" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-3 text-sm text-white"><option value="Cash">Cash</option><option value="Online">Online / UPI</option></select></div></div>
@@ -370,7 +382,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 
 <section id="view-trackJobs" class="tab-panel hidden space-y-6">
 <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 md:p-6 shadow-xl space-y-4">
-<div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="relative w-full md:w-96"><i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-500"></i><input type="text" id="searchInput" oninput="debouncedRenderJobCards()" placeholder="Search IMEI, Bill, Mobile..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-11 pr-12 py-2.5 text-sm focus:outline-none focus:border-indigo-500 text-white placeholder-slate-500"><button onclick="openScanner('searchInput')" class="absolute right-3 top-2.5 text-slate-400 hover:text-indigo-400"><i class="fa-solid fa-barcode text-xl"></i></button></div><div class="flex flex-wrap items-center gap-2"><button onclick="setTrackingDatePreset('all','track')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">All</button><button onclick="setTrackingDatePreset('today','track')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">Today</button><div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1 text-xs"><span class="text-slate-500">From:</span><input type="date" id="trackFromDate" onchange="renderJobCards()" class="bg-transparent text-white focus:outline-none"><span class="text-slate-500">To:</span><input type="date" id="trackToDate" onchange="renderJobCards()" class="bg-transparent text-white focus:outline-none"></div></div></div>
+<div class="flex flex-col md:flex-row items-center justify-between gap-4"><div class="relative w-full md:w-96"><i class="fa-solid fa-magnifying-glass absolute left-4 top-3 text-slate-500"></i><input type="text" id="searchInput" oninput="debouncedRenderJobCards()" placeholder="Search IMEI, Bill, Mobile, Tech..." class="w-full bg-slate-950 border border-slate-800 rounded-xl pl-11 pr-12 py-2.5 text-sm focus:outline-none focus:border-indigo-500 text-white placeholder-slate-500"><button onclick="openScanner('searchInput')" class="absolute right-3 top-2.5 text-slate-400 hover:text-indigo-400"><i class="fa-solid fa-barcode text-xl"></i></button></div><div class="flex flex-wrap items-center gap-2"><button onclick="setTrackingDatePreset('all','track')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">All</button><button onclick="setTrackingDatePreset('today','track')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300 border border-slate-700">Today</button><div class="flex items-center gap-1.5 bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1 text-xs"><span class="text-slate-500">From:</span><input type="date" id="trackFromDate" onchange="renderJobCards()" class="bg-transparent text-white focus:outline-none"><span class="text-slate-500">To:</span><input type="date" id="trackToDate" onchange="renderJobCards()" class="bg-transparent text-white focus:outline-none"></div></div></div>
 <div class="flex flex-wrap gap-2 pt-2 border-t border-slate-800/80" id="statusFilterButtons">
 <button onclick="filterTrackingStatus('ALL',event)" class="status-btn active px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-600 text-white">All (<span id="cntAll">0</span>)</button>
 <button onclick="filterTrackingStatus('Pending',event)" class="status-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-950 text-amber-400 border border-slate-800"><i class="fa-solid fa-clock-rotate-left mr-1"></i> Pending (<span id="cntPending">0</span>)</button>
@@ -422,10 +434,14 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </section>
 
 <section id="view-reports" class="tab-panel hidden space-y-6">
-<div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4"><div><div class="flex items-center gap-2"><h2 class="text-xl font-bold text-white">Owner Financial Ledger</h2><span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Owner</span></div><p class="text-xs text-slate-400">Turnover, parts, profit</p></div><div class="flex flex-wrap items-center gap-2"><button onclick="lockSystem()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-xl border border-slate-700"><i class="fa-solid fa-lock mr-1"></i> Lock</button><button onclick="exportA4PDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-file-arrow-down"></i> PDF</button><button onclick="printDirectA4Table()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print A4</button></div></div>
+<div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex flex-wrap items-center justify-between gap-4"><div><div class="flex items-center gap-2"><h2 class="text-xl font-bold text-white">Owner Financial Ledger</h2><span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Owner</span></div><p class="text-xs text-slate-400">Turnover, technician audit, parts, profit</p></div><div class="flex flex-wrap items-center gap-2"><button onclick="lockSystem()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-3 py-2 rounded-xl border border-slate-700"><i class="fa-solid fa-lock mr-1"></i> Lock</button><button onclick="exportA4PDF()" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-file-arrow-down"></i> PDF</button><button onclick="printDirectA4Table()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center gap-1.5"><i class="fa-solid fa-print"></i> Print A4</button></div></div>
 <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl flex flex-wrap items-center justify-between gap-3 text-xs">
 <div class="flex flex-wrap items-center gap-2"><span class="text-slate-400 font-semibold">Quick:</span><button onclick="setLedgerPreset('month')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">Month</button><button onclick="setLedgerPreset('lastMonth')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">Last</button><button onclick="setLedgerPreset('3months')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">3M</button><button onclick="setLedgerPreset('6months')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">6M</button><button onclick="setLedgerPreset('all')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 border border-slate-700">All</button></div>
-<div class="flex items-center gap-2"><span class="text-slate-400">Custom:</span><input type="date" id="ledgerFromDate" onchange="renderLedgerTable()" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-white"><span class="text-slate-400">to</span><input type="date" id="ledgerToDate" onchange="renderLedgerTable()" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-white"></div>
+<div class="flex flex-wrap items-center gap-2">
+<span class="text-indigo-400 font-semibold"><i class="fa-solid fa-user-gear mr-1"></i>Tech:</span>
+<select id="ledgerTechFilter" onchange="renderLedgerTable()" class="bg-slate-950 border border-indigo-500/40 rounded-lg px-2.5 py-1 text-white focus:outline-none focus:border-indigo-500"><option value="ALL">All Technicians</option></select>
+<span class="text-slate-400">Custom:</span><input type="date" id="ledgerFromDate" onchange="renderLedgerTable()" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-white"><span class="text-slate-400">to</span><input type="date" id="ledgerToDate" onchange="renderLedgerTable()" class="bg-slate-950 border border-slate-800 rounded-lg px-2.5 py-1 text-white">
+</div>
 </div>
 <div class="grid grid-cols-1 sm:grid-cols-6 gap-3">
 <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl"><span class="text-xs text-slate-400 font-semibold uppercase">Parts Cost</span><h4 id="calcTotalParts" class="text-xl font-bold text-rose-400">₹0</h4></div>
@@ -448,7 +464,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div class="overflow-x-auto"><table class="w-full text-left text-sm" id="dueTable"><thead class="bg-slate-950/60 text-slate-400 text-xs uppercase font-semibold"><tr><th class="p-3">Bill</th><th class="p-3">Date</th><th class="p-3">Name</th><th class="p-3">Phone</th><th class="p-3">Model</th><th class="p-3 text-right">Bill</th><th class="p-3 text-right">Paid</th><th class="p-3 text-right text-rose-400">Due</th><th class="p-3 text-center">Actions</th></tr></thead><tbody id="dueTableBody" class="divide-y divide-slate-800/60 text-slate-300"></tbody></table></div>
 </div>
 
-<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow"><div class="overflow-x-auto"><table class="w-full text-left text-sm" id="ledgerTable"><thead class="bg-slate-950/80 text-slate-400 text-xs uppercase font-semibold"><tr><th class="p-4">Bill</th><th class="p-4">Intake</th><th class="p-4">Delivery</th><th class="p-4">Customer</th><th class="p-4">Warranty</th><th class="p-4">Parts</th><th class="p-4">Cost</th><th class="p-4">Discount</th><th class="p-4">Billed</th><th class="p-4">Due</th><th class="p-4">Profit</th><th class="p-4">Status</th><th class="p-4 text-center">Actions</th></tr></thead><tbody id="ledgerTableBody" class="divide-y divide-slate-800/70 text-slate-300"></tbody><tfoot class="bg-slate-950 font-bold border-t-2 border-slate-700 text-white"><tr><td colspan="6" class="p-4 text-right uppercase text-xs">Summary:</td><td class="p-4 text-rose-400" id="footParts">₹0</td><td class="p-4 text-amber-400" id="footDiscount">₹0</td><td class="p-4 text-blue-400" id="footBilled">₹0</td><td class="p-4 text-rose-400" id="footDue">₹0</td><td class="p-4 text-emerald-400" id="footProfit">₹0</td><td colspan="2" class="p-4"></td></tr></tfoot></table></div></div>
+<div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow"><div class="overflow-x-auto"><table class="w-full text-left text-sm" id="ledgerTable"><thead class="bg-slate-950/80 text-slate-400 text-xs uppercase font-semibold"><tr><th class="p-4">Bill</th><th class="p-4">Intake</th><th class="p-4">Delivery</th><th class="p-4">Customer & Tech</th><th class="p-4">Warranty</th><th class="p-4">Parts</th><th class="p-4">Cost</th><th class="p-4">Discount</th><th class="p-4">Billed</th><th class="p-4">Due</th><th class="p-4">Profit</th><th class="p-4">Status</th><th class="p-4 text-center">Actions</th></tr></thead><tbody id="ledgerTableBody" class="divide-y divide-slate-800/70 text-slate-300"></tbody><tfoot class="bg-slate-950 font-bold border-t-2 border-slate-700 text-white"><tr><td colspan="6" class="p-4 text-right uppercase text-xs">Summary:</td><td class="p-4 text-rose-400" id="footParts">₹0</td><td class="p-4 text-amber-400" id="footDiscount">₹0</td><td class="p-4 text-blue-400" id="footBilled">₹0</td><td class="p-4 text-rose-400" id="footDue">₹0</td><td class="p-4 text-emerald-400" id="footProfit">₹0</td><td colspan="2" class="p-4"></td></tr></tfoot></table></div></div>
 </section>
 
 <section id="view-backup" class="tab-panel hidden space-y-6">
@@ -501,46 +517,38 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 </div>
 </section>
 
-<!-- VIEW: SETTINGS -->
+<!-- VIEW: SETTINGS (WhatsApp Automation REMOVED; Technician Setup + Default Bench Camera + Review + Reminder) -->
 <section id="view-settings" class="tab-panel hidden space-y-6">
   <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 md:p-8 shadow-xl max-w-4xl mx-auto space-y-6">
-    
-    <!-- WhatsApp Setup Section -->
-    <div class="border-b border-slate-800 pb-6">
-      <div class="flex items-center gap-3 mb-4">
-        <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-2xl"><i class="fa-brands fa-whatsapp"></i></div>
+
+    <!-- Technician Management Section -->
+    <div class="border-b border-slate-800 pb-6 space-y-4">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-user-gear"></i></div>
         <div>
-          <h2 class="text-xl font-bold text-white">WhatsApp Automation Setup</h2>
-          <p class="text-xs text-slate-400">Connect your WhatsApp to send auto-bills, ready alerts, and reminders.</p>
+          <h2 class="text-xl font-bold text-white">Technician Management</h2>
+          <p class="text-xs text-slate-400">Add technician name & phone. If only 1 exists, intake auto-selects it automatically.</p>
         </div>
       </div>
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs mb-4">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+        <input type="text" id="newTechName" placeholder="Technician Name" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:outline-none focus:border-indigo-500">
+        <input type="tel" id="newTechPhone" placeholder="Technician Phone" class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono focus:outline-none focus:border-indigo-500">
+        <button type="button" onclick="addTechnician()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-bold rounded-xl py-2.5 shadow-lg transition">Add Technician</button>
+      </div>
+      <div id="technicianListBox" class="space-y-2 text-xs"></div>
+    </div>
+
+    <!-- Default Live Bench Camera Section -->
+    <div class="border-b border-slate-800 pb-6 space-y-3">
+      <div class="flex items-center gap-3">
+        <div class="w-12 h-12 rounded-xl bg-cyan-500/10 text-cyan-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-video"></i></div>
         <div>
-          <label class="block font-bold text-slate-400 uppercase mb-1.5">WhatsApp Server URL</label>
-          <input type="text" id="waApiUrl" placeholder="http://localhost:3001" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono focus:border-emerald-500 outline-none">
-          <p class="text-[10px] text-slate-500 mt-1">If using Ngrok, put your HTTPS link here.</p>
-        </div>
-        <div>
-          <label class="block font-bold text-slate-400 uppercase mb-1.5">Your Shop WhatsApp Number</label>
-          <input type="tel" id="waShopNumber" placeholder="e.g. 919876543210" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white font-mono focus:border-emerald-500 outline-none">
-        </div>
-        <div class="md:col-span-2 flex gap-2">
-          <button onclick="saveWhatsAppSettings()" class="flex-1 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white font-bold rounded-xl shadow-lg">Save Settings</button>
-          <button onclick="openWhatsAppQR()" class="flex-1 py-2.5 bg-slate-800 hover:bg-slate-700 text-white border border-slate-700 font-bold rounded-xl">Connect WhatsApp (Scan QR)</button>
+          <h2 class="text-xl font-bold text-white">Default Live Bench Camera</h2>
+          <p class="text-xs text-slate-400">HTTPS stream URL pre-filled on intake. Auto-expires when status changes to Ready / Delivered / Unrepairable.</p>
         </div>
       </div>
-      
-      <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 mt-4">
-        <h4 class="text-sm font-bold text-amber-400 mb-2"><i class="fa-solid fa-book-open mr-1"></i> How to setup WhatsApp Server (For Beginners)</h4>
-        <ol class="list-decimal pl-5 text-[11px] text-slate-300 space-y-2 leading-relaxed">
-          <li>Install <b>Node.js</b> on your computer from <a href="https://nodejs.org/" target="_blank" class="text-indigo-400 underline">nodejs.org</a>.</li>
-          <li>Create a folder on your desktop named "smartfix-server" and open it in Command Prompt/Terminal.</li>
-          <li>Run: <code class="bg-slate-800 px-1 py-0.5 rounded text-emerald-400">npm init -y</code> then <code class="bg-slate-800 px-1 py-0.5 rounded text-emerald-400">npm install express cors @whiskeysockets/baileys qrcode pino</code></li>
-          <li>Create a file named <code>server.js</code> (Ask the developer for the code) and run: <code class="bg-slate-800 px-1 py-0.5 rounded text-emerald-400">node server.js</code></li>
-          <li>Click the <b>"Connect WhatsApp"</b> button above. A QR code will appear. Scan it from your phone's WhatsApp.</li>
-          <li>If you are using this on mobile data (not local PC), install <b>Ngrok</b>, run <code>ngrok http 3001</code>, and paste the HTTPS link in the "Server URL" box above.</li>
-        </ol>
-      </div>
+      <input type="url" id="defaultCameraUrl" placeholder="https://..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-white font-mono focus:outline-none focus:border-cyan-500">
+      <button type="button" onclick="saveDefaultCameraUrl()" class="px-5 py-2.5 bg-cyan-600 hover:bg-cyan-500 text-white font-bold rounded-xl shadow-lg text-xs">Save Camera URL</button>
     </div>
 
     <!-- Feedback & Review Section -->
@@ -549,13 +557,12 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
         <div class="w-12 h-12 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-star"></i></div>
         <div>
           <h2 class="text-xl font-bold text-white">Feedback & Review System</h2>
-          <p class="text-xs text-slate-400">Automatically request reviews after delivery.</p>
+          <p class="text-xs text-slate-400">Save Google review link to share with customers.</p>
         </div>
       </div>
       <div class="text-xs">
         <label class="block font-bold text-slate-400 uppercase mb-1.5">Google My Business Review Link</label>
         <input type="url" id="googleReviewLink" placeholder="https://g.page/r/..." class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2.5 text-white focus:border-amber-500 outline-none">
-        <p class="text-[10px] text-slate-500 mt-1">When you deliver a device, a WhatsApp message will be sent to the customer with this link, asking for a 5-star review.</p>
         <button onclick="saveReviewSettings()" class="mt-3 w-full md:w-auto px-5 py-2.5 bg-amber-600 hover:bg-amber-500 text-white font-bold rounded-xl shadow-lg">Save Review Link</button>
       </div>
     </div>
@@ -565,13 +572,13 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
       <div class="flex items-center gap-3 mb-4">
         <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-2xl"><i class="fa-solid fa-bell"></i></div>
         <div>
-          <h2 class="text-xl font-bold text-white">Auto Reminder System</h2>
-          <p class="text-xs text-slate-400">Send WhatsApp reminders to customers automatically.</p>
+          <h2 class="text-xl font-bold text-white">Pickup Reminder Preference</h2>
+          <p class="text-xs text-slate-400">Track phones that are Ready for 3+ days.</p>
         </div>
       </div>
       <div class="text-xs flex items-center justify-between bg-slate-950 border border-slate-800 p-4 rounded-xl">
         <div>
-          <p class="font-bold text-white">Remind if phone is "Ready" for 3+ days</p>
+          <p class="font-bold text-white">Flag if phone is "Ready" for 3+ days</p>
           <p class="text-[10px] text-slate-400">Check automatically when you open the app.</p>
         </div>
         <input type="checkbox" id="toggleAutoReminder" class="w-5 h-5 accent-indigo-500 rounded cursor-pointer">
@@ -649,7 +656,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <input type="hidden" id="diagPartId" value="">
 </div>
 
-<div class="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20"><i class="fa-brands fa-whatsapp"></i><span>Send WhatsApp estimate</span><input type="checkbox" id="diagNotifyWhatsApp" class="ml-auto w-4 h-4 accent-emerald-600"></div>
+<div class="flex items-center gap-2 text-xs text-emerald-400 bg-emerald-500/10 p-2.5 rounded-xl border border-emerald-500/20"><i class="fa-brands fa-whatsapp"></i><span>Open WhatsApp estimate after save</span><input type="checkbox" id="diagNotifyWhatsApp" class="ml-auto w-4 h-4 accent-emerald-600"></div>
 <div class="pt-3 border-t border-slate-800 flex justify-end gap-2"><button onclick="closeDiagnosisModal()" class="px-4 py-2.5 rounded-xl border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold">Cancel</button><button onclick="saveDiagnosis()" id="diagSaveBtn" class="bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 rounded-xl text-xs font-bold text-white flex items-center gap-2"><i class="fa-solid fa-floppy-disk"></i> Save</button></div>
 </div>
 </div>
@@ -719,6 +726,8 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Phone</label><input type="text" id="editCustPhone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white"></div>
 <div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Model</label><input type="text" id="editModel" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white"></div>
 <div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1">IMEI</label><input type="text" id="editImei" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm font-mono text-white"></div>
+<div><label class="block text-xs font-semibold text-indigo-400 uppercase mb-1">Technician Name</label><input type="text" id="editTechName" class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-3 py-2 text-sm text-white"></div>
+<div><label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Technician Phone</label><input type="text" id="editTechPhone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm font-mono text-white"></div>
 <div class="col-span-2"><label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Problem</label><textarea id="editFault" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-sm text-white"></textarea></div>
 
 <div class="relative col-span-2">
@@ -726,6 +735,14 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <input type="text" id="editPartName" oninput="clearPartIdOnType('editPartId'); renderPartDropdown('editPartName', 'editPartDropdown', this.value, '')" onfocus="renderPartDropdown('editPartName', 'editPartDropdown', this.value, '')" placeholder="Search stock..." class="w-full bg-slate-950 border border-emerald-500/40 rounded-xl px-3 py-2 text-sm text-white" autocomplete="off">
 <div id="editPartDropdown" class="hidden absolute w-full mt-1 bg-slate-900 border border-slate-700 rounded-xl max-h-48 overflow-y-auto z-50 shadow-2xl"></div>
 <input type="hidden" id="editPartId" value="">
+</div>
+
+<div class="col-span-2 p-3 bg-slate-950 rounded-xl border border-cyan-500/30 space-y-2">
+<div class="flex items-center justify-between">
+<span class="text-xs font-bold text-cyan-300"><i class="fa-solid fa-video mr-1"></i> Live Bench Camera Active</span>
+<input type="checkbox" id="editLiveCameraActive" class="w-4 h-4 accent-cyan-500">
+</div>
+<input type="url" id="editLiveCameraUrl" placeholder="https://..." class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white font-mono">
 </div>
 
 <div class="col-span-2 grid grid-cols-2 gap-3 p-3 bg-slate-950 rounded-xl border border-amber-500/30"><div class="col-span-2 text-xs font-bold text-amber-400"><i class="fa-solid fa-id-card mr-1"></i> ID Info</div><div><label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Type</label><select id="editIdType" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white"><option value="">None</option><option value="Aadhaar Card">Aadhaar</option><option value="Voter ID Card">Voter ID</option><option value="Driving License">DL</option></select></div><div><label class="block text-[10px] font-semibold text-slate-400 uppercase mb-1">Number</label><input type="text" id="editIdNumber" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-white font-mono"></div></div>
@@ -811,18 +828,6 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
   </div>
 </div>
 
-<!-- WHATSAPP QR MODAL -->
-<div id="whatsappQRModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md hidden items-center justify-center p-4 z-[9999]">
-    <div class="bg-slate-900 border border-emerald-500/50 rounded-3xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl animate-fade">
-        <h3 class="text-lg font-bold text-white"><i class="fa-brands fa-whatsapp text-emerald-400 mr-2"></i> Connect WhatsApp</h3>
-        <p class="text-xs text-slate-400" id="waStatusText">Scan this QR code from your phone's WhatsApp</p>
-        <div class="bg-white p-3 rounded-xl inline-block shadow-inner">
-            <img id="waQrImage" src="" alt="QR Code" class="w-48 h-48 object-contain">
-        </div>
-        <button onclick="closeWaModal()" class="w-full py-2.5 bg-slate-800 text-slate-300 rounded-xl font-bold text-xs hover:bg-slate-700">Close</button>
-    </div>
-</div>
-
 <div id="masterDirectPrintArea" style="display: none;"></div>
 <footer class="bg-slate-900 border-t border-slate-800 py-4 mt-auto"><div class="max-w-7xl mx-auto px-4 text-center"><p class="text-xs text-slate-400">SmartFix Pro &copy; 2026 | Mobile Workshop Management System</p><p class="text-xs font-semibold text-indigo-400 mt-1"><i class="fa-solid fa-code mr-1"></i> Developed by Debapriya Sarkar</p></div></footer>
 
@@ -845,6 +850,7 @@ db.enablePersistence({ synchronizeTabs: true }).catch(function(err) {
 
 let isOwnerAuthenticated=false,pendingDestinationTab=null,currentStatusFilter="ALL",currentCustomerTierFilter="ALL",currentStore=null,currentAuthMode="login",repairJobs=[],deferredPrompt=null,currentViewingJobBill=null,currentViewingCustomerPhone=null,customersCache={},hasAutoRestoredJobs=false,unsubJobsSnapshot=null,unsubCustomersSnapshot=null,unsubLcdSnapshot=null,isSubmittingIntake=false,cachedJobsList=null,html5QrCode;
 let lcdInventory = [];
+let techniciansList = [];
 let currentIntakeDiscount={percent:0,tier:'New',reason:'',amount:0};
 let defaultTierDiscounts = { Platinum: 10, Gold: 5, Silver: 2, Bronze: 0 };
 
@@ -966,6 +972,108 @@ window.addEventListener('beforeinstallprompt',(e)=>{e.preventDefault();deferredP
 function triggerPwaInstall(type){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;});}else{if(type==='mobile')alert("To install on Mobile:\n\n1. Tap browser menu (⋮)\n2. Tap 'Add to Home screen'");else alert("To install on PC:\n\n1. Open in Chrome/Edge\n2. Click install icon in address bar");}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 
+// ==========================================
+// TECHNICIAN MANAGEMENT & CAMERA HELPERS
+// ==========================================
+function renderTechniciansUI() {
+    const sel = document.getElementById('intakeTechnicianSelect');
+    const phoneInp = document.getElementById('intakeTechnicianPhone');
+    const listBox = document.getElementById('technicianListBox');
+    const ledgerSel = document.getElementById('ledgerTechFilter');
+    const prevLedger = ledgerSel ? ledgerSel.value : 'ALL';
+
+    if (sel) {
+        sel.innerHTML = '';
+        if (techniciansList.length === 0) {
+            sel.innerHTML = '<option value="Workshop Team">Workshop Team</option>';
+            if (phoneInp && !phoneInp.value) phoneInp.value = currentStore?.shopPhone || '';
+        } else if (techniciansList.length === 1) {
+            const t = techniciansList[0];
+            sel.innerHTML = `<option value="${esc(t.name)}" selected>${esc(t.name)} (${esc(t.phone || '')})</option>`;
+            if (phoneInp) phoneInp.value = t.phone || '';
+        } else {
+            sel.innerHTML = '<option value="">-- Select Technician --</option>' +
+                techniciansList.map(t => `<option value="${esc(t.name)}">${esc(t.name)} (${esc(t.phone || '')})</option>`).join('');
+        }
+    }
+
+    if (listBox) {
+        listBox.innerHTML = techniciansList.length === 0
+            ? '<p class="text-slate-500">No technicians added yet. Default: Workshop Team.</p>'
+            : techniciansList.map((t, i) => `
+                <div class="flex items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2">
+                    <div><strong class="text-white">${esc(t.name)}</strong> <span class="text-emerald-400 font-mono ml-2">${esc(t.phone || '')}</span></div>
+                    <button type="button" onclick="removeTechnician(${i})" class="text-rose-400 hover:text-rose-300 text-xs font-bold">Remove</button>
+                </div>
+            `).join('');
+    }
+
+    if (ledgerSel) {
+        const names = new Set(techniciansList.map(t => t.name).filter(Boolean));
+        repairJobs.forEach(j => { if (j.technicianName) names.add(j.technicianName); });
+        ledgerSel.innerHTML = '<option value="ALL">All Technicians</option>' +
+            Array.from(names).map(n => `<option value="${esc(n)}">${esc(n)}</option>`).join('');
+        if (Array.from(ledgerSel.options).some(o => o.value === prevLedger)) {
+            ledgerSel.value = prevLedger;
+        }
+    }
+}
+
+function syncIntakeTechnicianPhone() {
+    const sel = document.getElementById('intakeTechnicianSelect');
+    const phoneInp = document.getElementById('intakeTechnicianPhone');
+    if (!sel || !phoneInp) return;
+    const found = techniciansList.find(t => t.name === sel.value);
+    if (found) phoneInp.value = found.phone || '';
+}
+
+async function addTechnician() {
+    if (!auth.currentUser) return;
+    const name = document.getElementById('newTechName').value.trim();
+    const phone = document.getElementById('newTechPhone').value.trim();
+    if (!name) { alert('Please enter technician name.'); return; }
+    techniciansList.push({ name, phone });
+    try {
+        await db.collection('stores').doc(auth.currentUser.uid).update({ technicians: techniciansList });
+        if (currentStore) currentStore.technicians = techniciansList;
+        localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
+        document.getElementById('newTechName').value = '';
+        document.getElementById('newTechPhone').value = '';
+        renderTechniciansUI();
+    } catch (e) {
+        alert('Failed to add technician: ' + e.message);
+    }
+}
+
+async function removeTechnician(idx) {
+    if (!auth.currentUser) return;
+    if (!window.confirm('Remove this technician?')) return;
+    techniciansList.splice(idx, 1);
+    try {
+        await db.collection('stores').doc(auth.currentUser.uid).update({ technicians: techniciansList });
+        if (currentStore) currentStore.technicians = techniciansList;
+        localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
+        renderTechniciansUI();
+    } catch (e) {
+        alert('Failed to remove technician: ' + e.message);
+    }
+}
+
+async function saveDefaultCameraUrl() {
+    if (!auth.currentUser) return;
+    const url = document.getElementById('defaultCameraUrl').value.trim();
+    try {
+        await db.collection('stores').doc(auth.currentUser.uid).update({ defaultCameraUrl: url });
+        if (currentStore) currentStore.defaultCameraUrl = url;
+        localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
+        const intakeCam = document.getElementById('intakeLiveCameraUrl');
+        if (intakeCam && !intakeCam.value) intakeCam.value = url;
+        alert('✅ Default Live Bench Camera URL saved!');
+    } catch (e) {
+        alert('Failed: ' + e.message);
+    }
+}
+
 async function openScanner(targetFieldId=null){
 if(html5QrCode){try{await html5QrCode.stop();}catch(_){}try{html5QrCode.clear();}catch(_){}html5QrCode=null;}
 document.getElementById('scannerModal').classList.remove('hidden');
@@ -986,7 +1094,7 @@ async function autoRestoreMirroredJobsIfCloudEmpty(userUid,cloudDocsCount){if(ha
 
 function isWarrantyValid(job){if(!job.warranty||job.warranty==="No Warranty"||job.warranty==="None"||job.warranty.includes('No Warranty'))return false;if(!job.deliveryDate||job.deliveryDate==="--")return false;const dd=new Date(job.deliveryDate),today=new Date();dd.setHours(0,0,0,0);today.setHours(0,0,0,0);if(today<dd)return false;const diff=Math.round((today-dd)/(1000*60*60*24));let max=0;if(job.warranty.includes('30 Days'))max=30;else if(job.warranty.includes('60 Days'))max=60;else if(job.warranty.includes('90 Days'))max=90;else if(job.warranty.includes('6 Months'))max=180;else return true;return diff<=max;}
 
-async function checkAndFileWarranty(originalBillNo){const job=repairJobs.find(j=>j.billNo===originalBillNo);if(!job)return;if(!isWarrantyValid(job)){alert(`Warranty Claim Denied!\n\nWarranty: ${job.warranty}\nDelivered: ${job.deliveryDate}`);return;}if(!window.confirm(`Register Warranty Claim for ${job.customerName}?\n\nDevice: ${job.model}`))return;let newBill;do{newBill='CMP-'+Math.floor(1000+Math.random()*9000);}while(repairJobs.some(j=>j.billNo===newBill));const nowMs=Date.now();const newJob={billNo:newBill,createdAtMs:nowMs,intakeDate:localDateString(),deliveryDate:"--",customerName:job.customerName,phone:job.phone,model:job.model,imei:job.imei,fault:"Warranty Claim for Bill "+originalBillNo,remarks:"Original: "+job.fault,estCost:0,advPaid:0,advPayMethod:"Cash",refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:"Pending",repairStage:"Received",warranty:job.warranty,partName:"",partId:"",partCost:0,finalAmount:0,netProfit:0,isComplaint:true,originalBill:originalBillNo,idType:job.idType||"",idNumber:job.idNumber||"",diagnosedEstimate:0,diagnosedNote:"",discountPercent:0,discountAmount:0,discountTier:"Warranty",discountReason:"Warranty Claim",followUps:[{type:"System",time:new Date().toLocaleString(),note:`Warranty Claim from ${originalBillNo}`}]};await syncJobToFirestore(newJob);alert("✅ Warranty Claim Registered.");activateTab('complaints');}
+async function checkAndFileWarranty(originalBillNo){const job=repairJobs.find(j=>j.billNo===originalBillNo);if(!job)return;if(!isWarrantyValid(job)){alert(`Warranty Claim Denied!\n\nWarranty: ${job.warranty}\nDelivered: ${job.deliveryDate}`);return;}if(!window.confirm(`Register Warranty Claim for ${job.customerName}?\n\nDevice: ${job.model}`))return;let newBill;do{newBill='CMP-'+Math.floor(1000+Math.random()*9000);}while(repairJobs.some(j=>j.billNo===newBill));const nowMs=Date.now();const newJob={billNo:newBill,createdAtMs:nowMs,intakeDate:localDateString(),deliveryDate:"--",customerName:job.customerName,phone:job.phone,model:job.model,imei:job.imei,fault:"Warranty Claim for Bill "+originalBillNo,remarks:"Original: "+job.fault,technicianName:job.technicianName||'Workshop Team',technicianPhone:job.technicianPhone||currentStore?.shopPhone||'',estCost:0,advPaid:0,advPayMethod:"Cash",refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:"Pending",repairStage:"Received",warranty:job.warranty,partName:"",partId:"",partCost:0,finalAmount:0,netProfit:0,isComplaint:true,originalBill:originalBillNo,idType:job.idType||"",idNumber:job.idNumber||"",diagnosedEstimate:0,diagnosedNote:"",discountPercent:0,discountAmount:0,discountTier:"Warranty",discountReason:"Warranty Claim",followUps:[{type:"System",time:new Date().toLocaleString(),note:`Warranty Claim from ${originalBillNo}`}]};await syncJobToFirestore(newJob);alert("✅ Warranty Claim Registered.");activateTab('complaints');}
 
 function togglePasswordVisibility(fieldId,btn){const input=document.getElementById(fieldId);const icon=btn.querySelector('i');if(input.type==='password'){input.type='text';icon.className='fa-solid fa-eye-slash text-xs text-indigo-400';}else{input.type='password';icon.className='fa-solid fa-eye text-xs text-slate-500';}}
 function toggleAuthMode(mode){currentAuthMode=mode;document.getElementById('authErrorMsg').classList.add('hidden');if(mode==='register'){document.getElementById('btnLoginTab').className="flex-1 py-3 rounded-xl text-slate-400 hover:text-white transition flex items-center justify-center gap-2";document.getElementById('btnRegisterTab').className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg transition flex items-center justify-center gap-2";document.getElementById('shopMetaFields').classList.remove('hidden');document.getElementById('authTitle').innerText="Register Your Workshop";document.getElementById('authSubtitle').innerText="Start your 30-day free trial today";document.getElementById('authSubmitBtn').innerHTML='<span>Create Store</span><i class="fa-solid fa-arrow-right text-xs"></i>';}else{document.getElementById('btnLoginTab').className="flex-1 py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-lg transition flex items-center justify-center gap-2";document.getElementById('btnRegisterTab').className="flex-1 py-3 rounded-xl text-slate-400 hover:text-white transition flex items-center justify-center gap-2";document.getElementById('shopMetaFields').classList.add('hidden');document.getElementById('authTitle').innerText="Owner Authorization";document.getElementById('authSubtitle').innerText="Sign in with your registered workshop credentials";document.getElementById('authSubmitBtn').innerHTML='<span>Sign In</span><i class="fa-solid fa-arrow-right text-xs"></i>';}}
@@ -1000,7 +1108,7 @@ if(!sName||!sAddr||!sPhone){errorText.innerText="Please complete all shop detail
 const cred=await auth.createUserWithEmailAndPassword(email,pass);
 const trialEnd = new Date(); trialEnd.setDate(trialEnd.getDate() + 30);
 const subEndStr = localDateString(trialEnd);
-const storeData={shopName:sName,shopAddress:sAddr,shopPhone:sPhone,ownerEmail:email,promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,subscriptionEnd:subEndStr,planType:"Trial",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
+const storeData={shopName:sName,shopAddress:sAddr,shopPhone:sPhone,ownerEmail:email,promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],defaultCameraUrl:"",subscriptionEnd:subEndStr,planType:"Trial",createdAt:firebase.firestore.FieldValue.serverTimestamp()};
 try{await db.collection('stores').doc(cred.user.uid).set(storeData);localStorage.setItem(storeMirrorKey(),JSON.stringify(storeData));}catch(storeErr){try{await cred.user.delete();}catch(_){}throw storeErr;}
 }else{await auth.signInWithEmailAndPassword(email,pass);}
 }catch(err){errorText.innerText=err.message;errorBox.classList.remove('hidden');}}
@@ -1036,21 +1144,16 @@ async function saveFeatureToggle(field, value) {
 
 function loadSettingsUI() {
     if(!currentStore) return;
-    document.getElementById('waApiUrl').value = currentStore.waApiUrl || 'http://localhost:3001';
-    document.getElementById('waShopNumber').value = currentStore.waShopNumber || '';
-    document.getElementById('googleReviewLink').value = currentStore.googleReviewLink || '';
-    document.getElementById('toggleAutoReminder').checked = currentStore.enableAutoReminder || false;
-}
-
-async function saveWhatsAppSettings() {
-    if(!auth.currentUser) return;
-    const url = document.getElementById('waApiUrl').value.trim();
-    const num = document.getElementById('waShopNumber').value.trim();
-    try {
-        await db.collection('stores').doc(auth.currentUser.uid).update({ waApiUrl: url, waShopNumber: num });
-        if(currentStore) { currentStore.waApiUrl = url; currentStore.waShopNumber = num; }
-        alert('✅ WhatsApp settings saved!');
-    } catch(e) { alert('Error: ' + e.message); }
+    techniciansList = Array.isArray(currentStore.technicians) ? currentStore.technicians : [];
+    const camEl = document.getElementById('defaultCameraUrl');
+    if (camEl) camEl.value = currentStore.defaultCameraUrl || '';
+    const intakeCam = document.getElementById('intakeLiveCameraUrl');
+    if (intakeCam && !intakeCam.value) intakeCam.value = currentStore.defaultCameraUrl || '';
+    const revEl = document.getElementById('googleReviewLink');
+    if (revEl) revEl.value = currentStore.googleReviewLink || '';
+    const remEl = document.getElementById('toggleAutoReminder');
+    if (remEl) remEl.checked = currentStore.enableAutoReminder || false;
+    renderTechniciansUI();
 }
 
 async function saveReviewSettings() {
@@ -1071,72 +1174,6 @@ async function saveReminderSettings() {
         if(currentStore) currentStore.enableAutoReminder = enabled;
         alert('✅ Reminder settings saved!');
     } catch(e) { alert('Error: ' + e.message); }
-}
-
-async function sendWhatsAppAPI(phone, message) {
-    if(!currentStore || !currentStore.waApiUrl) {
-        console.warn("WhatsApp API URL not set.");
-        return;
-    }
-    try {
-        const res = await fetch(`${currentStore.waApiUrl}/api/whatsapp/send`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ number: normalizePhoneForWhatsApp(phone), message: message })
-        });
-        if(!res.ok) throw new Error("Server responded with error");
-        console.log("WhatsApp sent successfully to", phone);
-    } catch(err) {
-        console.error("WhatsApp sending failed:", err);
-    }
-}
-
-async function openWhatsAppQR() {
-    const url = document.getElementById('waApiUrl').value.trim() || 'http://localhost:3001';
-    document.getElementById('whatsappQRModal').classList.remove('hidden');
-    document.getElementById('whatsappQRModal').classList.add('flex');
-    document.getElementById('waQrImage').src = '';
-    document.getElementById('waStatusText').innerText = 'Loading QR Code...';
-
-    try {
-        const res = await fetch(`${url}/api/whatsapp/qr`);
-        const data = await res.json();
-        if(data.connected) {
-            document.getElementById('waStatusText').innerText = '✅ WhatsApp is already connected!';
-            document.getElementById('waQrImage').style.display = 'none';
-            setTimeout(closeWaModal, 2000);
-        } else if(data.qr) {
-            document.getElementById('waQrImage').src = data.qr;
-            document.getElementById('waQrImage').style.display = 'block';
-            document.getElementById('waStatusText').innerText = 'Scan this QR from your WhatsApp app';
-        }
-    } catch(err) {
-        document.getElementById('waStatusText').innerText = '❌ Server not reachable. Is Node.js running?';
-    }
-}
-function closeWaModal() {
-    document.getElementById('whatsappQRModal').classList.add('hidden');
-    document.getElementById('whatsappQRModal').classList.remove('flex');
-}
-
-function checkAutoReminders() {
-    if(!currentStore || !currentStore.enableAutoReminder || !currentStore.waApiUrl) return;
-    const today = new Date(); today.setHours(0,0,0,0);
-    
-    repairJobs.forEach(job => {
-        if(job.status === 'Ready' && job.readyDate) {
-            const readyDate = new Date(job.readyDate); readyDate.setHours(0,0,0,0);
-            const diffDays = Math.floor((today - readyDate) / (1000 * 60 * 60 * 24));
-            
-            if(diffDays >= 3 && !job.reminderSent) {
-                const trackLink = buildCustomerTrackLink(job.billNo);
-                const msg = `Dear ${job.customerName},\n\nYour device *${job.model}* is ready for pickup since ${diffDays} days. Please collect it at your earliest convenience.\n\nTrack Status: ${trackLink}\n\nThank you,\n${currentStore.shopName}`;
-                sendWhatsAppAPI(job.phone, msg).then(() => {
-                    db.collection('stores').doc(auth.currentUser.uid).collection('jobs').doc(job.billNo).update({ reminderSent: true });
-                });
-            }
-        }
-    });
 }
 
 auth.onAuthStateChanged(async(user)=>{
@@ -1217,8 +1254,8 @@ if (isExpired) {
     }
 }
 
-}else{const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';}
-}catch(e){const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';}
+}else{const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';loadSettingsUI();}
+}catch(e){const localStore=localStorage.getItem(storeMirrorKey());currentStore=localStore?JSON.parse(localStore):{shopName:"TULSI MOBILE STORE",shopAddress:"Main Road",shopPhone:"9876543210",promoOffer:"FREE TEMPERED GLASS with Warranty Display Replacement",tierDiscounts:{Platinum:10,Gold:5,Silver:2,Bronze:0},enableLoyalty:false,enablePromo:false,technicians:[],subscriptionEnd:localDateString(new Date(new Date().setDate(new Date().getDate() + 30))),planType:"Trial"};document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFIX PRO';loadSettingsUI();}
 
 document.getElementById('authScreen').classList.add('hidden');
 
@@ -1232,9 +1269,8 @@ if(snapshot.empty)autoRestoreMirroredJobsIfCloudEmpty(user.uid,snapshot.size);
 repairJobs=[];snapshot.forEach(doc=>{repairJobs.push({id:doc.id,...doc.data()});});
 sortJobsLatestFirst(repairJobs);
 if(repairJobs.length>0)mirrorJobsToLocalStorage(repairJobs);else{const localJobs=getMirroredJobsFromLocal();if(localJobs&&localJobs.length>0){repairJobs=localJobs;sortJobsLatestFirst(repairJobs);}}
-renderDailyCashReport();renderJobCards();if(isOwnerAuthenticated)renderLedgerTable();if(!document.getElementById('view-customers').classList.contains('hidden'))renderCustomers();
-setTimeout(checkAutoReminders, 3000);
-},(err)=>{repairJobs=getMirroredJobsFromLocal();sortJobsLatestFirst(repairJobs);renderDailyCashReport();renderJobCards();if(isOwnerAuthenticated)renderLedgerTable();});
+renderTechniciansUI();renderDailyCashReport();renderJobCards();if(isOwnerAuthenticated)renderLedgerTable();if(!document.getElementById('view-customers').classList.contains('hidden'))renderCustomers();
+},(err)=>{repairJobs=getMirroredJobsFromLocal();sortJobsLatestFirst(repairJobs);renderTechniciansUI();renderDailyCashReport();renderJobCards();if(isOwnerAuthenticated)renderLedgerTable();});
 
 unsubCustomersSnapshot=db.collection('stores').doc(user.uid).collection('customers').onSnapshot((snapshot)=>{customersCache={};snapshot.forEach(doc=>{customersCache[doc.id]={id:doc.id,...doc.data()};});if(!document.getElementById('view-customers').classList.contains('hidden'))renderCustomers();},()=>{});
 
@@ -1389,6 +1425,9 @@ function hideCustomerRecognition(){
     document.getElementById('appliedDiscountTier').value = 'New';
     document.getElementById('appliedDiscountReason').value = '';
     currentIntakeDiscount={percent:0,tier:'New',reason:'',amount:0};
+    const intakeCam = document.getElementById('intakeLiveCameraUrl');
+    if (intakeCam) intakeCam.value = currentStore?.defaultCameraUrl || '';
+    renderTechniciansUI();
 }
 
 function getAllCustomers(){const map={};repairJobs.forEach(job=>{const key=normalizePhoneLocal(job.phone);if(!key||key.length<10)return;if(!map[key])map[key]={phone:key,tags:[],notes:''};});Object.values(customersCache).forEach(c=>{const key=c.phone||c.id;if(!key)return;if(!map[key])map[key]={phone:key,tags:[],notes:''};if(c.tags)map[key].tags=c.tags;if(c.notes)map[key].notes=c.notes;});Object.values(map).forEach(c=>{const stats=getCustomerStats(c.phone);Object.assign(c,stats);if(!c.name&&customersCache[c.phone]?.name)c.name=customersCache[c.phone].name;if(!c.name)c.name='Unknown';c.tier=computeTier(c.totalSpent,c.totalVisits,c.totalDue);c.discount=calculateLoyaltyDiscount(stats);});return Object.values(map);}
@@ -1653,6 +1692,10 @@ const remarks=document.getElementById('intakeRemarks').value.trim();
 const isPartsOnly=document.getElementById('intakeOnlyPartsOrder').checked;
 const custIdType=document.getElementById('custIdType').value;
 const custIdNumber=document.getElementById('custIdNumber').value.trim();
+const techName=document.getElementById('intakeTechnicianSelect')?.value || 'Workshop Team';
+const techPhone=document.getElementById('intakeTechnicianPhone')?.value.trim() || currentStore?.shopPhone || '';
+const camActive=document.getElementById('intakeLiveCameraActive')?.checked || false;
+const camUrl=document.getElementById('intakeLiveCameraUrl')?.value.trim() || currentStore?.defaultCameraUrl || '';
 
 const appliedDiscountPercent=isLoyaltyEnabled() ? (parseFloat(document.getElementById('appliedDiscountPercent').value)||0) : 0;
 const appliedDiscountTier=isLoyaltyEnabled() ? (document.getElementById('appliedDiscountTier').value||'New') : 'New';
@@ -1661,26 +1704,16 @@ const appliedDiscountReason=isLoyaltyEnabled() ? (document.getElementById('appli
 const discountAmount=appliedDiscountPercent>0?Math.round(est*appliedDiscountPercent/100):0;
 const partName=document.getElementById('intakePartName').value.trim();
 const partId=partName ? document.getElementById('intakePartId').value : '';
-const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",repairStage:"Received",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'}${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
+const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),technicianName:techName,technicianPhone:techPhone,liveSession:{active:camActive&&!isPartsOnly,streamUrl:camUrl},remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",repairStage:"Received",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'} (Tech: ${techName})${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
 syncJobToFirestore(newJob);
 if(partId)adjustStockForJob('',partId);
-printDirectThermalVoucher(newJob,true);
-e.target.reset();
+await printDirectThermalVoucher(newJob,true);
 hideCustomerRecognition();
 if (document.getElementById('trackFromDate')) document.getElementById('trackFromDate').value = today;
 if (document.getElementById('trackToDate')) document.getElementById('trackToDate').value = today;
 activateTab('trackJobs');
 renderDailyCashReport();
 renderJobCards();
-
-if(currentStore && currentStore.waApiUrl) {
-    const trackLink = buildCustomerTrackLink(newJob.billNo);
-    let msg = isPartsOnly
-        ? `Dear ${newJob.customerName},\n\nThank you for choosing *${currentStore.shopName}*.\n\nYour spare parts booking (*${newJob.fault}*) for *${newJob.model}* is registered.\nBill No: *${newJob.billNo}*\nEstimated Cost: ₹${est}\n\n🔍 Track Live Status: ${trackLink}\n\nWe will notify you once the part arrives.`
-        : `Dear ${newJob.customerName},\n\nThank you for choosing *${currentStore.shopName}*.\n\nYour device *${newJob.model}* has been received for repair.\nBill No: *${newJob.billNo}*\nEstimated Cost: ₹${est}\n\n🔍 Track Live Status: ${trackLink}\n\nWe will notify you once it's ready.`;
-    sendWhatsAppAPI(newJob.phone, msg);
-}
-
 }catch(err){alert('Failed to save: '+err.message);}
 finally{isSubmittingIntake=false;if(submitBtn){submitBtn.disabled=false;submitBtn.classList.remove('btn-loading');submitBtn.innerHTML=origBtnHTML;}}
 }
@@ -1760,17 +1793,8 @@ async function updatePartsOrderSubStatus(billNo, newSubStatus) {
 
   renderJobCards();
   await syncJobToFirestore(repairJobs[idx]);
-
-  if (newSubStatus === 'Part Arrived' && currentStore && currentStore.waApiUrl) {
-    const trackLink = buildCustomerTrackLink(billNo);
-    const msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your ordered spare part (*${repairJobs[idx].fault}*) for *${repairJobs[idx].model}* has *ARRIVED* at *${currentStore.shopName}*! 🎉\nBill No: *${billNo}*\n\nPlease bring your phone to our workshop for fitting.\n🔍 Live Tracking: ${trackLink}`;
-    sendWhatsAppAPI(repairJobs[idx].phone, msg);
-  }
 }
 
-// =========================================================================
-// CARD STAGE DROPDOWN HANDLER (DOES NOT OVERWRITE DIAGNOSIS NOTE)
-// =========================================================================
 function getCardStageValue(job) {
   const status = job.status || 'Pending';
   if (status === 'Unrepairable') return 'Unrepairable';
@@ -1817,19 +1841,19 @@ async function handleCardStageSelect(billNo, chosenStage) {
     job.deliveryCollected = 0;
     job.dueBalance = 0;
     job.netProfit = 0;
+    if (job.liveSession) job.liveSession.active = false;
   } else if (chosenStage === 'Ready') {
     job.status = 'Ready';
     job.repairStage = 'Ready';
     job.readyDate = getTodayStr();
     job.reminderSent = false;
-    if (currentStore && currentStore.waApiUrl) {
-      const trackLink = buildCustomerTrackLink(billNo);
-      const msg = `Dear ${job.customerName},\n\nGood news! Your device *${job.model}* is repaired and *READY FOR PICKUP*.\nBill No: *${job.billNo}*\n\n🔍 Live Status: ${trackLink}\n\nPlease collect it from ${currentStore.shopName}.`;
-      sendWhatsAppAPI(job.phone, msg);
-    }
+    if (job.liveSession) job.liveSession.active = false;
   } else {
     if (job.status !== 'Parts-Ordered') job.status = 'Pending';
     job.repairStage = chosenStage;
+    if (job.liveSession && job.liveSession.streamUrl) {
+      job.liveSession.active = (chosenStage === 'In Repair');
+    }
   }
 
   if (!job.followUps) job.followUps = [];
@@ -1883,22 +1907,14 @@ message+=`Have a great day!`;
 
 const logLabel = job.status === 'Parts-Ordered' ? `${job.status} - ${partsSub}` : job.status;
 logFollowUp(billNo,"WhatsApp",`Sent WhatsApp update (${logLabel}) with live link`);
-
-if(currentStore && currentStore.waApiUrl) {
-    sendWhatsAppAPI(job.phone, message);
-} else {
-    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`,'_blank');
-}
+window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`,'_blank');
 }
 
 function openCollectDueModal(billNo) {
   const job = repairJobs.find(j => j.billNo === billNo);
   if (!job) return;
   const due = parseFloat(job.dueBalance) || 0;
-  if (due <= 0) {
-    alert("No pending due for this bill!");
-    return;
-  }
+  if (due <= 0) { alert("No pending due for this bill!"); return; }
   document.getElementById('dueModalBillNo').value = billNo;
   document.getElementById('dueModalBillDisp').innerText = job.billNo;
   document.getElementById('dueModalCustDisp').innerText = `${job.customerName} (${job.phone})`;
@@ -1908,7 +1924,6 @@ function openCollectDueModal(billNo) {
   document.getElementById('dueModalCollectInput').max = due;
   document.getElementById('dueModalMethod').value = "Cash";
   document.getElementById('dueModalRemainingDisp').innerText = "₹0";
-
   document.getElementById('collectDueModal').classList.remove('hidden');
   document.getElementById('collectDueModal').classList.add('flex');
 }
@@ -1924,53 +1939,44 @@ function updateDueModalPreview() {
   if (!job) return;
   const currentDue = parseFloat(job.dueBalance) || 0;
   const collectAmt = parseFloat(document.getElementById('dueModalCollectInput').value) || 0;
-  const remaining = Math.max(0, currentDue - collectAmt);
-  document.getElementById('dueModalRemainingDisp').innerText = "₹" + remaining;
+  document.getElementById('dueModalRemainingDisp').innerText = "₹" + Math.max(0, currentDue - collectAmt);
 }
 
 async function submitDueCollection() {
   const billNo = document.getElementById('dueModalBillNo').value;
   const idx = repairJobs.findIndex(j => j.billNo === billNo);
   if (idx === -1) return;
-
   const currentDue = parseFloat(repairJobs[idx].dueBalance) || 0;
   const collectAmt = parseFloat(document.getElementById('dueModalCollectInput').value) || 0;
   const method = document.getElementById('dueModalMethod').value || "Cash";
-
   if (collectAmt <= 0 || collectAmt > currentDue) {
     alert(`Please enter a valid amount between ₹1 and ₹${currentDue}`);
     return;
   }
-
   const btn = document.getElementById('dueModalSubmitBtn');
   const origHTML = btn.innerHTML;
   btn.disabled = true;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving...';
-
   try {
     const newDue = Math.max(0, currentDue - collectAmt);
     const today = getTodayStr();
-
     repairJobs[idx].dueBalance = newDue;
     repairJobs[idx].deliveryCollected = (parseFloat(repairJobs[idx].deliveryCollected) || 0) + collectAmt;
     if (!Array.isArray(repairJobs[idx].duePayments)) repairJobs[idx].duePayments = [];
     repairJobs[idx].duePayments.push({ date: today, amount: collectAmt, method: method });
-
     if (!repairJobs[idx].followUps) repairJobs[idx].followUps = [];
     repairJobs[idx].followUps.unshift({
       type: "Payment",
       time: new Date().toLocaleString(),
       note: `Collected due ₹${collectAmt} (${method}). Remaining due: ₹${newDue}`
     });
-
     closeCollectDueModal();
     renderJobCards();
     renderDailyCashReport();
     if (isOwnerAuthenticated) renderLedgerTable();
     if (!document.getElementById('view-customers').classList.contains('hidden')) renderCustomers();
-
     await syncJobToFirestore(repairJobs[idx]);
-    printDirectThermalVoucher(repairJobs[idx], false);
+    await printDirectThermalVoucher(repairJobs[idx], false);
   } catch (e) {
     alert("Error saving payment: " + e.message);
   } finally {
@@ -1979,9 +1985,6 @@ async function submitDueCollection() {
   }
 }
 
-// =========================================================================
-// JOB CARDS RENDERER: LIFETIME COUNTS ON FILTER BUTTONS + TODAY DEFAULT CARDS
-// =========================================================================
 function renderJobCards(){
 const isComplaintsTab=!document.getElementById('view-complaints').classList.contains('hidden');
 const q=(document.getElementById(isComplaintsTab?'complaintSearchInput':'searchInput')?.value||'').trim().toLowerCase();
@@ -1992,7 +1995,6 @@ const container=document.getElementById(isComplaintsTab?'complaintCardGrid':'job
 container.innerHTML='';
 
 const sortedJobs = sortJobsLatestFirst([...repairJobs]);
-
 const tabScopeJobs = sortedJobs.filter(job => isComplaintsTab ? Boolean(job.isComplaint) : !job.isComplaint);
 
 if(!isComplaintsTab){
@@ -2005,7 +2007,7 @@ if(!isComplaintsTab){
 }
 
 const filteredByDateAndQuery=tabScopeJobs.filter(job=>{
-const matchesQuery=[job.billNo,job.imei,job.phone,job.customerName,job.model].some(v=>String(v??'').toLowerCase().includes(q));
+const matchesQuery=[job.billNo,job.imei,job.phone,job.customerName,job.model,job.technicianName].some(v=>String(v??'').toLowerCase().includes(q));
 if(!matchesQuery)return false;
 const dateA=String(job.intakeDate||'');
 const dateB=String((job.deliveryDate&&job.deliveryDate!=='--')?job.deliveryDate:dateA);
@@ -2067,7 +2069,8 @@ card.innerHTML=`
 <div class="pt-1">
 <div class="flex items-center justify-between"><h4 class="text-sm font-bold text-white tracking-wide truncate max-w-[190px]">${escapeHtml(job.model)}</h4><span class="text-xs font-bold ${hasDiagnosis?'text-amber-300':'text-white'}">₹${totalBilled}${hasDiagnosis?' <span class="text-[8px] text-amber-500">(revised)</span>':''}</span></div>
 <div class="flex items-center justify-between text-xs text-slate-400 mt-0.5"><span class="truncate max-w-[180px]"><strong class="text-slate-300 font-semibold">${escapeHtml(job.customerName)}</strong></span>${hasDue&&!isUnrepairable?`<span class="text-[10px] text-rose-400 font-bold">Due: ₹${job.dueBalance}</span>`:''}</div>
-<p class="text-[11px] text-slate-400 mt-1 line-clamp-1"><span class="text-slate-500">Issue:</span> ${escapeHtml(job.fault)}</p>
+<p class="text-[11px] text-indigo-300 mt-0.5 truncate"><i class="fa-solid fa-user-gear mr-1"></i>${escapeHtml(job.technicianName || 'Workshop Team')}</p>
+<p class="text-[11px] text-slate-400 mt-0.5 line-clamp-1"><span class="text-slate-500">Issue:</span> ${escapeHtml(job.fault)}</p>
 ${hasDiagnosis&&job.diagnosedNote?`<p class="text-[10px] text-amber-400 mt-0.5 line-clamp-1"><i class="fa-solid fa-stethoscope mr-1"></i>${escapeHtml(job.diagnosedNote)}</p>`:''}
 ${partsSubControls}
 </div>
@@ -2101,6 +2104,8 @@ const displayEst=parseFloat(job.diagnosedEstimate)||0;const origEst=parseFloat(j
 const totalBilled=job.status==='Unrepairable'?0:(job.status==='Delivered'?finalAmt:(displayEst>0?displayEst:origEst));
 const discPct=getEffectiveDiscount(job);const discAmt=discPct > 0 ? (parseFloat(job.discountAmount) || 0) : 0;
 const trackLink=buildCustomerTrackLink(job.billNo);
+const techName=job.technicianName || 'Workshop Team';
+const techPhone=job.technicianPhone || currentStore?.shopPhone || '';
 const rev=job.customerReview;
 const reviewBlock=(rev&&(rev.storeRating||rev.techRating))
   ? `<div class="col-span-2 bg-amber-500/10 border border-amber-500/25 p-2.5 rounded-xl text-amber-200 space-y-1">
@@ -2113,8 +2118,9 @@ document.getElementById('modalJobInfoBody').innerHTML=`
 <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950 p-4 rounded-2xl border border-slate-800">
 <div><span class="text-slate-400">Customer:</span> <strong class="text-white block mt-0.5">${escapeHtml(job.customerName)}</strong></div>
 <div><span class="text-slate-400">Contact:</span> <strong class="text-emerald-400 font-mono block mt-0.5">${escapeHtml(job.phone)}</strong></div>
+<div><span class="text-slate-400">Technician:</span> <strong class="text-indigo-300 block mt-0.5">${escapeHtml(techName)}${techPhone?' ('+escapeHtml(techPhone)+')':''}</strong></div>
 <div><span class="text-slate-400">Device:</span> <span class="text-white block mt-0.5">${escapeHtml(job.model)}</span></div>
-<div><span class="text-slate-400">IMEI:</span> <span class="font-mono text-slate-300 block mt-0.5">${escapeHtml(job.imei)}</span></div>
+<div class="col-span-2"><span class="text-slate-400">IMEI:</span> <span class="font-mono text-slate-300">${escapeHtml(job.imei)}</span></div>
 <div class="col-span-2"><span class="text-slate-400">Problem:</span> <p class="text-slate-200 mt-0.5 font-medium">${escapeHtml(job.fault)}</p></div>
 ${job.diagnosedNote?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 rounded-lg border border-amber-500/20"><i class="fa-solid fa-stethoscope mr-1"></i> <strong>Diagnosis:</strong> ${escapeHtml(job.diagnosedNote)}</div>`:''}
 ${discPct>0?`<div class="col-span-2 text-amber-300 bg-amber-500/10 p-2 rounded-lg border border-amber-500/20 flex justify-between"><span>🎁 Loyalty Discount (${discPct}%):</span><strong>-₹${discAmt}</strong></div>`:''}
@@ -2144,29 +2150,9 @@ async function addManualFollowUp(){const input=document.getElementById('manualFo
 
 function closeJobDetailModal(){document.getElementById('jobDetailModal').classList.add('hidden');document.getElementById('jobDetailModal').classList.remove('flex');currentViewingJobBill=null;}
 
-async function toggleDeviceReady(billNo){
-    const idx=repairJobs.findIndex(j=>j.billNo===billNo);
-    if(idx===-1)return;
-    const newStatus=repairJobs[idx].status==="Ready"?"Pending":"Ready";
-    repairJobs[idx].status=newStatus;
-    repairJobs[idx].repairStage=newStatus;
-    if(newStatus==="Ready") {
-        repairJobs[idx].readyDate = getTodayStr();
-        repairJobs[idx].reminderSent = false;
-        if(currentStore && currentStore.waApiUrl) {
-            const trackLink = buildCustomerTrackLink(billNo);
-            let msg = `Dear ${repairJobs[idx].customerName},\n\nGood news! Your device *${repairJobs[idx].model}* is repaired and *READY FOR PICKUP*.\nBill No: *${repairJobs[idx].billNo}*\n\n🔍 Live Status: ${trackLink}\n\nPlease collect it from ${currentStore.shopName}.`;
-            sendWhatsAppAPI(repairJobs[idx].phone, msg);
-        }
-    }
-    renderJobCards();
-    syncJobToFirestore(repairJobs[idx]);
-}
-
 function checkAdminThenEdit(billNo){if(isOwnerAuthenticated)openEditModal(billNo);else{pendingDestinationTab='edit_'+billNo;openPasswordModal();}}
 function requestDirectDelete(billNo){if(isOwnerAuthenticated)executeConfirmedDeletion(billNo);else{pendingDestinationTab='delete_'+billNo;openPasswordModal();}}
 
-// DIAGNOSIS MODAL: LEAVES TEXTAREA CLEAN SO USER CAN TYPE FREELY WITHOUT DELETING PREFILLED TEXT
 function openDiagnosisModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;document.getElementById('diagBillNo').value=billNo;document.getElementById('diagFault').value=job.diagnosedNote||'';document.getElementById('diagEstimate').value=job.diagnosedEstimate||job.estCost||0;document.getElementById('diagPartsCost').value=job.partCost||0;document.getElementById('diagPartsName').value=job.partName||'';document.getElementById('diagPartId').value=job.partId||'';document.getElementById('diagNotifyWhatsApp').checked=false;document.getElementById('diagnosisModal').classList.remove('hidden');document.getElementById('diagnosisModal').classList.add('flex');}
 function closeDiagnosisModal(){document.getElementById('diagnosisModal').classList.add('hidden');document.getElementById('diagnosisModal').classList.remove('flex');}
 
@@ -2245,6 +2231,7 @@ const bNo=document.getElementById('modalBillNo').value;const status=document.get
 const btn=document.getElementById('deliverySubmitBtn');const origHTML=btn.innerHTML;btn.disabled=true;btn.innerHTML='<i class="fa-solid fa-spinner fa-spin"></i> Processing...';
 try{
 repairJobs[idx].deliveryDate=today;
+if(repairJobs[idx].liveSession) repairJobs[idx].liveSession.active = false;
 if(status==="Unrepairable"){repairJobs[idx].status="Unrepairable";repairJobs[idx].repairStage="Unrepairable";repairJobs[idx].warranty="No Warranty";repairJobs[idx].partName="Unrepairable / Returned";repairJobs[idx].partCost=0;repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].refundPaid=advPaid;repairJobs[idx].deliveryCollected=0;repairJobs[idx].dueBalance=0;repairJobs[idx].netProfit=0;}
 else{const pName=document.getElementById('modalPartName').value.trim();const pCost=parseFloat(document.getElementById('modalPartCost').value)||0;const fAmount=parseFloat(document.getElementById('modalFinalAmount').value)||0;const warranty=document.getElementById('modalWarranty').value;const collected=parseFloat(document.getElementById('modalDeliveryCashCollected').value)||0;const delMethod=document.getElementById('modalDeliveryPaymentMethod').value||"Cash";
 const discPct=getEffectiveDiscount(repairJobs[idx]);
@@ -2260,26 +2247,14 @@ await adjustStockForJob(oldPartId,newPartId);
 if(overpaid>0)alert(`Note: Advance (₹${advPaid}) exceeded bill (₹${netPayable}). ₹${overpaid} must be refunded.`);
 }
 if(!repairJobs[idx].followUps)repairJobs[idx].followUps=[];repairJobs[idx].followUps.unshift({type:"Delivery",time:new Date().toLocaleString(),note:`Status: ${status}`});
-printDirectThermalVoucher(repairJobs[idx],false);
+await printDirectThermalVoucher(repairJobs[idx],false);
 closeDeliveryModal();
 renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();
 syncJobToFirestore(repairJobs[idx]);
-
-if(currentStore && currentStore.waApiUrl) {
-    const trackLink = buildCustomerTrackLink(repairJobs[idx].billNo);
-    let msg = `Dear ${repairJobs[idx].customerName},\n\nThank you for choosing *${currentStore.shopName}*!\nYour device *${repairJobs[idx].model}* has been delivered successfully.\nReceipt & Status: ${trackLink}\n`;
-    if (currentStore.googleReviewLink) {
-        msg += `\nPlease take a moment to rate our service on Google (1-5 Stars):\n${currentStore.googleReviewLink}\n\nYour feedback helps us grow! 🙏`;
-    } else {
-        msg += `\nWe hope you are satisfied with our service! 🙏`;
-    }
-    sendWhatsAppAPI(repairJobs[idx].phone, msg);
-}
-
 }catch(e){alert('Failed: '+e.message);}finally{btn.disabled=false;btn.innerHTML=origHTML;}
 }
 
-function openEditModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;document.getElementById('editBillNo').value=job.billNo;document.getElementById('editModalBillBadge').innerText=job.billNo;document.getElementById('editCustName').value=job.customerName;document.getElementById('editCustPhone').value=job.phone;document.getElementById('editModel').value=job.model;document.getElementById('editImei').value=job.imei;document.getElementById('editFault').value=job.fault;document.getElementById('editPartName').value=job.partName||'';document.getElementById('editPartId').value=job.partId||'';document.getElementById('editIdType').value=job.idType||'';document.getElementById('editIdNumber').value=job.idNumber||'';document.getElementById('editRemarks').value=job.remarks||'';document.getElementById('editStatusSelect').value=job.status;document.getElementById('editEstCost').value=(job.status==='Unrepairable'?0:(job.finalAmount||job.diagnosedEstimate||job.estCost));document.getElementById('editAdvPaid').value=job.advPaid;document.getElementById('editDueBalance').value=(job.status==='Unrepairable'?0:(job.dueBalance||0));document.getElementById('editModal').classList.remove('hidden');document.getElementById('editModal').classList.add('flex');}
+function openEditModal(billNo){const job=repairJobs.find(j=>j.billNo===billNo);if(!job)return;document.getElementById('editBillNo').value=job.billNo;document.getElementById('editModalBillBadge').innerText=job.billNo;document.getElementById('editCustName').value=job.customerName;document.getElementById('editCustPhone').value=job.phone;document.getElementById('editModel').value=job.model;document.getElementById('editImei').value=job.imei;document.getElementById('editTechName').value=job.technicianName||'Workshop Team';document.getElementById('editTechPhone').value=job.technicianPhone||currentStore?.shopPhone||'';document.getElementById('editLiveCameraActive').checked=Boolean(job.liveSession?.active);document.getElementById('editLiveCameraUrl').value=job.liveSession?.streamUrl||currentStore?.defaultCameraUrl||'';document.getElementById('editFault').value=job.fault;document.getElementById('editPartName').value=job.partName||'';document.getElementById('editPartId').value=job.partId||'';document.getElementById('editIdType').value=job.idType||'';document.getElementById('editIdNumber').value=job.idNumber||'';document.getElementById('editRemarks').value=job.remarks||'';document.getElementById('editStatusSelect').value=job.status;document.getElementById('editEstCost').value=(job.status==='Unrepairable'?0:(job.finalAmount||job.diagnosedEstimate||job.estCost));document.getElementById('editAdvPaid').value=job.advPaid;document.getElementById('editDueBalance').value=(job.status==='Unrepairable'?0:(job.dueBalance||0));document.getElementById('editModal').classList.remove('hidden');document.getElementById('editModal').classList.add('flex');}
 function closeEditModal(){document.getElementById('editModal').classList.add('hidden');document.getElementById('editModal').classList.remove('flex');}
 
 async function saveEditedJob(){const bNo=document.getElementById('editBillNo').value;const idx=repairJobs.findIndex(j=>j.billNo===bNo);if(idx===-1)return;const newStatus=document.getElementById('editStatusSelect').value;
@@ -2288,13 +2263,27 @@ const newPartId=editedPartName ? document.getElementById('editPartId').value : '
 const oldPartId=repairJobs[idx].partId||'';
 repairJobs[idx].partId=newPartId;
 repairJobs[idx].partName=editedPartName;
-repairJobs[idx].customerName=document.getElementById('editCustName').value.trim();repairJobs[idx].phone=document.getElementById('editCustPhone').value.trim();repairJobs[idx].model=document.getElementById('editModel').value.trim();repairJobs[idx].imei=document.getElementById('editImei').value.trim();repairJobs[idx].fault=document.getElementById('editFault').value.trim();repairJobs[idx].idType=document.getElementById('editIdType').value;repairJobs[idx].idNumber=document.getElementById('editIdNumber').value.trim();repairJobs[idx].remarks=document.getElementById('editRemarks').value.trim();repairJobs[idx].status=newStatus;
+repairJobs[idx].customerName=document.getElementById('editCustName').value.trim();
+repairJobs[idx].phone=document.getElementById('editCustPhone').value.trim();
+repairJobs[idx].model=document.getElementById('editModel').value.trim();
+repairJobs[idx].imei=document.getElementById('editImei').value.trim();
+repairJobs[idx].technicianName=document.getElementById('editTechName').value.trim()||'Workshop Team';
+repairJobs[idx].technicianPhone=document.getElementById('editTechPhone').value.trim()||currentStore?.shopPhone||'';
+const camActive=document.getElementById('editLiveCameraActive').checked;
+const camUrl=document.getElementById('editLiveCameraUrl').value.trim();
+const expiredStatus=(newStatus==='Ready'||newStatus==='Delivered'||newStatus==='Unrepairable');
+repairJobs[idx].liveSession={active:camActive&&!expiredStatus,streamUrl:camUrl};
+repairJobs[idx].fault=document.getElementById('editFault').value.trim();
+repairJobs[idx].idType=document.getElementById('editIdType').value;
+repairJobs[idx].idNumber=document.getElementById('editIdNumber').value.trim();
+repairJobs[idx].remarks=document.getElementById('editRemarks').value.trim();
+repairJobs[idx].status=newStatus;
 if(newStatus==='Delivered'||newStatus==='Unrepairable'||newStatus==='Ready') repairJobs[idx].repairStage=newStatus;
 if(newStatus==='Parts-Ordered'&&!repairJobs[idx].partsOrderStatus)repairJobs[idx].partsOrderStatus='Order Pending';
 const inputCost=parseFloat(document.getElementById('editEstCost').value)||0;
 if(newStatus==='Unrepairable'){repairJobs[idx].finalAmount=0;repairJobs[idx].estCost=0;repairJobs[idx].partCost=0;repairJobs[idx].netProfit=0;repairJobs[idx].dueBalance=0;repairJobs[idx].refundPaid=parseFloat(repairJobs[idx].advPaid)||0;}
 else{repairJobs[idx].finalAmount=inputCost;repairJobs[idx].estCost=inputCost;repairJobs[idx].diagnosedEstimate=inputCost;repairJobs[idx].advPaid=parseFloat(document.getElementById('editAdvPaid').value)||0;repairJobs[idx].dueBalance=parseFloat(document.getElementById('editDueBalance').value)||0;const pCost=parseFloat(repairJobs[idx].partCost)||0;const discPct=getEffectiveDiscount(repairJobs[idx]);const discAmt=discPct>0?Math.round(inputCost*discPct/100):0;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].netProfit=Math.max(0,Math.max(0,inputCost-discAmt)-pCost);}
-closeEditModal();renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();
+closeEditModal();renderTechniciansUI();renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();
 syncJobToFirestore(repairJobs[idx]);
 await adjustStockForJob(oldPartId,newPartId);
 }
@@ -2305,10 +2294,19 @@ async function executeConfirmedDeletion(billNo){if(!window.confirm(`Delete Bill 
 function setLedgerPreset(preset){const now=new Date();const curToday=getTodayStr();if(preset==='month'){document.getElementById('ledgerFromDate').value=localDateString(new Date(now.getFullYear(),now.getMonth(),1));document.getElementById('ledgerToDate').value=curToday;}else if(preset==='lastMonth'){document.getElementById('ledgerFromDate').value=localDateString(new Date(now.getFullYear(),now.getMonth()-1,1));document.getElementById('ledgerToDate').value=localDateString(new Date(now.getFullYear(),now.getMonth(),0));}else if(preset==='3months'){const past=new Date();past.setMonth(now.getMonth()-3);document.getElementById('ledgerFromDate').value=localDateString(past);document.getElementById('ledgerToDate').value=curToday;}else if(preset==='6months'){const past=new Date();past.setMonth(now.getMonth()-6);document.getElementById('ledgerFromDate').value=localDateString(past);document.getElementById('ledgerToDate').value=curToday;}else if(preset==='all'){document.getElementById('ledgerFromDate').value='';document.getElementById('ledgerToDate').value='';}renderLedgerTable();}
 
 function renderLedgerTable(){
+renderTechniciansUI();
 const tbody=document.getElementById('ledgerTableBody');tbody.innerHTML='';
 const dueTbody=document.getElementById('dueTableBody');dueTbody.innerHTML='';
-const fromDate=document.getElementById('ledgerFromDate')?.value||'';const toDate=document.getElementById('ledgerToDate')?.value||'';
-const filteredJobs=repairJobs.filter(job=>{const dateA=job.intakeDate||'';const dateB=(job.deliveryDate&&job.deliveryDate!=='--')?job.deliveryDate:dateA;if(fromDate&&dateA<fromDate&&dateB<fromDate)return false;if(toDate&&dateA>toDate&&dateB>toDate)return false;return true;});
+const fromDate=document.getElementById('ledgerFromDate')?.value||'';
+const toDate=document.getElementById('ledgerToDate')?.value||'';
+const techFilter=document.getElementById('ledgerTechFilter')?.value||'ALL';
+const filteredJobs=repairJobs.filter(job=>{
+if(techFilter!=='ALL'&&(job.technicianName||'Workshop Team')!==techFilter)return false;
+const dateA=job.intakeDate||'';const dateB=(job.deliveryDate&&job.deliveryDate!=='--')?job.deliveryDate:dateA;
+if(fromDate&&dateA<fromDate&&dateB<fromDate)return false;
+if(toDate&&dateA>toDate&&dateB>toDate)return false;
+return true;
+});
 let totalParts=0,totalBilled=0,totalRefund=0,totalProfit=0,totalMarketDue=0,countDueCustomers=0,totalDiscount=0;
 filteredJobs.forEach(job=>{
 const isDelivered=job.status==="Delivered";const isUnrepairable=job.status==="Unrepairable";const partsCost=isUnrepairable?0:(parseFloat(job.partCost)||0);const billed=isUnrepairable?0:(isDelivered?(parseFloat(job.finalAmount)||0):(parseFloat(job.diagnosedEstimate)||parseFloat(job.estCost)||0));const refund=isUnrepairable?(parseFloat(job.refundPaid)||parseFloat(job.advPaid)||0):0;const profit=isUnrepairable?0:(parseFloat(job.netProfit)||0);const due=isUnrepairable?0:(parseFloat(job.dueBalance)||0);
@@ -2340,7 +2338,7 @@ const tr=document.createElement('tr');tr.className="hover:bg-slate-950/40 transi
 <td class="p-4 font-mono font-semibold text-indigo-400">${escapeHtml(job.billNo)}</td>
 <td class="p-4 text-xs font-medium">${escapeHtml(job.intakeDate)}</td>
 <td class="p-4 text-xs font-medium text-emerald-400">${escapeHtml(job.deliveryDate||'--')}</td>
-<td class="p-4"><div class="font-bold text-white">${escapeHtml(job.model)}</div><div class="text-xs text-slate-400">${escapeHtml(job.customerName)} (${escapeHtml(job.phone)})</div></td>
+<td class="p-4"><div class="font-bold text-white">${escapeHtml(job.model)}</div><div class="text-xs text-slate-400">${escapeHtml(job.customerName)} (${escapeHtml(job.phone)})</div><div class="text-[11px] text-indigo-300 font-semibold mt-0.5"><i class="fa-solid fa-user-gear mr-1"></i>${escapeHtml(job.technicianName||'Workshop Team')}</div></td>
 <td class="p-4 text-xs font-semibold text-indigo-300">${escapeHtml(job.warranty||'None')}</td>
 <td class="p-4 text-xs">${isUnrepairable?'None':(escapeHtml(job.partName)||'<span class="text-slate-500">None</span>')}</td>
 <td class="p-4 text-rose-400 font-semibold">₹${partsCost}</td>
@@ -2412,17 +2410,7 @@ function exportDueOnlyPDF() {
       sumPaid += paid;
       sumDue += due;
 
-      return [
-        j.billNo,
-        j.intakeDate,
-        j.deliveryDate || '--',
-        j.customerName,
-        j.phone,
-        j.model,
-        `Rs. ${billed}`,
-        `Rs. ${paid}`,
-        `Rs. ${due}`
-      ];
+      return [j.billNo, j.intakeDate, j.deliveryDate || '--', j.customerName, j.phone, j.model, `Rs. ${billed}`, `Rs. ${paid}`, `Rs. ${due}`];
     });
 
     doc.autoTable({
@@ -2454,16 +2442,11 @@ function sendWhatsAppReminder(phone,name,billNo,model,dueAmount){
     const sName=currentStore?currentStore.shopName:"SmartFix Mobile Care";
     const trackLink=buildCustomerTrackLink(billNo);
     const message=`Dear ${name},\nThis is a friendly reminder from *${sName}* regarding *${model}* (Bill: *${billNo}*).\nPending balance: *₹${dueAmount}*.\nKindly settle at your convenience.\n\n🔗 Check Bill & Status: ${trackLink}\n\nThank you!`;
-    
-    if(currentStore && currentStore.waApiUrl) {
-        sendWhatsAppAPI(phone, message).then(() => alert("Reminder sent via WhatsApp API!"));
-    } else {
-        window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`,'_blank');
-    }
+    window.open(`https://wa.me/${waPhone}?text=${encodeURIComponent(message)}`,'_blank');
 }
 
 // =========================================================================
-// PREMIUM 58MM THERMAL VOUCHER WITH LARGE, CRISP QR CODE & RATING REQUEST
+// PREMIUM 58MM THERMAL VOUCHER WITH TECHNICIAN NAME & PHONE + LARGE QR
 // =========================================================================
 async function printDirectThermalVoucher(job,isDualIntake=false){
 const isUnrepairable=job.status==="Unrepairable";const isDelivered=job.status==="Delivered";const isPartsOnly=job.status==="Parts-Ordered";
@@ -2471,6 +2454,10 @@ let voucherTitle="REPAIR INTAKE MEMO";if(isPartsOnly)voucherTitle="PARTS ORDER B
 const sName=esc(currentStore?currentStore.shopName:"TULSI MOBILE STORE");
 const sAddr=esc(currentStore?currentStore.shopAddress:"Main Road, Workshop Station");
 const sPhone=esc(currentStore?currentStore.shopPhone:"9876543210");
+const techName=esc(job.technicianName||"Workshop Team");
+const techPhoneRaw=String(job.technicianPhone||currentStore?.shopPhone||"").trim();
+const techPhoneNorm=normalizePhoneLocal(techPhoneRaw);
+const techPhoneDisp=esc(techPhoneNorm?(techPhoneNorm.length===10?'+91 '+techPhoneNorm:techPhoneRaw):'');
 const billBarcodeSvg=createBarcodeSvgCompact(job.billNo);
 const qrCodeDataUrl=await createQrCodeDataUrl(buildCustomerTrackLink(job.billNo), 140);
 const qrCodeImgHtml = qrCodeDataUrl
@@ -2499,6 +2486,8 @@ let printHTML=`
 ${isDelivered?`<tr><td>Delivery Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.deliveryDate||'--')}</td></tr>`:''}
 <tr><td>Customer:</td><td style="text-align: right; font-weight: 900;">${esc(job.customerName)}</td></tr>
 <tr><td>Contact:</td><td style="text-align: right; font-weight: 900;">${esc(job.phone)}</td></tr>
+<tr><td>Technician:</td><td style="text-align: right; font-weight: 900;">${techName}</td></tr>
+${techPhoneDisp?`<tr><td>Tech Phone:</td><td style="text-align: right; font-weight: 900;">${techPhoneDisp}</td></tr>`:''}
 ${job.idNumber?`<tr><td>ID Proof:</td><td style="text-align: right; font-weight: 900;">${esc(job.idType)} - ${esc(job.idNumber)}</td></tr>`:''}
 </table>
 <div style="border-top: 1px solid #000; margin: 2px 0;"></div>
@@ -2557,6 +2546,7 @@ if(isDualIntake){const tagBarcode=createBarcodeSvgCompact(job.billNo);printHTML+
 <p style="margin: 1px 0;"><strong style="font-weight:900;">MODEL:</strong> ${esc(job.model)}</p>
 <p style="margin: 1px 0;"><strong style="font-weight:900;">ITEM:</strong> ${esc(job.fault)}</p>
 <p style="margin: 1px 0;"><strong style="font-weight:900;">CUST:</strong> ${esc(job.customerName)} (${esc(job.phone)})</p>
+<p style="margin: 1px 0;"><strong style="font-weight:900;">TECH:</strong> ${techName}${techPhoneDisp?' ('+techPhoneDisp+')':''}</p>
 <p style="margin: 1px 0;"><strong style="font-weight:900;">ADV:</strong> Rs. ${advPaid.toFixed(2)} (${esc(job.advPayMethod||'Cash')})</p>
 ${displayEst>0?`<p style="margin: 1px 0;"><strong style="font-weight:900;">EST:</strong> Rs. ${displayEst.toFixed(2)}</p>`:''}
 ${isLoyaltyEnabled() && discPct>0?`<p style="margin: 1px 0; background: #fff; border: 1px solid #000; padding: 1.5px;"><strong style="font-weight:900;">🎁 DISCOUNT:</strong> ${discPct}% (Rs. ${discAmt})</p>`:''}
@@ -2721,11 +2711,11 @@ window.addEventListener('afterprint',()=>{const area=document.getElementById('ma
 
 function exportA4PDF(){try{const{jsPDF}=window.jspdf;const doc=new jsPDF('landscape','pt','a4');const sName=currentStore?currentStore.shopName:"SMARTFIX MOBILE CARE";doc.setFontSize(15);doc.text(`${sName} - FINANCIAL STATEMENT`,40,40);doc.setFontSize(9);doc.text(`Generated: ${new Date().toLocaleDateString()}`,40,56);
 let totalParts=0,totalBilled=0,totalProfit=0,totalDue=0,totalDiscount=0;
-const fromDate=document.getElementById('ledgerFromDate')?.value||'';const toDate=document.getElementById('ledgerToDate')?.value||'';
-const filtered=repairJobs.filter(job=>{const reportDate=String(job.intakeDate||'');if(fromDate&&reportDate<fromDate)return false;if(toDate&&reportDate>toDate)return false;return true;});
-const rows=filtered.map(j=>{const isUnrepairable=j.status==='Unrepairable';const billed=isUnrepairable?0:(j.finalAmount||j.diagnosedEstimate||j.estCost||0);const pCost=isUnrepairable?0:(j.partCost||0);const profit=isUnrepairable?0:(j.netProfit||0);const due=isUnrepairable?0:(j.dueBalance||0);const discPct=getEffectiveDiscount(j);const discAmt=(!isUnrepairable&&discPct>0)?(j.discountAmount||0):0;totalParts+=pCost;totalBilled+=billed;totalProfit+=profit;totalDue+=due;totalDiscount+=discAmt;return[j.billNo,j.intakeDate,j.deliveryDate||"--",`${j.customerName} (${j.phone})`,j.model,j.warranty||"None",`Rs. ${pCost}`,discPct>0?`${discPct}% (Rs. ${discAmt})`:"—",`Rs. ${billed}`,`Rs. ${due}`,`Rs. ${profit}`,j.status];});
+const fromDate=document.getElementById('ledgerFromDate')?.value||'';const toDate=document.getElementById('ledgerToDate')?.value||'';const techFilter=document.getElementById('ledgerTechFilter')?.value||'ALL';
+const filtered=repairJobs.filter(job=>{if(techFilter!=='ALL'&&(job.technicianName||'Workshop Team')!==techFilter)return false;const reportDate=String(job.intakeDate||'');if(fromDate&&reportDate<fromDate)return false;if(toDate&&reportDate>toDate)return false;return true;});
+const rows=filtered.map(j=>{const isUnrepairable=j.status==='Unrepairable';const billed=isUnrepairable?0:(j.finalAmount||j.diagnosedEstimate||j.estCost||0);const pCost=isUnrepairable?0:(j.partCost||0);const profit=isUnrepairable?0:(j.netProfit||0);const due=isUnrepairable?0:(j.dueBalance||0);const discPct=getEffectiveDiscount(j);const discAmt=(!isUnrepairable&&discPct>0)?(j.discountAmount||0):0;totalParts+=pCost;totalBilled+=billed;totalProfit+=profit;totalDue+=due;totalDiscount+=discAmt;return[j.billNo,j.intakeDate,j.deliveryDate||"--",`${j.customerName} (${j.phone})`,j.technicianName||'Workshop Team',j.model,j.warranty||"None",`Rs. ${pCost}`,discPct>0?`${discPct}% (Rs. ${discAmt})`:"—",`Rs. ${billed}`,`Rs. ${due}`,`Rs. ${profit}`,j.status];});
 if(rows.length===0){alert('No records for selected range.');return;}
-doc.autoTable({head:[["Bill","Intake","Delivered","Customer","Model","Warranty","Parts Cost","Discount","Billed","Due","Profit","Status"]],body:rows,foot:[["TOTALS","","","","","",`Rs. ${totalParts}`,`Rs. ${totalDiscount}`,`Rs. ${totalBilled}`,`Rs. ${totalDue}`,`Rs. ${totalProfit}`,""]],startY:70,theme:'grid',headStyles:{fillColor:[49,46,129],textColor:[255,255,255],fontStyle:'bold'},footStyles:{fillColor:[15,23,42],textColor:[255,255,255],fontStyle:'bold'},styles:{fontSize:7,cellPadding:3}});
+doc.autoTable({head:[["Bill","Intake","Delivered","Customer","Technician","Model","Warranty","Parts Cost","Discount","Billed","Due","Profit","Status"]],body:rows,foot:[["TOTALS","","","","","","",`Rs. ${totalParts}`,`Rs. ${totalDiscount}`,`Rs. ${totalBilled}`,`Rs. ${totalDue}`,`Rs. ${totalProfit}`,""]],startY:70,theme:'grid',headStyles:{fillColor:[49,46,129],textColor:[255,255,255],fontStyle:'bold'},footStyles:{fillColor:[15,23,42],textColor:[255,255,255],fontStyle:'bold'},styles:{fontSize:6.5,cellPadding:2.5}});
 const pageHeight=doc.internal.pageSize.height;doc.setFontSize(8);doc.setTextColor(100);doc.text("SmartFix Pro © 2026 | Developed by Debapriya Sarkar",40,pageHeight-20);doc.save(`${sName.replace(/\s+/g,'_')}_Statement.pdf`);
 }catch(e){alert('PDF failed: '+e.message);}}
 
@@ -2811,6 +2801,7 @@ document.getElementById('navShopName').innerText=currentStore.shopName||'SMARTFI
 localStorage.setItem(storeMirrorKey(),JSON.stringify(currentStore));
 sortJobsLatestFirst(jobs);
 mirrorJobsToLocalStorage(jobs);repairJobs=jobs;
+loadSettingsUI();
 renderDailyCashReport();renderJobCards();if(isOwnerAuthenticated)renderLedgerTable();
 setBackupStatus(`Restored ${jobs.length} bills successfully.`);
 }catch(err){setBackupStatus(`Restore failed: ${err.message||err}.`,true);}}
@@ -2825,7 +2816,7 @@ setTimeout(()=>{logoBox.classList.add('logo-revealed');stage.style.display='none
 setTimeout(()=>{logoBox.classList.add('logo-glowing');},3850);
 setTimeout(()=>{if(!logoBox.classList.contains('logo-revealed')){logoBox.classList.add('logo-revealed','logo-glowing');stage.style.display='none';}},6000);});});}
 
-window.addEventListener('DOMContentLoaded',()=>{document.getElementById('currentDateDisplay').innerText=getTodayStr();document.getElementById('dailyReportDatePicker').value=getTodayStr();applyDefaultViewDates();setTimeout(playLogoIntroAnimation,250);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg animateTransform').forEach(a=>a.setAttribute('begin','indefinite'));}});
+window.addEventListener('DOMContentLoaded',()=>{document.getElementById('currentDateDisplay').innerText=getTodayStr();document.getElementById('dailyReportDatePicker').value=getTodayStr();applyDefaultViewDates();renderTechniciansUI();setTimeout(playLogoIntroAnimation,250);if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('svg animateTransform').forEach(a=>a.setAttribute('begin','indefinite'));}});
 </script>
 </body>
 </html>
