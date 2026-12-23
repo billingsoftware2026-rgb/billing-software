@@ -2569,8 +2569,6 @@ let printHTML=`
 ${isDelivered?`<tr><td>Delivery Date:</td><td style="text-align: right; font-weight: 900;">${esc(job.deliveryDate||'--')}</td></tr>`:''}
 <tr><td>Customer:</td><td style="text-align: right; font-weight: 900;">${esc(job.customerName)}</td></tr>
 <tr><td>Contact:</td><td style="text-align: right; font-weight: 900;">${esc(job.phone)}</td></tr>
-<tr><td>Technician:</td><td style="text-align: right; font-weight: 900;">${techName}</td></tr>
-${techPhoneDisp?`<tr><td>Tech Phone:</td><td style="text-align: right; font-weight: 900;">${techPhoneDisp}</td></tr>`:''}
 ${job.idNumber?`<tr><td>ID Proof:</td><td style="text-align: right; font-weight: 900;">${esc(job.idType)} - ${esc(job.idNumber)}</td></tr>`:''}
 </table>
 <div style="border-top: 1px solid #000; margin: 2px 0;"></div>
