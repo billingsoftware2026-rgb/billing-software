@@ -635,6 +635,7 @@ input,select,textarea,button{-webkit-tap-highlight-color:transparent}input[type=
 <div class="bg-slate-900 border border-slate-800 rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl my-6 space-y-4">
 <div class="flex items-center justify-between border-b border-slate-800 pb-3"><div class="flex items-center gap-2.5"><span id="modalJobBill" class="text-sm font-mono font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 px-2.5 py-1 rounded-lg"></span><span id="modalJobStatus"></span></div><button onclick="closeJobDetailModal()" class="text-slate-400 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button></div>
 <div id="modalJobInfoBody" class="space-y-3"></div>
+<div class="pt-3 border-t border-slate-800 space-y-3"><div class="flex items-center justify-between"><h4 class="text-xs font-bold text-white uppercase flex items-center gap-1.5"><i class="fa-solid fa-comments text-emerald-400"></i> Customer Notes &amp; Store Replies</h4><span class="text-[11px] text-slate-400" id="customerNotesCountBadge">0 Notes</span></div><div id="customerNotesList" class="max-h-44 overflow-y-auto space-y-2 pr-1"></div></div>
 <div class="pt-3 border-t border-slate-800 space-y-3"><div class="flex items-center justify-between"><h4 class="text-xs font-bold text-white uppercase flex items-center gap-1.5"><i class="fa-solid fa-timeline text-indigo-400"></i> Follow-up History</h4><span class="text-[11px] text-slate-400" id="followUpCountBadge">0 Logs</span></div><div id="followUpList" class="max-h-48 overflow-y-auto space-y-2 pr-1"></div><div class="flex gap-2 pt-1"><input type="text" id="manualFollowUpInput" placeholder="Add note..." class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500"><button onclick="addManualFollowUp()" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-xl text-xs font-bold">Add</button></div></div>
 <div class="flex justify-end gap-2 pt-3 border-t border-slate-800"><button onclick="closeJobDetailModal()" class="px-5 py-2.5 rounded-xl border border-slate-800 text-slate-300 hover:text-white text-xs font-semibold">Close</button></div>
 </div>
@@ -1054,7 +1055,7 @@ async function removeTechnician(idx) {
     if (!window.confirm('Remove this technician?')) return;
     techniciansList.splice(idx, 1);
     try {
-        await db.collection('stores').doc(auth.currentUser.uid).update({ technicians: techniciansList });
+        await db.collection('stores').doc(auth.currentUser.uid).set({ technicians: techniciansList }, { merge: true });
         if (currentStore) currentStore.technicians = techniciansList;
         localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
         renderTechniciansUI();
@@ -1164,8 +1165,9 @@ async function saveReviewSettings() {
     if(!auth.currentUser) return;
     const link = document.getElementById('googleReviewLink').value.trim();
     try {
-        await db.collection('stores').doc(auth.currentUser.uid).update({ googleReviewLink: link });
+        await db.collection('stores').doc(auth.currentUser.uid).set({ googleReviewLink: link }, { merge: true });
         if(currentStore) currentStore.googleReviewLink = link;
+        localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
         alert('✅ Google Review link saved!');
     } catch(e) { alert('Error: ' + e.message); }
 }
@@ -1174,8 +1176,9 @@ async function saveReminderSettings() {
     if(!auth.currentUser) return;
     const enabled = document.getElementById('toggleAutoReminder').checked;
     try {
-        await db.collection('stores').doc(auth.currentUser.uid).update({ enableAutoReminder: enabled });
+        await db.collection('stores').doc(auth.currentUser.uid).set({ enableAutoReminder: enabled }, { merge: true });
         if(currentStore) currentStore.enableAutoReminder = enabled;
+        localStorage.setItem(storeMirrorKey(), JSON.stringify(currentStore));
         alert('✅ Reminder settings saved!');
     } catch(e) { alert('Error: ' + e.message); }
 }
@@ -2165,6 +2168,7 @@ ${job.dueBalance>0?`<div class="col-span-2 text-rose-400 font-bold border-t bord
 </div>
 `;
 renderFollowUpList(job.followUps||[]);
+listenJobCustomerNotesInModal(billNo);
 document.getElementById('jobDetailModal').classList.remove('hidden');document.getElementById('jobDetailModal').classList.add('flex');}
 
 function renderFollowUpList(logs){const container=document.getElementById('followUpList');container.innerHTML='';document.getElementById('followUpCountBadge').innerText=`${logs.length} Logs`;if(!logs||logs.length===0){container.innerHTML=`<p class="text-xs text-slate-500 py-3 text-center">No follow-ups yet.</p>`;return;}logs.forEach(item=>{let icon='<i class="fa-solid fa-info text-slate-400"></i>';if(item.type==='Call')icon='<i class="fa-solid fa-phone text-emerald-400"></i>';if(item.type==='WhatsApp')icon='<i class="fa-brands fa-whatsapp text-emerald-400"></i>';if(item.type==='Diagnosis')icon='<i class="fa-solid fa-stethoscope text-amber-400"></i>';if(item.type==='Payment')icon='<i class="fa-solid fa-hand-holding-dollar text-emerald-400"></i>';if(item.type==='Parts Order')icon='<i class="fa-solid fa-box text-indigo-400"></i>';if(item.type==='Status')icon='<i class="fa-solid fa-list-check text-cyan-400"></i>';container.innerHTML+=`
@@ -2176,7 +2180,58 @@ function renderFollowUpList(logs){const container=document.getElementById('follo
 
 async function addManualFollowUp(){const input=document.getElementById('manualFollowUpInput');const val=input.value.trim();if(!val||!currentViewingJobBill)return;await logFollowUp(currentViewingJobBill,"Note",val);input.value='';}
 
-function closeJobDetailModal(){document.getElementById('jobDetailModal').classList.add('hidden');document.getElementById('jobDetailModal').classList.remove('flex');currentViewingJobBill=null;}
+let unsubModalCustomerNotes = null;
+function listenJobCustomerNotesInModal(billNo) {
+  if (unsubModalCustomerNotes) { try { unsubModalCustomerNotes(); } catch (_) {} unsubModalCustomerNotes = null; }
+  const box = document.getElementById('customerNotesList');
+  const badge = document.getElementById('customerNotesCountBadge');
+  if (!box || !auth.currentUser || !billNo) return;
+  box.innerHTML = '<p class="text-xs text-slate-500">Loading notes...</p>';
+  unsubModalCustomerNotes = db.collection('stores').doc(auth.currentUser.uid).collection('jobs').doc(billNo)
+    .collection('customerNotes').orderBy('createdAt', 'desc').limit(20)
+    .onSnapshot(function(snap) {
+      if (badge) badge.innerText = `${snap.size} Notes`;
+      if (snap.empty) {
+        box.innerHTML = '<p class="text-xs text-slate-500">No customer notes yet.</p>';
+        return;
+      }
+      box.innerHTML = snap.docs.map(function(d) {
+        const n = d.data() || {};
+        const nid = d.id;
+        return `
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+            <div class="flex justify-between text-[10px] text-slate-400">
+              <span class="font-bold text-indigo-300">Customer Note</span>
+              <span class="font-mono">${escapeHtml(n.createdAt || '')}</span>
+            </div>
+            <p class="text-white">${escapeHtml(n.note || '')}</p>
+            ${n.reply ? `<div class="pl-2.5 border-l-2 border-emerald-400 text-emerald-300 text-[11px]"><strong>Reply:</strong> ${escapeHtml(n.reply)}</div>` : ''}
+            <div class="flex gap-1.5">
+              <input type="text" id="replyInput_${escapeHtml(nid)}" value="${escapeHtml(n.reply || '')}" placeholder="Write store reply..." class="flex-1 bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white">
+              <button type="button" onclick="replyToCustomerNote('${escapeHtml(billNo)}', '${escapeHtml(nid)}')" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold">Reply</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }, function() {
+      box.innerHTML = '<p class="text-xs text-rose-400">Could not load notes.</p>';
+    });
+}
+async function replyToCustomerNote(billNo, noteId) {
+  const uid = auth.currentUser?.uid;
+  const inp = document.getElementById('replyInput_' + noteId);
+  const replyText = inp ? inp.value.trim() : '';
+  if (!uid || !billNo || !noteId || !replyText) return;
+  try {
+    await db.collection('stores').doc(uid).collection('jobs').doc(billNo)
+      .collection('customerNotes').doc(noteId)
+      .set({ reply: replyText, repliedAt: new Date().toISOString() }, { merge: true });
+    alert('Reply sent!');
+  } catch (e) {
+    alert('Failed to send reply: ' + e.message);
+  }
+}
+function closeJobDetailModal(){if (unsubModalCustomerNotes) { try { unsubModalCustomerNotes(); } catch (_) {} unsubModalCustomerNotes = null; }document.getElementById('jobDetailModal').classList.add('hidden');document.getElementById('jobDetailModal').classList.remove('flex');currentViewingJobBill=null;}
 
 function checkAdminThenEdit(billNo){if(isOwnerAuthenticated)openEditModal(billNo);else{pendingDestinationTab='edit_'+billNo;openPasswordModal();}}
 function requestDirectDelete(billNo){if(isOwnerAuthenticated)executeConfirmedDeletion(billNo);else{pendingDestinationTab='delete_'+billNo;openPasswordModal();}}
@@ -2550,7 +2605,16 @@ ${promoText ? `<div style="margin: 3px 0; border: 1.5px dashed #000; padding: 3p
 <strong style="font-weight: 900;">1.</strong> NO WARRANTY on physical damage, broken glass, liquid damage. <strong style="font-weight: 900;">2.</strong> Claim within 30 days.<br>
 <strong style="font-weight: 900;">3.</strong> Original memo slip mandatory for pickup. <strong style="font-weight: 900;">4.</strong> Valid photo ID may be requested.${promoText ? `<br><strong style="font-weight: 900;">5.</strong> ${promoText} (Warranty display only).` : ''}
 </div>
-<table style="width: 100%; font-size: 9.5px; margin-top: 12px; font-weight: 600; color: #000;">
+<div style="margin: 6px 0 4px 0; border: 1.5px solid #000; padding: 3px 4px; border-radius: 4px; background: #fff; color: #000;">
+  <table style="width: 100%; font-size: 9.5px; font-weight: 700; border-collapse: collapse;">
+    <tr>
+      <td>Technician:</td>
+      <td style="text-align: right; font-weight: 900;">${techName}</td>
+    </tr>
+    ${techPhoneDisp ? `<tr><td>Tech Phone:</td><td style="text-align: right; font-weight: 900;">${techPhoneDisp}</td></tr>` : ''}
+  </table>
+</div>
+<table style="width: 100%; font-size: 9.5px; margin-top: 10px; font-weight: 600; color: #000;">
 <tr><td style="text-align: left; width: 50%;">__________________<br><strong style="font-weight: 900;">Customer Sign</strong></td><td style="text-align: right; width: 50%;">__________________<br><strong style="font-weight: 900;">Authorized Sign</strong></td></tr>
 </table>
 <div style="border: 1.5px dashed #000; padding: 3.5px 4px; margin: 5px 0 3px 0; color: #000; background: #fff; border-radius: 4px;">
