@@ -1300,24 +1300,32 @@ function renderPartDropdown(inputId, dropdownId, query, priceFieldId) {
   const q = query.toLowerCase();
   const matches = lcdInventory.filter(item => {
     const nameMatch = (item.name || '').toLowerCase().includes(q);
-    const modelMatch = (item.models || []).some(m => m.toLowerCase().includes(q));
-    return nameMatch || modelMatch;
+    const brandMatch = (item.brand || '').toLowerCase().includes(q);
+    const catMatch = (item.category || '').toLowerCase().includes(q);
+    const modelMatch = (item.models || []).some(m => String(m).toLowerCase().includes(q));
+    return nameMatch || brandMatch || catMatch || modelMatch;
   });
   if (matches.length === 0) {
     dropdown.innerHTML = `<div class="p-3 text-xs text-slate-500 text-center">No matching part found in stock</div>`;
     dropdown.classList.remove('hidden'); return;
   }
   dropdown.innerHTML = matches.map(item => {
-    const isOut = Number(item.stock) <= 0;
-    const matchedModels = (item.models || []).filter(m => m.toLowerCase().includes(q)).join(', ');
+    const stockNum = Math.max(0, Number(item.stock) || 0);
+    const isOut = stockNum <= 0;
+    const catLabel = item.category || 'LCD / Combo';
+    const brandLabel = item.brand || 'Generic';
+    const matchedModels = (item.models || []).filter(m => String(m).toLowerCase().includes(q)).join(', ');
     return `
-      <div onclick="selectPartFromDropdown('${inputId}', '${dropdownId}', '${item.id}', '${attrSafe(item.name)}', ${item.price || 0}, '${priceFieldId}')" class="p-3 hover:bg-slate-800 cursor-pointer border-b border-slate-700/50 last:border-0 transition">
-          <div class="text-sm font-bold text-white flex justify-between">
-              <span>${esc(item.name)}</span>
-              <span class="${isOut ? 'text-rose-400' : 'text-emerald-400'} text-xs font-mono bg-slate-950 px-1.5 py-0.5 rounded">Stock: ${item.stock}</span>
+      <div onclick="selectPartFromDropdown('${inputId}', '${dropdownId}', '${attrSafe(item.id)}', '${attrSafe(item.name)}', ${Number(item.price) || 0}, '${priceFieldId}')" class="p-3 hover:bg-slate-800 cursor-pointer border-b border-slate-700/50 last:border-0 transition">
+          <div class="text-sm font-bold text-white flex justify-between gap-2">
+              <span class="truncate">[${esc(catLabel)}] ${esc(item.name)}</span>
+              <span class="${isOut ? 'text-rose-400' : 'text-emerald-400'} text-xs font-mono bg-slate-950 px-1.5 py-0.5 rounded shrink-0">Stock: ${stockNum}</span>
           </div>
-          <div class="text-[11px] text-emerald-400 mt-1 font-bold">Price: ₹${item.price}</div>
-          <div class="text-[10px] text-slate-400 truncate mt-0.5">${matchedModels ? '<span class="text-indigo-400 font-bold">Matched Model: ' + esc(matchedModels) + '</span>' : 'Compatible: ' + esc((item.models||[]).slice(0, 4).join(', ')) + '...'}</div>
+          <div class="text-[11px] text-emerald-400 mt-1 font-bold flex justify-between gap-2">
+              <span>Brand: <span class="text-indigo-300">${esc(brandLabel)}</span></span>
+              <span>Cost: ₹${Number(item.price) || 0}</span>
+          </div>
+          <div class="text-[10px] text-slate-400 truncate mt-0.5">${matchedModels ? '<span class="text-indigo-400 font-bold">Matched Model: ' + esc(matchedModels) + '</span>' : 'Compatible: ' + esc((item.models || []).slice(0, 4).join(', '))}</div>
       </div>
     `;
   }).join('');
@@ -1353,12 +1361,74 @@ function attrSafe(str) {
   return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
 }
 
-async function adjustStockForJob(oldPartId,newPartId){
-if(oldPartId===newPartId)return;
-if(!auth.currentUser)return;
-const userUid=auth.currentUser.uid;
-if(oldPartId){try{await db.collection('stores').doc(userUid).collection('lcd_inventory').doc(oldPartId).update({stock:firebase.firestore.FieldValue.increment(1)});}catch(e){console.warn('Error returning stock',e);}}
-if(newPartId){try{await db.collection('stores').doc(userUid).collection('lcd_inventory').doc(newPartId).update({stock:firebase.firestore.FieldValue.increment(-1)});}catch(e){console.warn('Error deducting stock',e);}}
+async function adjustStockForJob(oldPartId, newPartId, meta = {}) {
+  if (oldPartId === newPartId) return;
+  if (!auth.currentUser) return;
+  const userUid = auth.currentUser.uid;
+  const invCol = db.collection('stores').doc(userUid).collection('lcd_inventory');
+  const logsCol = db.collection('stores').doc(userUid).collection('stock_logs');
+
+  try {
+    await db.runTransaction(async (transaction) => {
+      const oldRef = oldPartId ? invCol.doc(oldPartId) : null;
+      const newRef = newPartId ? invCol.doc(newPartId) : null;
+
+      const oldSnap = oldRef ? await transaction.get(oldRef) : null;
+      const newSnap = newRef ? await transaction.get(newRef) : null;
+
+      if (oldSnap && oldSnap.exists) {
+        const oldData = oldSnap.data() || {};
+        const oldQty = Math.max(0, Number(oldData.stock) || 0);
+        const restoredQty = oldQty + 1;
+        transaction.update(oldRef, {
+          stock: restoredQty,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        transaction.set(logsCol.doc(), {
+          partId: oldPartId,
+          partName: oldData.name || '',
+          category: oldData.category || 'LCD / Combo',
+          brand: oldData.brand || 'Generic',
+          delta: 1,
+          beforeStock: oldQty,
+          afterStock: restoredQty,
+          reason: meta.reason || 'job-part-changed',
+          billNo: meta.billNo || '',
+          date: getTodayStr(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+
+      if (newSnap && newSnap.exists) {
+        const newData = newSnap.data() || {};
+        const newQty = Math.max(0, Number(newData.stock) || 0);
+        if (newQty <= 0) {
+          throw new Error(`Stock is 0 for "${newData.name || newPartId}". Cannot deduct.`);
+        }
+        const nextQty = newQty - 1;
+        transaction.update(newRef, {
+          stock: nextQty,
+          updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        transaction.set(logsCol.doc(), {
+          partId: newPartId,
+          partName: newData.name || '',
+          category: newData.category || 'LCD / Combo',
+          brand: newData.brand || 'Generic',
+          delta: -1,
+          beforeStock: newQty,
+          afterStock: nextQty,
+          reason: meta.reason || 'job-part-assigned',
+          billNo: meta.billNo || '',
+          date: getTodayStr(),
+          createdAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+      }
+    });
+  } catch (e) {
+    console.warn('Stock transaction notice:', e.message);
+    alert('⚠️ Stock warning: ' + e.message);
+  }
 }
 
 function calculateLoyaltyDiscount(stats) {
@@ -1711,7 +1781,7 @@ const partName=document.getElementById('intakePartName').value.trim();
 const partId=partName ? document.getElementById('intakePartId').value : '';
 const newJob={billNo:generatedBill,createdAtMs:nowMs,intakeDate:today,deliveryDate:"--",customerName:document.getElementById('custName').value.trim(),phone:document.getElementById('custPhone').value.trim(),model:document.getElementById('deviceModel').value.trim(),imei:document.getElementById('deviceImei').value.trim()||"N/A",fault:document.getElementById('faultDesc').value.trim(),technicianName:techName,technicianPhone:techPhone,liveSession:{active:camActive&&!isPartsOnly,streamUrl:camUrl},remarks:remarks,estCost:est,advPaid:adv,advPayMethod:payMethod,diagnosedEstimate:0,diagnosedNote:'',refundPaid:0,deliveryCollected:0,deliveryPayMethod:"Cash",dueBalance:0,status:isPartsOnly?"Parts-Ordered":"Pending",repairStage:"Received",partsOrderStatus:isPartsOnly?"Order Pending":"",warranty:"No Warranty",partName:partName,partId:partId,partCost:0,finalAmount:0,netProfit:0,isComplaint:false,idType:custIdType,idNumber:custIdNumber,discountPercent:appliedDiscountPercent,discountTier:appliedDiscountTier,discountReason:appliedDiscountReason,discountAmount:discountAmount,followUps:[{type:"System",time:new Date().toLocaleString(),note:`${isPartsOnly?'Parts order booked':'Intake created'} (Tech: ${techName})${appliedDiscountPercent>0?` with ${appliedDiscountPercent}% ${appliedDiscountTier} discount`:''}`}]};
 syncJobToFirestore(newJob);
-if(partId)adjustStockForJob('',partId);
+if(partId)adjustStockForJob('',partId,{billNo:generatedBill,reason:'intake'});
 await printDirectThermalVoucher(newJob,true);
 hideCustomerRecognition();
 if (document.getElementById('trackFromDate')) document.getElementById('trackFromDate').value = today;
@@ -2247,7 +2317,7 @@ if(newNote || newEst>0) repairJobs[idx].repairStage='In Repair';
 if(isLoyaltyEnabled() && repairJobs[idx].discountPercent>0){repairJobs[idx].discountAmount=Math.round(newEst*repairJobs[idx].discountPercent/100);}if(!repairJobs[idx].followUps)repairJobs[idx].followUps=[];repairJobs[idx].followUps.unshift({type:"Diagnosis",time:new Date().toLocaleString(),note:`Estimate revised to ₹${newEst}${newNote?'. '+newNote:''}`});
 renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();closeDiagnosisModal();
 syncJobToFirestore(repairJobs[idx]);
-await adjustStockForJob(oldPartId,newPartId);
+await adjustStockForJob(oldPartId,newPartId,{billNo:billNo,reason:'diagnosis'});
 if(notify)setTimeout(()=>handleStatusWhatsApp(billNo),400);}catch(e){alert('Failed: '+e.message);}finally{btn.disabled=false;btn.innerHTML=origHTML;}}
 
 function openDeliveryModal(billNo,estAmount,advPaid){
@@ -2326,7 +2396,7 @@ const overpaid=Math.max(0,advPaid-netPayable);
 const calculatedProfit=Math.max(0,netPayable-pCost);
 repairJobs[idx].status="Delivered";repairJobs[idx].repairStage="Delivered";repairJobs[idx].warranty=warranty;repairJobs[idx].partName=pName;repairJobs[idx].partCost=pCost;repairJobs[idx].finalAmount=fAmount;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].deliveryCollected=collected;repairJobs[idx].deliveryPayMethod=delMethod;repairJobs[idx].dueBalance=pendingDue;repairJobs[idx].refundPaid=overpaid;repairJobs[idx].netProfit=calculatedProfit;
 const newPartId=pName ? document.getElementById('modalPartId').value : '';const oldPartId=repairJobs[idx].partId||'';repairJobs[idx].partId=newPartId;
-await adjustStockForJob(oldPartId,newPartId);
+await adjustStockForJob(oldPartId,newPartId,{billNo:bNo,reason:'delivery'});
 if(overpaid>0)alert(`Note: Advance (₹${advPaid}) exceeded bill (₹${netPayable}). ₹${overpaid} must be refunded.`);
 }
 if(!repairJobs[idx].followUps)repairJobs[idx].followUps=[];repairJobs[idx].followUps.unshift({type:"Delivery",time:new Date().toLocaleString(),note:`Status: ${status}`});
@@ -2368,7 +2438,7 @@ if(newStatus==='Unrepairable'){repairJobs[idx].finalAmount=0;repairJobs[idx].est
 else{repairJobs[idx].finalAmount=inputCost;repairJobs[idx].estCost=inputCost;repairJobs[idx].diagnosedEstimate=inputCost;repairJobs[idx].advPaid=parseFloat(document.getElementById('editAdvPaid').value)||0;repairJobs[idx].dueBalance=parseFloat(document.getElementById('editDueBalance').value)||0;const pCost=parseFloat(repairJobs[idx].partCost)||0;const discPct=getEffectiveDiscount(repairJobs[idx]);const discAmt=discPct>0?Math.round(inputCost*discPct/100):0;repairJobs[idx].discountAmount=discAmt;repairJobs[idx].netProfit=Math.max(0,Math.max(0,inputCost-discAmt)-pCost);}
 closeEditModal();renderTechniciansUI();renderJobCards();renderDailyCashReport();if(isOwnerAuthenticated)renderLedgerTable();
 syncJobToFirestore(repairJobs[idx]);
-await adjustStockForJob(oldPartId,newPartId);
+await adjustStockForJob(oldPartId,newPartId,{billNo:bNo,reason:'edit'});
 }
 
 function confirmDeleteJobFromModal(){const billNo=document.getElementById('editBillNo').value;if(!billNo)return;executeConfirmedDeletion(billNo);}
