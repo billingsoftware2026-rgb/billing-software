@@ -3,17 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>SmartFix Pro | Cloud LCD Stock & Compatibility Hub</title>
+  <title>SmartFix Pro | Cloud LCD Stock &amp; Compatibility Hub</title>
   <meta name="theme-color" content="#4f46e5">
-  <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
-  <!-- jsPDF & AutoTable for PDF Export -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
-
-  <!-- Firebase SDKs (Exact matching version) -->
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
@@ -61,7 +56,7 @@
               <i class="fa-solid fa-cloud mr-1 text-emerald-400"></i> Cloud Sync Active
             </span>
           </div>
-          <p class="text-xs text-slate-400 font-medium">LCD Stock & Intelligent Compatibility Hub</p>
+          <p class="text-xs text-slate-400 font-medium">LCD Stock &amp; Intelligent Compatibility Hub</p>
         </div>
       </div>
 
@@ -73,6 +68,10 @@
         <button id="navTabInventory" onclick="switchView('inventory')" class="px-3.5 py-2 rounded-lg font-semibold transition text-slate-400 hover:text-white flex items-center gap-1.5">
           <i class="fa-solid fa-boxes-stacked"></i>
           <span>Stock Manager</span>
+        </button>
+        <button id="navTabLogs" onclick="switchView('logs')" class="px-3.5 py-2 rounded-lg font-semibold transition text-slate-400 hover:text-white flex items-center gap-1.5">
+          <i class="fa-solid fa-clock-rotate-left"></i>
+          <span>Audit Logs</span>
         </button>
         <a href="index.html" title="Back to Workshop POS / Intake" class="px-3 py-2 text-slate-400 hover:text-white flex items-center gap-1.5 border-l border-slate-800 ml-1">
           <i class="fa-solid fa-screwdriver-wrench text-indigo-400"></i>
@@ -87,20 +86,20 @@
 
     <!-- VIEW 1: DEDICATED SEARCH PAGE -->
     <section id="viewSearch" class="space-y-6">
-      <div class="glass-card rounded-3xl border border-slate-800 p-6 sm:p-8 text-center space-y-4 max-w-3xl mx-auto shadow-2xl">
+      <div class="glass-card rounded-3xl border border-slate-800 p-6 sm:p-8 text-center space-y-4 max-w-4xl mx-auto shadow-2xl">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold">
-          <i class="fa-solid fa-bolt text-amber-400"></i> Real-time Store LCD Search
+          <i class="fa-solid fa-bolt text-amber-400"></i> Real-time Store LCD &amp; Parts Search
         </div>
-        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">Instant Compatibility & Stock Deductor</h2>
-        <p class="text-xs text-slate-400 max-w-lg mx-auto">Type any phone model name or motherboard/backpanel code. Find the universal LCD folder, inspect store quantity, and deduct 1 pc upon selling.</p>
+        <h2 class="text-2xl sm:text-3xl font-black text-white tracking-wide">Instant Compatibility &amp; Stock Value Hub</h2>
+        <p class="text-xs text-slate-400 max-w-xl mx-auto">Search by model name, board code, part category, or brand. View every available part, company/brand, stock count, and total invested value.</p>
 
         <div class="relative max-w-xl mx-auto">
           <i class="fa-solid fa-magnifying-glass absolute left-4 top-4 text-slate-500 text-base"></i>
-          <input 
-            type="text" 
-            id="searchInput" 
+          <input
+            type="text"
+            id="searchInput"
             oninput="handleSearch()"
-            placeholder="Type any model (e.g. Y12s, V2029, Vivo Y20, Y21, iQOO U1x, Note 9)..." 
+            placeholder="Type model or brand (e.g. Y12s, V2029, Vivo Y20, Crown, Battery)..."
             class="w-full bg-slate-950 border border-slate-800 rounded-2xl pl-12 pr-10 py-3.5 text-white placeholder-slate-500 text-sm focus:outline-none focus:border-indigo-500 transition shadow-inner"
             autofocus
           >
@@ -109,12 +108,41 @@
           </button>
         </div>
 
-        <div class="flex flex-wrap items-center justify-center gap-2 pt-2 text-xs text-slate-400">
+        <div class="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs text-slate-400">
           <span class="text-slate-500">Quick Test:</span>
           <button onclick="quickFill('Y12s')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-500 text-slate-300 hover:text-white transition">Vivo Y12s</button>
           <button onclick="quickFill('V2029')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-500 text-slate-300 hover:text-white transition">V2029</button>
           <button onclick="quickFill('iQOO U1x')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-500 text-slate-300 hover:text-white transition">iQOO U1x</button>
           <button onclick="quickFill('Y21')" class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 hover:border-indigo-500 text-slate-300 hover:text-white transition">Vivo Y21</button>
+        </div>
+
+        <!-- Category Filter Chips for Search -->
+        <div id="searchCategoryChips" class="flex flex-wrap items-center justify-center gap-1.5 pt-2 text-[11px] font-semibold">
+          <button type="button" data-cat="ALL" onclick="setSearchCategory('ALL')" class="search-cat-btn px-3 py-1 rounded-full bg-indigo-600 text-white border border-indigo-500 transition">All Parts</button>
+          <button type="button" data-cat="LCD / Combo" onclick="setSearchCategory('LCD / Combo')" class="search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition">LCD / Combo</button>
+          <button type="button" data-cat="Battery" onclick="setSearchCategory('Battery')" class="search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition">Battery</button>
+          <button type="button" data-cat="Charging Flex / CC" onclick="setSearchCategory('Charging Flex / CC')" class="search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition">Charging / CC</button>
+          <button type="button" data-cat="Back Panel" onclick="setSearchCategory('Back Panel')" class="search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition">Back Panel</button>
+          <button type="button" data-cat="Other" onclick="setSearchCategory('Other')" class="search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition">Other</button>
+        </div>
+      </div>
+
+      <!-- Search Summary Value Banner -->
+      <div id="searchSummaryBanner" class="hidden max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Matching SKUs</span>
+          <div id="sumMatchSkus" class="text-xl font-black text-white mt-0.5">0</div>
+          <div id="sumBrandBreakdown" class="text-[11px] text-indigo-300 mt-1 truncate">Brands: —</div>
+        </div>
+        <div class="bg-slate-900 border border-indigo-500/30 rounded-2xl p-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-indigo-400">Available Units</span>
+          <div id="sumMatchUnits" class="text-xl font-black text-indigo-300 mt-0.5">0 pcs</div>
+          <div class="text-[11px] text-slate-400 mt-1">Across matched parts</div>
+        </div>
+        <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 bg-emerald-500/5">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Total Stock Value</span>
+          <div id="sumMatchValue" class="text-xl font-black text-emerald-400 mt-0.5">₹0</div>
+          <div class="text-[11px] text-slate-400 mt-1">Invested capital for query</div>
         </div>
       </div>
 
@@ -124,7 +152,7 @@
     <!-- VIEW 2: INVENTORY & AUDIT DASHBOARD -->
     <section id="viewInventory" class="hidden space-y-6">
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
         <div class="bg-slate-900 border border-slate-800 p-4 rounded-2xl">
           <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Total Unique SKUs</span>
           <h4 id="kpiTotalModels" class="text-2xl font-black text-white mt-1">0</h4>
@@ -137,14 +165,20 @@
           <p class="text-[10px] text-slate-500">Available folders in store</p>
         </div>
 
+        <div class="bg-slate-900 border border-emerald-500/30 p-4 rounded-2xl bg-emerald-500/5 col-span-2 lg:col-span-1">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Total Stock Value</span>
+          <h4 id="kpiTotalValue" class="text-2xl font-black text-emerald-400 mt-1">₹0</h4>
+          <p class="text-[10px] text-slate-500">Total invested capital</p>
+        </div>
+
         <div class="bg-slate-900 border border-amber-500/30 p-4 rounded-2xl bg-amber-500/5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Low Stock (≤2)</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-400">Low Stock (1–2)</span>
           <h4 id="kpiLowStock" class="text-2xl font-black text-amber-400 mt-1">0</h4>
           <p class="text-[10px] text-slate-500">Needs replenishment</p>
         </div>
 
         <div class="bg-slate-900 border border-purple-500/30 p-4 rounded-2xl bg-purple-500/5">
-          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400">Aging Stock (>30d)</span>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-purple-400">Aging Stock (&gt;30d)</span>
           <h4 id="kpiAgingStock" class="text-2xl font-black text-purple-300 mt-1">0</h4>
           <p class="text-[10px] text-slate-500">Idle in drawer &gt; 30 days</p>
         </div>
@@ -153,14 +187,14 @@
       <div class="bg-slate-900 border border-slate-800 rounded-3xl p-4 shadow-xl flex flex-col md:flex-row justify-between items-stretch md:items-center gap-3">
         <div class="flex flex-wrap items-center gap-1.5 text-xs font-semibold">
           <button onclick="setFilter('all')" id="filterAll" class="px-3 py-1.5 rounded-xl bg-indigo-600 text-white transition">All Items</button>
-          <button onclick="setFilter('low')" id="filterLow" class="px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 hover:border-amber-400 transition">⚠️ Low Stock (≤2)</button>
+          <button onclick="setFilter('low')" id="filterLow" class="px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 hover:border-amber-400 transition">⚠️ Low Stock (1–2)</button>
           <button onclick="setFilter('out')" id="filterOut" class="px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 hover:border-rose-400 transition">🚫 Out of Stock (0)</button>
           <button onclick="setFilter('aging')" id="filterAging" class="px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 hover:border-purple-400 transition">⏳ Aging (&gt;30d)</button>
         </div>
 
         <div class="flex items-center gap-2">
           <button onclick="openModal()" class="flex-1 sm:flex-initial px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-1.5">
-            <i class="fa-solid fa-plus"></i> Add New LCD
+            <i class="fa-solid fa-plus"></i> Add New Part
           </button>
           <button onclick="exportToPDF()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-400 border border-rose-500/30 font-semibold text-xs flex items-center gap-1.5 transition">
             <i class="fa-solid fa-file-pdf"></i> Export PDF
@@ -173,12 +207,14 @@
           <table class="w-full text-left text-sm" id="lcdTable">
             <thead class="bg-slate-950/80 text-slate-400 text-xs uppercase tracking-wider font-semibold border-b border-slate-800">
               <tr>
-                <th class="p-4">LCD Folder Title</th>
+                <th class="p-4">Part / Folder Title</th>
+                <th class="p-4">Category &amp; Brand</th>
                 <th class="p-4">Stock Units</th>
                 <th class="p-4">Purchase Cost</th>
-                <th class="p-4">Storage Rack</th>
+                <th class="p-4">Total Value</th>
+                <th class="p-4">Rack</th>
                 <th class="p-4">Age</th>
-                <th class="p-4">Cross-Compatible Models</th>
+                <th class="p-4">Compatible Models</th>
                 <th class="p-4 text-right">Actions</th>
               </tr>
             </thead>
@@ -186,10 +222,39 @@
           </table>
         </div>
         <div id="tableEmptyNotice" class="hidden p-8 text-center text-slate-500 text-xs font-medium">
-          No LCD inventory items match this category.
+          No inventory items match this category.
         </div>
       </div>
 
+    </section>
+
+    <!-- VIEW 3: STOCK AUDIT LOGS -->
+    <section id="viewLogs" class="hidden space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl p-5 shadow-xl flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="text-lg font-bold text-white flex items-center gap-2"><i class="fa-solid fa-clock-rotate-left text-indigo-400"></i> Stock Movement Audit Logs</h2>
+          <p class="text-xs text-slate-400">Tracks every +1 / -1 update from Stock Manager and Workshop OS bills.</p>
+        </div>
+        <span id="logsCountBadge" class="text-xs font-mono px-3 py-1 rounded-full bg-slate-950 border border-slate-800 text-slate-300">0 entries</span>
+      </div>
+
+      <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-950/80 text-slate-400 text-xs uppercase tracking-wider font-semibold border-b border-slate-800">
+              <tr>
+                <th class="p-4">Date</th>
+                <th class="p-4">Bill / Source</th>
+                <th class="p-4">Part</th>
+                <th class="p-4">Category / Brand</th>
+                <th class="p-4 text-center">Change</th>
+                <th class="p-4 text-right">Before → After</th>
+              </tr>
+            </thead>
+            <tbody id="auditLogsBody" class="divide-y divide-slate-800/70 text-slate-300 text-xs"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
   </main>
@@ -202,7 +267,7 @@
           <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center text-xs">
             <i class="fa-solid fa-mobile-screen"></i>
           </div>
-          <h3 class="text-base font-bold text-white" id="modalTitle">Add New LCD Combo to Cloud</h3>
+          <h3 class="text-base font-bold text-white" id="modalTitle">Add New Part to Cloud</h3>
         </div>
         <button onclick="closeModal()" class="text-slate-400 hover:text-white p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
       </div>
@@ -211,18 +276,45 @@
         <input type="hidden" id="editDocId">
 
         <div>
-          <label class="block uppercase font-bold text-slate-400 mb-1">Primary LCD Display Combo Name *</label>
+          <label class="block uppercase font-bold text-slate-400 mb-1">Primary Part / LCD Combo Name *</label>
           <input type="text" id="formName" required placeholder="e.g. Vivo Y20 (V2029) - LCD Display Combo Folder" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block uppercase font-bold text-slate-400 mb-1">Part Category *</label>
+            <select id="formCategory" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+              <option value="LCD / Combo">LCD / Combo</option>
+              <option value="Battery">Battery</option>
+              <option value="Charging Flex / CC">Charging Flex / CC</option>
+              <option value="Back Panel">Back Panel</option>
+              <option value="Speaker / Mic">Speaker / Mic</option>
+              <option value="IC / Motherboard">IC / Motherboard</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div>
+            <label class="block uppercase font-bold text-slate-400 mb-1">Company / Quality Brand *</label>
+            <input type="text" id="formBrand" list="brandSuggestions" placeholder="e.g. OG / Original, Crown, Incell" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <datalist id="brandSuggestions">
+              <option value="OG / Original">
+              <option value="Crown">
+              <option value="Diamond">
+              <option value="Incell">
+              <option value="Care">
+              <option value="Local">
+            </datalist>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
             <label class="block uppercase font-bold text-slate-400 mb-1">Stock Quantity *</label>
-            <input type="number" id="formStock" min="0" required placeholder="5" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <input type="number" id="formStock" min="0" step="1" required placeholder="5" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
           </div>
           <div>
             <label class="block uppercase font-bold text-slate-400 mb-1">Purchase Cost (₹) *</label>
-            <input type="number" step="any" id="formPrice" required placeholder="825" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
+            <input type="number" id="formPrice" min="0" step="any" required placeholder="825" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500">
           </div>
           <div>
             <label class="block uppercase font-bold text-slate-400 mb-1">Storage Location</label>
@@ -237,8 +329,8 @@
 
         <div>
           <label class="block uppercase font-bold text-slate-400 mb-1">Cross-Compatible Phone Models * (Comma or newline separated)</label>
-          <textarea id="formModels" required rows="4" placeholder="Paste all supported devices, e.g.: Vivo Y12G, Vivo Y12s, Vivo Y20, Vivo Y20A, Vivo Y20G, Vivo Y20i, Vivo Y20T, Vivo Y15s, Vivo Y01, Vivo Y16, Vivo Y21, iQOO U1x, V2029" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"></textarea>
-          <p class="text-[10px] text-slate-500 mt-1">Searching ANY phone from this list will automatically pull up this LCD record and let you deduct stock with 1 click.</p>
+          <textarea id="formModels" required rows="4" placeholder="e.g. Vivo Y12G, Vivo Y12s, Vivo Y20, V2029, iQOO U1x" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-indigo-500"></textarea>
+          <p class="text-[10px] text-slate-500 mt-1">Duplicates are automatically removed. Searching any model highlights exact matches and calculates stock value.</p>
         </div>
 
         <div class="pt-3 border-t border-slate-800 flex justify-end gap-2">
@@ -271,7 +363,118 @@
     let currentUser = null;
     let currentStore = null;
     let lcdInventory = [];
+    let stockLogs = [];
     let currentFilter = 'all';
+    let currentSearchCategory = 'ALL';
+    let unsubInv = null;
+    let unsubLogs = null;
+
+    function formatINR(num) {
+      const value = Number(num) || 0;
+      return value.toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str).replace(/[&<>"']/g, function(c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function normalizeModel(str) {
+      return String(str || '')
+        .toLowerCase()
+        .replace(/\b(5g|4g|lte|dual\s*sim|lcd|combo|folder|display)\b/g, ' ')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function normalizeCompact(str) {
+      return normalizeModel(str).replace(/\s+/g, '');
+    }
+
+    function deduplicateModels(rawList) {
+      const seen = new Set();
+      const result = [];
+      for (const entry of rawList) {
+        const cleaned = String(entry || '').replace(/\s+/g, ' ').trim();
+        if (!cleaned) continue;
+        const key = normalizeCompact(cleaned) || cleaned.toLowerCase();
+        if (seen.has(key)) continue;
+        seen.add(key);
+        result.push(cleaned);
+      }
+      return result;
+    }
+
+    function isExactOrTokenModelMatch(modelText, rawQuery) {
+      const qNorm = normalizeModel(rawQuery);
+      const qCompact = normalizeCompact(rawQuery);
+      const mNorm = normalizeModel(modelText);
+      const mCompact = normalizeCompact(modelText);
+      if (!qNorm && !qCompact) return false;
+      if (qCompact && mCompact === qCompact) return true;
+      if (qNorm && mNorm === qNorm) return true;
+      const escaped = qNorm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (!escaped) return false;
+      return new RegExp(`(^|\\s)${escaped}(\\s|$)`, 'i').test(mNorm);
+    }
+
+    function isModelMatched(modelText, rawQuery) {
+      if (isExactOrTokenModelMatch(modelText, rawQuery)) return true;
+      const qCompact = normalizeCompact(rawQuery);
+      const mCompact = normalizeCompact(modelText);
+      return Boolean(qCompact && qCompact.length >= 4 && mCompact.includes(qCompact));
+    }
+
+    function scoreItemMatch(item, rawQuery) {
+      const qNorm = normalizeModel(rawQuery);
+      const qCompact = normalizeCompact(rawQuery);
+      if (!qNorm && !qCompact) return 0;
+
+      const name = String(item.name || '');
+      const brand = String(item.brand || '');
+      const category = String(item.category || '');
+      const nameNorm = normalizeModel(name);
+      const nameCompact = normalizeCompact(name);
+      const models = Array.isArray(item.models) ? item.models : [];
+
+      let score = 0;
+
+      for (const m of models) {
+        const mNorm = normalizeModel(m);
+        const mCompact = normalizeCompact(m);
+        if ((qCompact && mCompact === qCompact) || (qNorm && mNorm === qNorm)) {
+          score = Math.max(score, 1000);
+        } else if (isExactOrTokenModelMatch(m, rawQuery)) {
+          score = Math.max(score, 800);
+        } else if ((qCompact && mCompact.startsWith(qCompact)) || (qNorm && mNorm.startsWith(qNorm))) {
+          score = Math.max(score, 620);
+        } else if (qCompact && qCompact.length >= 4 && mCompact.includes(qCompact)) {
+          score = Math.max(score, 450);
+        }
+      }
+
+      if (qCompact && nameCompact === qCompact) {
+        score = Math.max(score, 900);
+      } else if (isExactOrTokenModelMatch(name, rawQuery)) {
+        score = Math.max(score, 520);
+      } else if ((qCompact && nameCompact.includes(qCompact)) || (qNorm && nameNorm.includes(qNorm))) {
+        score = Math.max(score, 320);
+      }
+
+      const rawLower = String(rawQuery || '').toLowerCase();
+      if (brand.toLowerCase().includes(rawLower) || category.toLowerCase().includes(rawLower)) {
+        score = Math.max(score, 260);
+      }
+
+      if (score > 0 && (Number(item.stock) || 0) > 0) {
+        score += 25;
+      }
+
+      return score;
+    }
 
     function showToast(msg) {
       const toast = document.getElementById('toast');
@@ -280,24 +483,62 @@
       setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2500);
     }
 
+    function getTodayLocal() {
+      const d = new Date();
+      const year = d.getFullYear();
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${year}-${month}-${day}`;
+    }
+
+    function getDaysInStock(dateString) {
+      if (!dateString) return 0;
+      const parts = String(dateString).split('-');
+      if (parts.length !== 3) return 0;
+      const created = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      if (isNaN(created.getTime())) return 0;
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (created > today) return 0;
+      return Math.floor((today - created) / (1000 * 60 * 60 * 24));
+    }
+
     auth.onAuthStateChanged(async (user) => {
+      if (unsubInv) { try { unsubInv(); } catch (_) {} unsubInv = null; }
+      if (unsubLogs) { try { unsubLogs(); } catch (_) {} unsubLogs = null; }
+
       if (user) {
         currentUser = user;
         document.getElementById('authScreen').classList.add('hidden');
 
-        const storeDoc = await db.collection('stores').doc(user.uid).get();
-        if (storeDoc.exists) {
-          currentStore = storeDoc.data();
-          document.getElementById('navShopName').innerText = currentStore.shopName;
+        try {
+          const storeDoc = await db.collection('stores').doc(user.uid).get();
+          if (storeDoc.exists) {
+            currentStore = storeDoc.data() || {};
+            if (currentStore.shopName) {
+              document.getElementById('navShopName').innerText = currentStore.shopName;
+            }
+          }
+        } catch (err) {
+          console.warn("Store fetch notice:", err);
         }
 
-        db.collection('stores').doc(user.uid).collection('lcd_inventory')
-          .orderBy('dateAdded', 'desc')
+        unsubInv = db.collection('stores').doc(user.uid).collection('lcd_inventory')
           .onSnapshot((snapshot) => {
             lcdInventory = [];
             snapshot.forEach(doc => {
-              lcdInventory.push({ docId: doc.id, ...doc.data() });
+              const data = doc.data() || {};
+              lcdInventory.push({
+                docId: doc.id,
+                ...data,
+                category: data.category || 'LCD / Combo',
+                brand: data.brand || 'Generic',
+                stock: Math.max(0, Number(data.stock) || 0),
+                price: Math.max(0, Number(data.price) || 0),
+                models: deduplicateModels(Array.isArray(data.models) ? data.models : [])
+              });
             });
+            lcdInventory.sort((a, b) => String(b.dateAdded || '').localeCompare(String(a.dateAdded || '')));
             updateKPIs();
             renderInventoryTable();
             handleSearch();
@@ -305,6 +546,14 @@
             console.error("Firestore Error:", error);
           });
 
+        unsubLogs = db.collection('stores').doc(user.uid).collection('stock_logs')
+          .limit(50)
+          .onSnapshot((snapshot) => {
+            stockLogs = [];
+            snapshot.forEach(doc => stockLogs.push({ id: doc.id, ...doc.data() }));
+            stockLogs.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+            renderAuditLogs();
+          }, () => {});
       } else {
         document.getElementById('authScreen').classList.remove('hidden');
       }
@@ -313,85 +562,97 @@
     function switchView(view) {
       const vSearch = document.getElementById('viewSearch');
       const vInv = document.getElementById('viewInventory');
-      const tSearch = document.getElementById('navTabSearch');
-      const tInv = document.getElementById('navTabInventory');
+      const vLogs = document.getElementById('viewLogs');
 
-      if (view === 'search') {
-        vSearch.classList.remove('hidden');
-        vInv.classList.add('hidden');
-        tSearch.className = "px-3.5 py-2 rounded-lg font-semibold transition bg-indigo-600 text-white shadow-md flex items-center gap-1.5";
-        tInv.className = "px-3.5 py-2 rounded-lg font-semibold transition text-slate-400 hover:text-white flex items-center gap-1.5";
-        document.getElementById('searchInput').focus();
-      } else {
-        vSearch.classList.add('hidden');
-        vInv.classList.remove('hidden');
-        tInv.className = "px-3.5 py-2 rounded-lg font-semibold transition bg-indigo-600 text-white shadow-md flex items-center gap-1.5";
-        tSearch.className = "px-3.5 py-2 rounded-lg font-semibold transition text-slate-400 hover:text-white flex items-center gap-1.5";
-        updateKPIs();
-        renderInventoryTable();
-      }
+      vSearch.classList.toggle('hidden', view !== 'search');
+      vInv.classList.toggle('hidden', view !== 'inventory');
+      vLogs.classList.toggle('hidden', view !== 'logs');
+
+      const activeCls = "px-3.5 py-2 rounded-lg font-semibold transition bg-indigo-600 text-white shadow-md flex items-center gap-1.5";
+      const idleCls = "px-3.5 py-2 rounded-lg font-semibold transition text-slate-400 hover:text-white flex items-center gap-1.5";
+
+      document.getElementById('navTabSearch').className = view === 'search' ? activeCls : idleCls;
+      document.getElementById('navTabInventory').className = view === 'inventory' ? activeCls : idleCls;
+      document.getElementById('navTabLogs').className = view === 'logs' ? activeCls : idleCls;
+
+      if (view === 'search') document.getElementById('searchInput').focus();
+      if (view === 'inventory') { updateKPIs(); renderInventoryTable(); }
+      if (view === 'logs') renderAuditLogs();
     }
 
-    function getDaysInStock(dateString) {
-      if (!dateString) return 0;
-      const created = new Date(dateString);
-      const now = new Date();
-      const diffTime = Math.abs(now - created);
-      return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    function setSearchCategory(cat) {
+      currentSearchCategory = cat;
+      document.querySelectorAll('#searchCategoryChips .search-cat-btn').forEach(btn => {
+        const isActive = btn.dataset.cat === cat;
+        btn.className = isActive
+          ? "search-cat-btn px-3 py-1 rounded-full bg-indigo-600 text-white border border-indigo-500 transition"
+          : "search-cat-btn px-3 py-1 rounded-full bg-slate-900 text-slate-300 border border-slate-800 hover:border-indigo-500 transition";
+      });
+      handleSearch();
     }
 
     function updateKPIs() {
       const totalModels = lcdInventory.length;
-      const totalUnits = lcdInventory.reduce((sum, item) => sum + Number(item.stock || 0), 0);
-      const lowStockCount = lcdInventory.filter(i => Number(i.stock) <= 2).length;
+      const totalUnits = lcdInventory.reduce((sum, item) => sum + (Number(item.stock) || 0), 0);
+      const totalValue = lcdInventory.reduce((sum, item) => sum + ((Number(item.stock) || 0) * (Number(item.price) || 0)), 0);
+      const lowStockCount = lcdInventory.filter(i => Number(i.stock) > 0 && Number(i.stock) <= 2).length;
       const agingCount = lcdInventory.filter(i => getDaysInStock(i.dateAdded) > 30 && Number(i.stock) > 0).length;
 
       document.getElementById('kpiTotalModels').innerText = totalModels;
       document.getElementById('kpiTotalUnits').innerText = totalUnits;
+      document.getElementById('kpiTotalValue').innerText = `₹${formatINR(totalValue)}`;
       document.getElementById('kpiLowStock').innerText = lowStockCount;
       document.getElementById('kpiAgingStock').innerText = agingCount;
     }
 
-    async function deductOneUnit(docId) {
+    async function mutateStockAtomic(docId, delta) {
       if (!currentUser) return;
-      const item = lcdInventory.find(i => i.docId === docId);
-      if (!item) return;
-
-      const currentQty = Number(item.stock) || 0;
-      if (currentQty <= 0) {
-        alert(`Cannot deduct: "${item.name}" is already OUT OF STOCK!`);
-        return;
-      }
+      const uid = currentUser.uid;
+      const docRef = db.collection('stores').doc(uid).collection('lcd_inventory').doc(docId);
+      const logsRef = db.collection('stores').doc(uid).collection('stock_logs').doc();
 
       try {
-        await db.collection('stores').doc(currentUser.uid).collection('lcd_inventory').doc(docId).update({
-          stock: currentQty - 1
+        const result = await db.runTransaction(async (transaction) => {
+          const snap = await transaction.get(docRef);
+          if (!snap.exists) throw new Error("Item no longer exists.");
+          const data = snap.data() || {};
+          const currentQty = Math.max(0, Number(data.stock) || 0);
+          if (delta < 0 && currentQty <= 0) {
+            throw new Error(`Cannot deduct: "${data.name || 'Part'}" is already OUT OF STOCK!`);
+          }
+          const nextQty = Math.max(0, currentQty + delta);
+          transaction.update(docRef, {
+            stock: nextQty,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          transaction.set(logsRef, {
+            partId: docId,
+            partName: data.name || 'Part',
+            category: data.category || 'LCD / Combo',
+            brand: data.brand || 'Generic',
+            delta: delta,
+            beforeStock: currentQty,
+            afterStock: nextQty,
+            reason: delta < 0 ? 'manual-deduct' : 'manual-restock',
+            billNo: 'STOCK-HUB',
+            date: getTodayLocal(),
+            createdAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+          return { name: data.name || 'Part', stock: nextQty };
         });
-        showToast(`-1 Pc deducted from "${item.name}". Remaining: ${currentQty - 1}`);
+        showToast(delta < 0
+          ? `-1 Pc deducted from "${result.name}". Remaining: ${result.stock}`
+          : `+1 Pc added to "${result.name}". Current: ${result.stock}`);
       } catch (err) {
-        alert("Sync error: " + err.message);
+        alert(err.message);
       }
     }
 
-    async function addOneUnit(docId) {
-      if (!currentUser) return;
-      const item = lcdInventory.find(i => i.docId === docId);
-      if (!item) return;
-
-      const currentQty = Number(item.stock) || 0;
-      try {
-        await db.collection('stores').doc(currentUser.uid).collection('lcd_inventory').doc(docId).update({
-          stock: currentQty + 1
-        });
-        showToast(`+1 Pc added to "${item.name}". Current: ${currentQty + 1}`);
-      } catch (err) {
-        alert("Sync error: " + err.message);
-      }
-    }
+    function deductOneUnit(docId) { return mutateStockAtomic(docId, -1); }
+    function addOneUnit(docId) { return mutateStockAtomic(docId, 1); }
 
     function quickFill(query) {
-      const input = document.getElementById('searchInput');
-      input.value = query;
+      document.getElementById('searchInput').value = query;
       handleSearch();
     }
 
@@ -403,85 +664,102 @@
     }
 
     function handleSearch() {
-      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const rawQuery = document.getElementById('searchInput').value.trim();
       const container = document.getElementById('searchResultsArea');
       const clearBtn = document.getElementById('clearSearchBtn');
+      const banner = document.getElementById('searchSummaryBanner');
 
-      if (!query) {
+      if (!rawQuery && currentSearchCategory === 'ALL') {
         clearBtn.classList.add('hidden');
+        banner.classList.add('hidden');
         container.innerHTML = `
           <div class="p-12 text-center border border-dashed border-slate-800 rounded-3xl bg-slate-900/40">
             <div class="w-12 h-12 mx-auto rounded-2xl bg-slate-950 flex items-center justify-center text-slate-500 mb-3 border border-slate-800">
               <i class="fa-solid fa-magnifying-glass text-lg"></i>
             </div>
             <p class="text-sm font-semibold text-slate-300">Ready to search</p>
-            <p class="text-xs text-slate-500 mt-1">Type any phone model to reveal matching displays and deduct 1 piece instantly.</p>
+            <p class="text-xs text-slate-500 mt-1">Type any phone model or brand to see available parts, companies, and total stock value.</p>
           </div>
         `;
         return;
       }
 
-      clearBtn.classList.remove('hidden');
+      clearBtn.classList.toggle('hidden', !rawQuery);
 
-      const matches = lcdInventory.filter(item => {
-        const inName = (item.name || '').toLowerCase().includes(query);
-        const inModels = Array.isArray(item.models) && item.models.some(m => m.toLowerCase().includes(query));
-        return inName || inModels;
-      });
+      const matches = lcdInventory
+        .filter(item => currentSearchCategory === 'ALL' || (item.category || 'LCD / Combo') === currentSearchCategory)
+        .map(item => ({
+          item,
+          score: rawQuery ? scoreItemMatch(item, rawQuery) : ((Number(item.stock) || 0) > 0 ? 100 : 50)
+        }))
+        .filter(entry => entry.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map(entry => entry.item);
+
+      const totalUnits = matches.reduce((s, i) => s + (Number(i.stock) || 0), 0);
+      const totalVal = matches.reduce((s, i) => s + ((Number(i.stock) || 0) * (Number(i.price) || 0)), 0);
+      const brands = Array.from(new Set(matches.map(i => i.brand || 'Generic')));
+
+      document.getElementById('sumMatchSkus').innerText = `${matches.length} items`;
+      document.getElementById('sumMatchUnits').innerText = `${totalUnits} pcs`;
+      document.getElementById('sumMatchValue').innerText = `₹${formatINR(totalVal)}`;
+      document.getElementById('sumBrandBreakdown').innerText = `Brands: ${brands.slice(0, 4).join(', ') || '—'}`;
+      banner.classList.remove('hidden');
 
       if (matches.length === 0) {
         container.innerHTML = `
           <div class="bg-slate-900 border border-amber-500/30 p-8 rounded-3xl text-center space-y-2">
-            <div class="text-amber-400 text-lg font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> No Matching LCD Found</div>
-            <p class="text-xs text-slate-400">No cross-compatible folder found in your store for "<b>${query}</b>". Use 'Stock Manager' to add it.</p>
+            <div class="text-amber-400 text-lg font-bold"><i class="fa-solid fa-triangle-exclamation mr-1"></i> No Matching Part Found</div>
+            <p class="text-xs text-slate-400">No record found for "<b>${escapeHtml(rawQuery || currentSearchCategory)}</b>". Use 'Stock Manager' to add it.</p>
           </div>
         `;
         return;
       }
 
-      let html = '';
-      matches.forEach(item => {
-        const stockNum = Number(item.stock) || 0;
+      container.innerHTML = matches.map(item => {
+        const stockNum = Math.max(0, Number(item.stock) || 0);
+        const priceNum = Math.max(0, Number(item.price) || 0);
         const isOutOfStock = stockNum <= 0;
         const isLow = stockNum > 0 && stockNum <= 2;
         const daysOld = getDaysInStock(item.dateAdded);
+        const models = deduplicateModels(item.models || []);
 
         let badge = `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">${stockNum} Pcs In Stock</span>`;
-        if (isOutOfStock) {
-          badge = `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20">Out Of Stock (0)</span>`;
-        } else if (isLow) {
-          badge = `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">Critical: ${stockNum} Left</span>`;
-        }
+        if (isOutOfStock) badge = `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-rose-500/10 text-rose-400 border border-rose-500/20">Out Of Stock (0)</span>`;
+        else if (isLow) badge = `<span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">Critical: ${stockNum} Left</span>`;
 
-        const modelBadges = (item.models || []).map(m => {
-          const matched = m.toLowerCase().includes(query);
+        const modelBadges = models.map(m => {
+          const matched = rawQuery ? isModelMatched(m, rawQuery) : false;
           return `<span class="px-2.5 py-1 rounded-lg text-xs font-medium transition ${
-            matched 
-              ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400 shadow-md shadow-indigo-600/40' 
+            matched
+              ? 'bg-indigo-600 text-white font-bold ring-2 ring-indigo-400 shadow-md shadow-indigo-600/40'
               : 'bg-slate-950 text-slate-300 border border-slate-800'
-          }">${m}</span>`;
+          }">${escapeHtml(m)}</span>`;
         }).join(' ');
 
-        html += `
+        return `
           <div class="bg-slate-900 border ${isOutOfStock ? 'border-rose-900/50' : 'border-slate-800'} rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
             <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-slate-800">
               <div>
-                <div class="flex items-center gap-2">
-                  <h3 class="text-base sm:text-lg font-bold text-white">${item.name}</h3>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">${escapeHtml(item.category || 'LCD / Combo')}</span>
+                  <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(item.brand || 'Generic')}</span>
+                  <h3 class="text-base sm:text-lg font-bold text-white">${escapeHtml(item.name)}</h3>
                   ${daysOld > 30 && stockNum > 0 ? `<span class="text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full font-mono">Aging: ${daysOld}d</span>` : ''}
                 </div>
-                
+
                 <div class="flex flex-wrap items-center gap-4 mt-2 text-xs text-slate-400">
-                  <span>Purchase Cost: <strong class="text-indigo-400 font-mono text-sm">₹${item.price}</strong></span>
-                  <span>Location: <strong class="text-slate-200">${item.location || 'Unassigned'}</strong></span>
-                  <span>Added: <span class="text-slate-400 font-mono">${item.dateAdded || 'N/A'}</span></span>
+                  <span>Purchase Cost: <strong class="text-indigo-400 font-mono text-sm">₹${formatINR(priceNum)}</strong></span>
+                  <span>Stock Value: <strong class="text-emerald-400 font-mono text-sm">₹${formatINR(stockNum * priceNum)}</strong></span>
+                  <span>Location: <strong class="text-slate-200">${escapeHtml(item.location || 'Unassigned')}</strong></span>
+                  <span>Added: <span class="text-slate-400 font-mono">${escapeHtml(item.dateAdded || 'N/A')}</span></span>
                 </div>
               </div>
 
               <div class="flex items-center gap-2.5 w-full md:w-auto justify-between md:justify-end">
                 <div>${badge}</div>
-                <button 
-                  onclick="deductOneUnit('${item.docId}')"
+                <button
+                  onclick="deductOneUnit('${escapeHtml(item.docId)}')"
                   ${isOutOfStock ? 'disabled class="opacity-40 cursor-not-allowed bg-slate-800 text-slate-500 px-4 py-2.5 rounded-xl font-bold text-xs"' : 'class="bg-amber-500 hover:bg-amber-400 active:scale-95 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl shadow-lg shadow-amber-500/20 transition flex items-center gap-1.5"'}
                 >
                   <i class="fa-solid fa-minus"></i> 1 Pc Sold / Deduct
@@ -492,9 +770,9 @@
             <div>
               <div class="flex items-center justify-between mb-2 text-xs">
                 <span class="text-[11px] font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
-                  <i class="fa-solid fa-check-circle"></i> Compatible Phone Models (${(item.models || []).length}):
+                  <i class="fa-solid fa-check-circle"></i> Compatible Phone Models (${models.length}):
                 </span>
-                <span class="text-[10px] text-slate-500">Highlighted matches query</span>
+                <span class="text-[10px] text-slate-500">Ranked &amp; highlighted for exact match</span>
               </div>
               <div class="flex flex-wrap gap-1.5 max-h-40 overflow-y-auto pr-1">
                 ${modelBadges}
@@ -502,114 +780,129 @@
             </div>
           </div>
         `;
-      });
-
-      container.innerHTML = html;
+      }).join('');
     }
 
     function setFilter(filterType) {
       currentFilter = filterType;
-      const buttons = ['all', 'low', 'out', 'aging'];
-      buttons.forEach(b => {
+      ['all', 'low', 'out', 'aging'].forEach(b => {
         const btn = document.getElementById('filter' + b.charAt(0).toUpperCase() + b.slice(1));
-        if (b === filterType) {
-          btn.className = "px-3 py-1.5 rounded-xl bg-indigo-600 text-white transition";
-        } else {
-          btn.className = "px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 transition";
-        }
+        btn.className = b === filterType
+          ? "px-3 py-1.5 rounded-xl bg-indigo-600 text-white transition"
+          : "px-3 py-1.5 rounded-xl bg-slate-950 text-slate-300 border border-slate-800 transition";
       });
       renderInventoryTable();
+    }
+
+    function getFilteredInventory() {
+      if (currentFilter === 'low') return lcdInventory.filter(i => Number(i.stock) > 0 && Number(i.stock) <= 2);
+      if (currentFilter === 'out') return lcdInventory.filter(i => Number(i.stock) <= 0);
+      if (currentFilter === 'aging') return lcdInventory.filter(i => getDaysInStock(i.dateAdded) > 30 && Number(i.stock) > 0);
+      return lcdInventory;
     }
 
     function renderInventoryTable() {
       const tbody = document.getElementById('inventoryTableBody');
       const emptyNotice = document.getElementById('tableEmptyNotice');
-      tbody.innerHTML = '';
-
-      let filtered = lcdInventory;
-      if (currentFilter === 'low') {
-        filtered = lcdInventory.filter(i => Number(i.stock) > 0 && Number(i.stock) <= 2);
-      } else if (currentFilter === 'out') {
-        filtered = lcdInventory.filter(i => Number(i.stock) <= 0);
-      } else if (currentFilter === 'aging') {
-        filtered = lcdInventory.filter(i => getDaysInStock(i.dateAdded) > 30 && Number(i.stock) > 0);
-      }
+      const filtered = getFilteredInventory();
 
       if (filtered.length === 0) {
+        tbody.innerHTML = '';
         emptyNotice.classList.remove('hidden');
         return;
-      } else {
-        emptyNotice.classList.add('hidden');
       }
+      emptyNotice.classList.add('hidden');
 
-      filtered.forEach(item => {
-        const stockNum = Number(item.stock) || 0;
+      tbody.innerHTML = filtered.map(item => {
+        const stockNum = Math.max(0, Number(item.stock) || 0);
+        const priceNum = Math.max(0, Number(item.price) || 0);
+        const rowValue = stockNum * priceNum;
         const daysOld = getDaysInStock(item.dateAdded);
         const isOut = stockNum <= 0;
         const isLow = stockNum > 0 && stockNum <= 2;
+        const modelsText = deduplicateModels(item.models || []).join(', ');
+        const stockStyle = isOut ? "text-rose-400 font-bold" : (isLow ? "text-amber-400 font-bold" : "text-emerald-400 font-bold");
 
-        let stockStyle = "text-emerald-400 font-bold";
-        if (isOut) stockStyle = "text-rose-400 font-bold";
-        else if (isLow) stockStyle = "text-amber-400 font-bold";
-
-        tbody.innerHTML += `
+        return `
           <tr class="hover:bg-slate-950/40 transition">
+            <td class="p-4 font-bold text-white">${escapeHtml(item.name)}</td>
             <td class="p-4">
-              <div class="font-bold text-white">${item.name}</div>
+              <span class="block text-[10px] font-bold text-indigo-300">${escapeHtml(item.category || 'LCD / Combo')}</span>
+              <span class="block text-[10px] text-amber-300">${escapeHtml(item.brand || 'Generic')}</span>
             </td>
             <td class="p-4">
               <div class="flex items-center gap-1.5">
-                <button onclick="deductOneUnit('${item.docId}')" class="w-6 h-6 rounded bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center font-bold text-xs">-</button>
+                <button onclick="deductOneUnit('${escapeHtml(item.docId)}')" class="w-6 h-6 rounded bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center font-bold text-xs">-</button>
                 <span class="${stockStyle} min-w-[28px] text-center font-mono text-sm">${stockNum}</span>
-                <button onclick="addOneUnit('${item.docId}')" class="w-6 h-6 rounded bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center font-bold text-xs">+</button>
+                <button onclick="addOneUnit('${escapeHtml(item.docId)}')" class="w-6 h-6 rounded bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-800 flex items-center justify-center font-bold text-xs">+</button>
               </div>
             </td>
-            <td class="p-4 font-mono font-bold text-indigo-400">₹${item.price}</td>
-            <td class="p-4 text-slate-400">${item.location || '-'}</td>
-            <td class="p-4">
-              <span class="font-mono ${daysOld > 30 ? 'text-purple-400 font-bold' : 'text-slate-400'}">${daysOld}d</span>
-            </td>
-            <td class="p-4 max-w-xs truncate text-slate-400" title="${(item.models || []).join(', ')}">
-              ${(item.models || []).join(', ')}
-            </td>
-            <td class="p-4 text-right space-x-2">
-              <button onclick="openEditModal('${item.docId}')" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 text-xs transition">
-                <i class="fa-solid fa-pen"></i>
-              </button>
-              <button onclick="deleteEntry('${item.docId}')" class="p-2 bg-rose-950/40 hover:bg-rose-600 text-rose-400 hover:text-white rounded-lg border border-rose-500/30 text-xs transition">
-                <i class="fa-solid fa-trash-can"></i>
-              </button>
+            <td class="p-4 font-mono font-bold text-indigo-400">₹${formatINR(priceNum)}</td>
+            <td class="p-4 font-mono font-bold text-emerald-400">₹${formatINR(rowValue)}</td>
+            <td class="p-4 text-slate-400">${escapeHtml(item.location || '-')}</td>
+            <td class="p-4 font-mono ${daysOld > 30 ? 'text-purple-400 font-bold' : 'text-slate-400'}">${daysOld}d</td>
+            <td class="p-4 max-w-xs truncate text-slate-400" title="${escapeHtml(modelsText)}">${escapeHtml(modelsText)}</td>
+            <td class="p-4 text-right space-x-2 whitespace-nowrap">
+              <button onclick="openEditModal('${escapeHtml(item.docId)}')" class="p-2 bg-slate-800 hover:bg-slate-700 rounded-lg text-slate-300 text-xs transition"><i class="fa-solid fa-pen"></i></button>
+              <button onclick="deleteEntry('${escapeHtml(item.docId)}')" class="p-2 bg-rose-950/40 hover:bg-rose-600 text-rose-400 hover:text-white rounded-lg border border-rose-500/30 text-xs transition"><i class="fa-solid fa-trash-can"></i></button>
             </td>
           </tr>
         `;
-      });
+      }).join('');
+    }
+
+    function renderAuditLogs() {
+      const tbody = document.getElementById('auditLogsBody');
+      const badge = document.getElementById('logsCountBadge');
+      if (!tbody || !badge) return;
+      badge.innerText = `${stockLogs.length} entries`;
+      if (stockLogs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">No stock movement logs yet.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = stockLogs.map(log => {
+        const d = Number(log.delta) || 0;
+        const cls = d < 0 ? 'text-rose-400 bg-rose-500/10 border-rose-500/20' : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
+        return `
+          <tr class="hover:bg-slate-950/40 transition">
+            <td class="p-4 font-mono text-slate-400">${escapeHtml(log.date || '-')}</td>
+            <td class="p-4 font-mono text-indigo-300">${escapeHtml(log.billNo || log.reason || '-')}</td>
+            <td class="p-4 font-bold text-white">${escapeHtml(log.partName || '-')}</td>
+            <td class="p-4 text-slate-300">${escapeHtml(log.category || 'Part')} · <span class="text-amber-300">${escapeHtml(log.brand || 'Generic')}</span></td>
+            <td class="p-4 text-center"><span class="px-2 py-0.5 rounded-full border font-mono font-bold ${cls}">${d > 0 ? '+' + d : d}</span></td>
+            <td class="p-4 text-right font-mono text-slate-200">${Number(log.beforeStock) || 0} → ${Number(log.afterStock) || 0}</td>
+          </tr>
+        `;
+      }).join('');
     }
 
     function openModal() {
       document.getElementById('lcdForm').reset();
       document.getElementById('editDocId').value = '';
-      document.getElementById('formDate').value = new Date().toISOString().slice(0, 10);
-      document.getElementById('modalTitle').innerText = "Add New LCD Combo to Cloud";
+      document.getElementById('formCategory').value = 'LCD / Combo';
+      document.getElementById('formBrand').value = 'OG / Original';
+      document.getElementById('formDate').value = getTodayLocal();
+      document.getElementById('modalTitle').innerText = "Add New Part to Cloud";
       document.getElementById('entryModal').classList.remove('hidden');
     }
 
-    function closeModal() {
-      document.getElementById('entryModal').classList.add('hidden');
-    }
+    function closeModal() { document.getElementById('entryModal').classList.add('hidden'); }
 
     function openEditModal(docId) {
       const item = lcdInventory.find(i => i.docId === docId);
       if (!item) return;
 
       document.getElementById('editDocId').value = item.docId;
-      document.getElementById('formName').value = item.name;
-      document.getElementById('formStock').value = item.stock;
-      document.getElementById('formPrice').value = item.price;
+      document.getElementById('formName').value = item.name || '';
+      document.getElementById('formCategory').value = item.category || 'LCD / Combo';
+      document.getElementById('formBrand').value = item.brand || 'Generic';
+      document.getElementById('formStock').value = item.stock ?? 0;
+      document.getElementById('formPrice').value = item.price ?? 0;
       document.getElementById('formRack').value = item.location || '';
       document.getElementById('formDate').value = item.dateAdded || '';
-      document.getElementById('formModels').value = (item.models || []).join(', ');
+      document.getElementById('formModels').value = deduplicateModels(item.models || []).join(', ');
 
-      document.getElementById('modalTitle').innerText = "Edit Cloud LCD Combo";
+      document.getElementById('modalTitle').innerText = "Edit Cloud Part";
       document.getElementById('entryModal').classList.remove('hidden');
     }
 
@@ -619,16 +912,18 @@
 
       const editId = document.getElementById('editDocId').value;
       const name = document.getElementById('formName').value.trim();
-      const stock = parseInt(document.getElementById('formStock').value) || 0;
-      const price = parseFloat(document.getElementById('formPrice').value) || 0;
+      const category = document.getElementById('formCategory').value || 'LCD / Combo';
+      const brand = document.getElementById('formBrand').value.trim() || 'Generic';
+      const stock = Math.max(0, parseInt(document.getElementById('formStock').value, 10) || 0);
+      const price = Math.max(0, parseFloat(document.getElementById('formPrice').value) || 0);
       const location = document.getElementById('formRack').value.trim() || 'Rack A';
-      const dateAdded = document.getElementById('formDate').value || new Date().toISOString().slice(0, 10);
-      const rawModels = document.getElementById('formModels').value;
-
-      const models = rawModels.split(/[\n,]+/).map(m => m.trim()).filter(m => m.length > 0);
+      const dateAdded = document.getElementById('formDate').value || getTodayLocal();
+      const models = deduplicateModels(document.getElementById('formModels').value.split(/[\n,]+/));
 
       const record = {
         name,
+        category,
+        brand,
         stock,
         price,
         location,
@@ -641,11 +936,11 @@
         const colRef = db.collection('stores').doc(currentUser.uid).collection('lcd_inventory');
         if (editId) {
           await colRef.doc(editId).update(record);
-          showToast("LCD updated in cloud!");
+          showToast("Part updated in cloud!");
         } else {
           record.createdAt = firebase.firestore.FieldValue.serverTimestamp();
           await colRef.add(record);
-          showToast("New LCD saved to your store cloud!");
+          showToast("New part saved to your store cloud!");
         }
         closeModal();
       } catch (err) {
@@ -655,8 +950,7 @@
 
     async function deleteEntry(docId) {
       if (!currentUser) return;
-      const confirmed = confirm("Are you sure you want to permanently delete this LCD record from the cloud?");
-      if (!confirmed) return;
+      if (!confirm("Are you sure you want to permanently delete this record from the cloud?")) return;
 
       try {
         await db.collection('stores').doc(currentUser.uid).collection('lcd_inventory').doc(docId).delete();
@@ -669,46 +963,54 @@
     function exportToPDF() {
       const { jsPDF } = window.jspdf;
       const doc = new jsPDF('l', 'mm', 'a4');
-      const sName = currentStore ? currentStore.shopName : "SMARTFIX MOBILE WORKSHOP";
+      const sName = (currentStore && currentStore.shopName) ? currentStore.shopName : "SMARTFIX MOBILE WORKSHOP";
+
+      const dataToPrint = getFilteredInventory();
+      const totalUnits = dataToPrint.reduce((sum, i) => sum + Math.max(0, Number(i.stock) || 0), 0);
+      const totalValue = dataToPrint.reduce((sum, i) => sum + (Math.max(0, Number(i.stock) || 0) * Math.max(0, Number(i.price) || 0)), 0);
 
       doc.setFillColor(15, 23, 42);
-      doc.rect(0, 0, 297, 24, 'F');
-
+      doc.rect(0, 0, 297, 28, 'F');
       doc.setFontSize(14);
       doc.setTextColor(255, 255, 255);
-      doc.text(`${sName} - LCD STOCK & COMPATIBILITY AUDIT`, 14, 12);
-
+      doc.text(`${sName} - STOCK & COMPATIBILITY AUDIT`, 14, 11);
       doc.setFontSize(9);
       doc.setTextColor(180, 190, 210);
-      doc.text(`Generated: ${new Date().toLocaleString()} | Filter: ${currentFilter.toUpperCase()}`, 14, 18);
+      doc.text(`Generated: ${new Date().toLocaleString()} | Filter: ${currentFilter.toUpperCase()}`, 14, 17);
+      doc.setFontSize(10);
+      doc.setTextColor(52, 211, 153);
+      doc.text(`SKUs: ${dataToPrint.length}   |   Units: ${totalUnits} pcs   |   Value: Rs. ${formatINR(totalValue)}`, 14, 24);
 
-      let dataToPrint = lcdInventory;
-      if (currentFilter === 'low') dataToPrint = lcdInventory.filter(i => Number(i.stock) > 0 && Number(i.stock) <= 2);
-      else if (currentFilter === 'out') dataToPrint = lcdInventory.filter(i => Number(i.stock) <= 0);
-      else if (currentFilter === 'aging') dataToPrint = lcdInventory.filter(i => getDaysInStock(i.dateAdded) > 30 && Number(i.stock) > 0);
-
-      const tableData = dataToPrint.map((item, idx) => [
-        idx + 1,
-        item.name,
-        item.stock + " pcs",
-        "Rs. " + item.price,
-        item.location || '-',
-        getDaysInStock(item.dateAdded) + " days",
-        (item.models || []).join(', ')
-      ]);
-
-      doc.autoTable({
-        startY: 28,
-        head: [['#', 'LCD Combo Name', 'Stock', 'Cost', 'Rack', 'Age', 'Compatible Phone Models']],
-        body: tableData,
-        headStyles: { fillColor: [49, 46, 129], textColor: [255, 255, 255], fontStyle: 'bold' },
-        styles: { fontSize: 8, cellPadding: 2.5 }
+      const tableData = dataToPrint.map((item, idx) => {
+        const stockNum = Math.max(0, Number(item.stock) || 0);
+        const priceNum = Math.max(0, Number(item.price) || 0);
+        return [
+          idx + 1,
+          item.name || '-',
+          `${item.category || 'Part'} (${item.brand || 'Generic'})`,
+          `${stockNum} pcs`,
+          `Rs. ${formatINR(priceNum)}`,
+          `Rs. ${formatINR(stockNum * priceNum)}`,
+          item.location || '-',
+          `${getDaysInStock(item.dateAdded)}d`,
+          deduplicateModels(item.models || []).join(', ')
+        ];
       });
 
-      doc.save(`${sName.replace(/\s+/g, '_')}_LCD_Report.pdf`);
+      doc.autoTable({
+        startY: 32,
+        head: [['#', 'Part Name', 'Category / Brand', 'Stock', 'Unit Cost', 'Value', 'Rack', 'Age', 'Compatible Models']],
+        body: tableData,
+        foot: [['', 'TOTAL', '', `${totalUnits} pcs`, '', `Rs. ${formatINR(totalValue)}`, '', '', '']],
+        headStyles: { fillColor: [49, 46, 129], textColor: [255, 255, 255], fontStyle: 'bold' },
+        footStyles: { fillColor: [15, 23, 42], textColor: [52, 211, 153], fontStyle: 'bold' },
+        styles: { fontSize: 7.5, cellPadding: 2.5 }
+      });
+
+      doc.save(`${sName.replace(/\s+/g, '_')}_Stock_Report.pdf`);
     }
 
-    document.getElementById('formDate').value = new Date().toISOString().slice(0, 10);
+    document.getElementById('formDate').value = getTodayLocal();
   </script>
 </body>
 </html>
